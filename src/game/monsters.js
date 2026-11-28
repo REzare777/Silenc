@@ -355,6 +355,14 @@ export function createMonsters(ctx) {
   /** @type {object[]} */
   const puddles = [];
   let root = null;
+  /** Группы монстров по ярусам: своя на каждый ярус, мешки в ней переживают спуск. */
+  const roots = new Map();
+  /** Зоны активного яруса — по ним считается зачистка. */
+  let zones = ZONES;
+  /** Номер активного яруса — чтобы мешок добычи жил в своём ярусе. */
+  let levelIndex = 0;
+  /** Место, где игрок появляется: рядом с ним звери не появляются. */
+  let safeSpot = null;
   let playerInvuln = 0;
   let playerStun = 0;
   let paused = false;
@@ -374,21 +382,56 @@ export function createMonsters(ctx) {
   /* ---------------- геометрия пещеры ---------------- */
 
   /**
-   * Коллайдеры подземелья.
+   * Текущий ярус подземелья: его сцена, зоны и коллайдеры.
+   *
+   * Ярусов теперь пять, и у каждого своя сцена и свои границы, поэтому
+   * «пещера» для зверей — это не одна комната, а тот зал, где игрок
+   * находится сейчас.
+   *
+   * @returns {object|null} активный ярус
+   */
+  function activeLevel() {
+    const loc = ctx.systems.locations;
+    if (!loc) return null;
+    return loc.activeDungeon || null;
+  }
+
+  /**
+   * Коллайдеры активного яруса.
    *
    * @returns {object[]} прямоугольники
    */
   function dungeonBoxes() {
+    const lvl = activeLevel();
+    if (lvl && lvl.colliders && lvl.colliders.boxes) return lvl.colliders.boxes;
     const loc = ctx.systems.locations;
     if (!loc || !loc.dungeonLoc || !loc.dungeonLoc.colliders) return [];
     return loc.dungeonLoc.colliders.boxes || [];
   }
 
   /**
-   * Границы пещеры: за них монстр не выходит (даже призрак, который
-   * проходит сквозь стены).
+   * Группа монстров яруса: своя на каждый ярус, потому что у каждого своя сцена.
+   *
+   * @param {object} lvl ярус
+   * @returns {THREE.Group} группа
    */
-  const BOUNDS = { x0: -15, x1: 15, z0: -34.5, z1: 36.5 };
+  function rootFor(lvl) {
+    const key = lvl.key || lvl.id || 'dungeon';
+    let r = roots.get(key);
+    if (!r) {
+      r = new THREE.Group();
+      r.name = 'monsters_' + key;
+      lvl.scene.add(r);
+      roots.set(key, r);
+    }
+    return r;
+  }
+
+  /**
+   * Границы активного яруса: за них монстр не выходит (даже призрак,
+   * который проходит сквозь стены).
+   */
+  let bounds = { x0: -15, x1: 15, z0: -34.5, z1: 36.5 };
 
   /**
    * Зажать точку в пределах пещеры.
@@ -399,8 +442,8 @@ export function createMonsters(ctx) {
    */
   function clampToBounds(x, z) {
     return [
-      Math.max(BOUNDS.x0, Math.min(BOUNDS.x1, x)),
-      Math.max(BOUNDS.z0, Math.min(BOUNDS.z1, z)),
+      Math.max(bounds.x0, Math.min(bounds.x1, x)),
+      Math.max(bounds.z0, Math.min(bounds.z1, z)),
     ];
   }
 
@@ -619,6 +662,9 @@ export function createMonsters(ctx) {
     for (let i = 0; i < 60; i++) {
       const x = zone.x0 + Math.random() * (zone.x1 - zone.x0);
       const z = zone.z0 + Math.random() * (zone.z1 - zone.z0);
+      // у места, где игрок появляется, звери не появляются: иначе он
+      // начинает бой, не успев войти в ярус
+      if (safeSpot && Math.hypot(x - safeSpot.x, z - safeSpot.z) < safeSpot.r) continue;
       if (!freeSpot(x, z, r, zone.y, 1.6)) continue;
       return { x, y: zone.y, z };
     }
@@ -636,19 +682,61 @@ export function createMonsters(ctx) {
   }
 
   /**
-   * Расставить монстров по пещере.
+   * Расставить монстров по активному ярусу.
+   *
+   * У зала Врат звери живут по трём зонам (входной зал, кристальный зал,
+   * сам зал), и в пещере есть каждый вид хотя бы раз. У процедурных
+   * ярусов своя порода: на первом — гоблины с мечом и пауки, на втором —
+   * лучники, змеи и грибы, на третьем — слизни, на четвёртом — големи и
+   * призраки. Плюс добор по весам: чем глубже ярус, тем больше зверья.
    */
   function spawn() {
     clear();
     difficulty = currentDifficulty();
     const loc = ctx.systems.locations;
-    if (!loc || !loc.dungeonLoc) return;
-    // старая группа могла остаться в сцене — убираем, чтобы не копить мусор
-    if (root && root.parent) root.parent.remove(root);
-    root = new THREE.Group();
-    root.name = 'monsters';
-    loc.sceneDungeon.add(root);
+    const lvl = activeLevel();
+    if (!loc || !lvl) return;
 
+    // своя группа на каждый ярус: в сцене яруса живут только его звери,
+    // а мешки с добычей переживают переход (их корень не трогаем)
+    root = rootFor(lvl);
+    zones = lvl.zones && lvl.zones.length ? lvl.zones : ZONES;
+    bounds = lvl.bounds || { x0: -15, x1: 15, z0: -34.5, z1: 36.5 };
+    levelIndex = lvl.index || 0;
+    safeSpot = lvl.safe || null;
+
+    const kinds = lvl.kinds;
+    if (kinds && kinds.length) {
+      // ---- процедурный ярус: своя порода зверья ----
+      const zone = zones[0];
+      const pool = kinds.map((id) => monsterSpec(id)).filter(Boolean);
+      if (!pool.length) return;
+      // по одному представителю каждой породы — чтобы игрок увидел всех
+      for (const spec of pool) {
+        const spot = randomSpot(zone, spec.radius + 0.25);
+        if (!spot) continue;
+        makeMonster(spec, spot.x, spot.y, spot.z, zone.id);
+      }
+      // добор по весам: сколько ещё зверья на ярусе
+      const total = pool.reduce((s, p) => s + p.sp, 0);
+      let count = Math.round(total * (lvl.weight || 1) * 0.42 * difficulty.count);
+      count = Math.max(2, Math.min(8, count));
+      for (let i = 0; i < count; i++) {
+        let roll = Math.random() * total;
+        let pick = pool[0];
+        for (const p of pool) {
+          roll -= p.sp;
+          if (roll <= 0) { pick = p; break; }
+        }
+        const spot = randomSpot(zone, pick.radius + 0.2);
+        if (!spot) continue;
+        makeMonster(pick, spot.x, spot.y, spot.z, zone.id);
+      }
+      return;
+    }
+
+    // ---- зал Врат: три зоны и все породы пещеры ----
+    //
     // Сначала — по одному представителю каждой породы.
     //
     // Раньше породы выпадали случайно, и за одно посещение пещеры игрок
@@ -698,7 +786,10 @@ export function createMonsters(ctx) {
   }
 
   /**
-   * Убрать всех монстров, снаряды и мешки.
+   * Убрать монстров, снаряды и лужи.
+   *
+   * Мешки с добычей остаются: игрок может вернуться на ярус за добычей,
+   * и она не пропадает оттого, что он ушёл глубже.
    */
   function clear() {
     for (const m of list) {
@@ -710,6 +801,18 @@ export function createMonsters(ctx) {
       if (p.group.parent) p.group.parent.remove(p.group);
     }
     projectiles.length = 0;
+    for (const p of puddles) {
+      if (p.mesh && p.mesh.parent) p.mesh.parent.remove(p.mesh);
+    }
+    puddles.length = 0;
+    boss = null;
+    if (ctx.ui && ctx.ui.setBoss) ctx.ui.setBoss(null, 0);
+  }
+
+  /**
+   * Убрать и мешки с добычей — когда подземелье покидают совсем.
+   */
+  function clearBags() {
     for (const b of bags) {
       if (b.group.parent) b.group.parent.remove(b.group);
       if (b.interact) {
@@ -718,12 +821,6 @@ export function createMonsters(ctx) {
       }
     }
     bags.length = 0;
-    for (const p of puddles) {
-      if (p.mesh && p.mesh.parent) p.mesh.parent.remove(p.mesh);
-    }
-    puddles.length = 0;
-    boss = null;
-    if (ctx.ui && ctx.ui.setBoss) ctx.ui.setBoss(null, 0);
   }
 
   /* ---------------- лут ---------------- */
@@ -805,7 +902,9 @@ export function createMonsters(ctx) {
 
     const pos = new THREE.Vector3(gx, m.y + 0.4, gz);
     const label = `Подобрать добычу (${items.length})`;
-    bag.interact = ctx.systems.interactions.add(pos, 2.4, label, () => pickUp(bag), 'dungeon');
+    // мешок живёт в своём ярусе: у каждого яруса своя система координат,
+    // и без метки мешок из верхнего яруса летел бы внизу под ногами
+    bag.interact = ctx.systems.interactions.add(pos, 2.4, label, () => pickUp(bag), 'dungeon', levelIndex);
     bags.push(bag);
   }
 
@@ -1713,9 +1812,9 @@ export function createMonsters(ctx) {
    */
   function zoneCounts() {
     const out = {};
-    for (const z of ZONES) out[z.id] = { alive: 0, total: 0 };
+    for (const z of zones) out[z.id] = { alive: 0, total: 0 };
     for (const m of list) {
-      const key = m.zone && out[m.zone] ? m.zone : 'gate';
+      const key = m.zone && out[m.zone] ? m.zone : zones[0] ? zones[0].id : 'gate';
       out[key].total++;
       if (m.hp > 0 && m.dying <= 0) out[key].alive++;
     }
@@ -1745,7 +1844,7 @@ export function createMonsters(ctx) {
   }
 
   return {
-    list, bags, spawn, clear, update, strike, hit, flare, makeNoise, aimTarget,
+    list, bags, spawn, clear, clearBags, update, strike, hit, flare, makeNoise, aimTarget,
     guardsCleared, guardsLeft, getBoss, zoneCounts, setBossLocked,
     /** Запечатан ли босс (печать Врат держит). */
     get bossLocked() { return bossLocked; },
@@ -1759,6 +1858,8 @@ export function createMonsters(ctx) {
     pause() { paused = true; },
     /** Разбудить монстров. */
     resume() { paused = false; },
+    /** Номер активного яруса (0..4) — для проверок и подсказок. */
+    get level() { return levelIndex; },
     /** Пересоздать монстров с новой сложностью. */
     respawn() { spawn(); },
     get playerInvuln() { return playerInvuln; },

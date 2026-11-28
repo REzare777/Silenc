@@ -317,6 +317,10 @@ export function snapshot(ctx) {
     coins: ctx.stats ? ctx.stats.coins : 30,
     pos: p ? { x: p.pos.x, y: p.y, z: p.pos.z, yaw: p.yaw } : { x: 0, y: 0, z: 16, yaw: 0 },
     loc: ctx.loc || 'village',
+    // номер яруса подземелья: у каждого яруса своя система координат,
+    // и без него игрок после загрузки оказался бы в стене чужого зала
+    dungeonLevel: typeof ctx.dungeonLevel === 'number' && ctx.dungeonLevel >= 0
+      ? ctx.dungeonLevel : null,
     inv: slots,
     invSel: inv ? inv.sel : 0,
     caught: ctx.caught ? { ...ctx.caught } : {},
@@ -441,6 +445,20 @@ export function applySnapshot(ctx, data) {
       locSys.setLocation(loc);
     } finally {
       ctx.loading = wasLoading;
+    }
+  }
+  // подземелье: сначала вернуть игрока на тот ярус, где он был сохранён,
+  // иначе координаты окажутся в стенах другого зала
+  if (loc === 'dungeon' && typeof data.dungeonLevel === 'number' && data.dungeonLevel >= 0) {
+    const run = ctx.systems && ctx.systems.locations && ctx.systems.locations.dungeonRun;
+    if (run && typeof run.enter === 'function') {
+      const wasLoading = ctx.loading;
+      ctx.loading = true;
+      try {
+        run.enter(data.dungeonLevel);
+      } finally {
+        ctx.loading = wasLoading;
+      }
     }
   }
   if (ctx.player && data.pos) {

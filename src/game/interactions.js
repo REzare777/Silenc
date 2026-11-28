@@ -37,11 +37,12 @@ export function createInteractions(ctx) {
    * @param {number} radius радиус срабатывания
    * @param {string} label подпись в подсказке
    * @param {Function} act что делать
-   * @param {string} [where] локация: 'village' | 'barn' | 'tavern'
+   * @param {string} [where] локация: 'village' | 'barn' | 'tavern' | 'dungeon'
+   * @param {number} [level] номер яруса подземелья (для действий внутри него)
    * @returns {object} зарегистрированный интеракт (позицию можно двигать)
    */
-  function add(pos, radius, label, act, where = 'village') {
-    const it = { pos, radius, label, act, where };
+  function add(pos, radius, label, act, where = 'village', level = undefined) {
+    const it = { pos, radius, label, act, where, level };
     ctx.interactables.push(it);
     return it;
   }
@@ -58,6 +59,9 @@ export function createInteractions(ctx) {
     const feet = ctx.player.y + ctx.player.groundY;
     for (const it of ctx.interactables) {
       if ((it.where || 'village') !== ctx.loc) continue;
+      // в подземельле у каждого яруса своя система координат: действие
+      // другого яруса не должно срабатывать, даже если точки совпали
+      if (it.level !== undefined && it.level !== ctx.dungeonLevel) continue;
       if (it.y !== undefined && Math.abs(feet - it.y) > (it.yTol ?? 1.8)) continue;
       const dx = ctx.player.pos.x - it.pos.x;
       const dz = ctx.player.pos.z - it.pos.z;

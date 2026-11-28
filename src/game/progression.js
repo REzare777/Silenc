@@ -35,13 +35,16 @@ export function createProgression(ctx) {
   let lastHud = '';
 
   /**
-   * Локация подземелья.
+   * Локация подземелья: активный ярус.
    *
-   * @returns {object|null} локация
+   * Ярусов теперь пять, и печати живут на активном ярусе: у зала Врат
+   * их три (вход, шахта, Врата), у процедурных — одна, печать спуска.
+   *
+   * @returns {object|null} ярус
    */
   function dungeonLoc() {
     const sys = ctx.systems || {};
-    return sys.locations ? sys.locations.dungeonLoc : null;
+    return sys.locations ? sys.locations.activeDungeon : null;
   }
 
   /**
@@ -118,6 +121,9 @@ export function createProgression(ctx) {
     const L = dungeonLoc();
     const m = monsters();
     if (!L || !m || !L.seals || !L.seals.length) return;
+    // процедурные ярусы ведёт менеджер спуска: у них одна печать и свой
+    // порядок — зачистил ярус, перенесли глубже
+    if (L.procedural) return;
 
     const counts = m.zoneCounts ? m.zoneCounts() : null;
     if (!counts) return;

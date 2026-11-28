@@ -1267,9 +1267,13 @@ function loop() {
     }
   }
   if (ctx.loc === 'dungeon') {
-    // подземелье: свой мрачный свет, свой туман, кристаллы пульсируют
-    locations.dungeonLoc.update(dt, t, camera);
-    locations.sceneDungeon.background.copy(locations.DUNGEON_BG);
+    // подземелье: свой мрачный свет, свой туман, кристаллы пульсируют.
+    // Сцена и анимация — от активного яруса: их теперь пять.
+    const lvl = locations.activeDungeon;
+    if (lvl) {
+      lvl.update(dt, t, camera);
+      lvl.scene.background.copy(locations.DUNGEON_BG);
+    }
   }
   if (ctx.loc === 'church') {
     // в храме свечи мерцают, а в лучах от витражей плывут пылинки
@@ -1291,6 +1295,8 @@ function loop() {
     combat.update(dt, t);
     // печати: зал зачищен — путь дальше открыт
     if (ctx.systems.progression) ctx.systems.progression.update(dt);
+    // спуск: ярус зачищен — переносим глубже
+    if (locations.dungeonRun) locations.dungeonRun.update(dt);
   } else {
     combat.update(dt, t);
   }
@@ -1531,6 +1537,10 @@ window.__dbg = {
   setLocation: locations.setLocation,
   barnLoc: locations.barnLoc, tavernLoc: locations.tavernLoc,
   dungeonLoc: locations.dungeonLoc, sceneDungeon: locations.sceneDungeon,
+  /** Спуск по ярусам: активный ярус, менеджер и описания процедурных. */
+  dungeonRun: locations.dungeonRun,
+  getActiveDungeon: () => locations.activeDungeon,
+  dungeonLevels: locations.dungeonLevels,
   churchLoc: locations.churchLoc, sceneChurch: locations.sceneChurch,
   homeLocs: locations.homeLocs,
   updateNpc: locations.updateNpc,

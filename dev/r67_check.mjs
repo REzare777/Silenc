@@ -196,7 +196,8 @@ const res = await page.evaluate(() => {
 
   /* ---------- 8. шахта: парапет и мгновенный переход ---------- */
   {
-    d.setLocation('dungeon');
+    // сразу в зал Врат: шахта и Врата — это пятый ярус подземелья
+    d.dungeonRun.enter(4);
     const dl = d.dungeonLoc;
     out.shaft = {
       top: dl.shaftTop ? { x: dl.shaftTop.x, y: dl.shaftTop.y, z: dl.shaftTop.z } : null,

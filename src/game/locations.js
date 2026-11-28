@@ -22,10 +22,13 @@ import * as THREE from 'three';
 import { buildBarnInterior } from '../world/barn.js';
 import { buildTavernInterior } from '../world/tavern.js';
 import { buildDungeon } from '../world/dungeon.js';
+import { DUNGEON_LEVELS } from '../world/dungeonLevel.js';
 import { buildHomeInterior, HOME_NAMES } from '../world/homes.js';
 import { buildChurchInterior, CHURCH_NAME } from '../world/church.js';
 import { barkeep } from '../world/npc.js';
 import { createNpc } from './npc.js';
+import { createDungeonRun, BOSS_INDEX } from './dungeonRun.js';
+import { ZONES } from './monsters.js';
 import { tavernDoor, barnExitPoint, dungeonGate, HOME_LINES } from './layout.js';
 
 /**
@@ -66,6 +69,12 @@ export function createLocations(ctx) {
    *
    * Пещера под долиной: своя сцена, свой мрачный свет, свои коллайдеры.
    * Свет не зависит от времени суток — под землёй всегда темно.
+   *
+   * Подземелье разбито на пять ярусов. Первые четыре строятся
+   * процедурно (world/dungeonLevel.js): каждый — небольшой каменный зал
+   * со своим набором зверей и проёмом вниз. Пятый — нынешняя пещера с
+   * кристальным залом, стражей и боссом. Спуск идёт вниз: зачистил ярус —
+   * игрока переносит на следующий, более глубокий.
    */
   const sceneDungeon = new THREE.Scene();
   sceneDungeon.fog = new THREE.FogExp2(0x0a1024, 0.016);
@@ -78,6 +87,56 @@ export function createLocations(ctx) {
   ctx.doors.dungeon = {
     x: dungeonGatePoint.foot.x, z: dungeonGatePoint.foot.z, ry: dungeonGatePoint.ry,
   };
+
+  /**
+   * Описание пятого яруса — зала Врат.
+   *
+   * Это прежнее подземелье: входной зал, кристальный зал, шахта и зал
+   * Врат с боссом. Оно устроено как раньше — тремя зонами и тремя
+   * печатями, — и отличается от процедурных ярусов только тем, что
+   * сгенерирован не по зерну, а стоит руками.
+   *
+   * Описание создаётся один раз: и менеджер спуска, и монстры берут его
+   * отсюда, даже если подземелье ещё не открыто.
+   *
+   * @returns {object} описание яруса
+   */
+  let bossLevelDesc = null;
+  function bossLevel() {
+    if (bossLevelDesc) return bossLevelDesc;
+    bossLevelDesc = {
+      key: 'boss',
+      index: BOSS_INDEX,
+      num: BOSS_INDEX + 1,
+      name: 'Зал Врат',
+      line: 'Пятый ярус — зал Врат. Здесь холоднее, и из глубины тянет чьим-то дыханием.',
+      procedural: false,
+      scene: sceneDungeon,
+      colliders: dungeonLoc.colliders,
+      platforms: dungeonLoc.platforms,
+      climbs: dungeonLoc.climbs,
+      floors: dungeonLoc.floors,
+      lights: dungeonLoc.lights,
+      spawn: dungeonLoc.spawn,
+      /** Место появления игрока: у входа звери не появляются. */
+      safe: { x: dungeonLoc.spawn.x, z: dungeonLoc.spawn.z, r: 4.5 },
+      update: dungeonLoc.update,
+      seals: dungeonLoc.seals,
+      openSeal: dungeonLoc.openSeal,
+      resetSeals: dungeonLoc.resetSeals,
+      spots: dungeonLoc.spots,
+      torchBrackets: dungeonLoc.torchBrackets,
+      zones: ZONES,
+      kinds: null,
+      bounds: { x0: -15, x1: 15, z0: -34.5, z1: 36.5 },
+      /** Точка выхода в зал Врат (вниз по шахте) — на месте прежнего спуска. */
+      exit: { x: 0, y: 0, z: 5.3 },
+      /** Точка подъёма на четвёртый ярус — у входа в пещеру. */
+      up: { x: 0, y: 0, z: -24.6 },
+      loc: dungeonLoc,
+    };
+    return bossLevelDesc;
+  }
 
   /* ---------------- дома ----------------
    *
@@ -127,6 +186,9 @@ export function createLocations(ctx) {
   /** Текущая локация: 'village' | 'barn' | 'tavern'. */
   let current = 'village';
   ctx.loc = current;
+  /** Активный ярус подземелья (null — подземелье не открыто). */
+  let activeLevel = null;
+  ctx.dungeonLevel = -1;
 
   /**
    * Переход между локациями.
@@ -137,9 +199,21 @@ export function createLocations(ctx) {
     // внутри храма есть переходы между нефом и звонарной: это одна сцена,
     // но игрок переносится в другой её конец
     if (current === next && !(next === 'church' && where)) return;
+    // подземелье — не одна локация, а спуск по ярусам: вход начинает
+    // (или продолжает) спуск, а переход между ярусами ведёт менеджер спуска
+    if (next === 'dungeon' && current !== 'dungeon') {
+      dungeonRun.start();
+      return;
+    }
     const prev = current;
     current = next;
     ctx.loc = current;
+    if (current !== 'dungeon') {
+      activeLevel = null;
+      ctx.dungeonLevel = -1;
+      // подсказка о печати — только в подземелье
+      if (ctx.ui && ctx.ui.setSeal) ctx.ui.setSeal('');
+    }
 
     const inBarn = current === 'barn';
     const inTavern = current === 'tavern';
@@ -252,6 +326,135 @@ export function createLocations(ctx) {
     // смена локации — повод для автосохранения
     if (ctx.onLocationChanged) ctx.onLocationChanged();
   }
+
+  /* ================================================================
+   *  СПУСК ПО ЯРУСАМ
+   *
+   *  Подземелье — пять ярусов. Четыре верхних строятся процедурно,
+   *  пятый (зал Врат с боссом) остался прежним. Зачистил ярус — печать
+   *  спуска падает, и игрока переносит на следующий, более глубокий.
+   * ================================================================ */
+
+  /**
+   * Переключить игрока на ярус подземелья.
+   *
+   * @param {object} level ярус
+   * @param {number} index номер яруса
+   */
+  function switchLevel(level, index) {
+    current = 'dungeon';
+    ctx.loc = 'dungeon';
+    ctx.dungeonLevel = index;
+    activeLevel = level;
+
+    ctx.renderPass.scene = level.scene;
+    ctx.player.setColliders(level.colliders.boxes, level.colliders.circles);
+    ctx.player.setPlatforms(level.platforms || []);
+    ctx.player.setFloors(level.floors || []);
+    ctx.player.setClimbs(level.climbs || []);
+    ctx.player.dynamicCircles = [];
+
+    // под землёй — гул и эхо, шаги по камню
+    if (ctx.ambience) {
+      ctx.ambience.setInterior('dungeon');
+      ctx.ambience.setSurface('stone');
+    }
+    if (ctx.systems.animals && ctx.systems.animals.onLocationChange) {
+      ctx.systems.animals.onLocationChange();
+    }
+
+    // боёвка живёт только в подземелье: в деревне факела нет и теней нет
+    if (ctx.systems.combat) {
+      ctx.systems.combat.setActive(true);
+      if (ctx.systems.monsters) ctx.systems.monsters.spawn();
+    }
+    // печати яруса снова закрыты, а босс снова запечатан
+    if (ctx.systems.progression) ctx.systems.progression.reset();
+
+    const sp = level.spawn;
+    ctx.player.teleport(sp.x, sp.z, sp.yaw);
+    ctx.player.y = 0; ctx.player.vy = 0; ctx.player.camY = null;
+    ctx.player.keys.clear();
+
+    ctx.ui.toast(level.line || 'Подземелье.', 3200);
+    if (ctx.onLocationChanged) ctx.onLocationChanged();
+  }
+
+  /**
+   * Точки яруса: спуск вниз, подъём наверх, детали и факелы.
+   *
+   * Точки помечены номером яруса: у каждого яруса своя система координат,
+   * и без метки точка одного яруса срабатывала бы в другом.
+   *
+   * @param {object} level ярус
+   * @param {number} index номер яруса
+   */
+  function registerLevelInteractions(level, index) {
+    if (!level.procedural) return;
+    const levelNum = index + 1;
+
+    // спуск вниз — только когда печать упала
+    add(new THREE.Vector3(level.exit.x, level.exit.y + 1.0, level.exit.z), 2.8,
+      'Спуститься глубже', () => {
+        const seal = (level.seals || []).find((s) => s.id === 'descent');
+        if (seal && !seal.open) {
+          const m = ctx.systems.monsters;
+          const counts = m && m.zoneCounts ? m.zoneCounts() : null;
+          const left = counts && counts[level.zone.id] ? counts[level.zone.id].alive : 0;
+          ctx.ui.toast(left > 0
+            ? `Печать спуска не пускает дальше: в зале осталось врагов — ${left}.`
+            : 'Печать спуска слабеет…', 3200);
+          return;
+        }
+        dungeonRun.descend();
+      }, 'dungeon', index);
+
+    // подъём наверх: с первого яруса — на поверхность, с остальных — выше
+    const upLabel = index === 0
+      ? 'Подняться на поверхность'
+      : `Подняться на ${ORDINAL[index - 1]} ярус`;
+    add(new THREE.Vector3(level.up.x, level.up.y + 1.0, level.up.z), 2.6, upLabel, () => {
+      if (index === 0) {
+        setLocation('village');
+        return;
+      }
+      dungeonRun.ascend();
+    }, 'dungeon', index);
+
+    // точки для осмотра
+    level.spots.forEach((spot) => {
+      add(spot.pos.clone(), 2.6, 'Осмотреть', () => {
+        ctx.ui.toast(spot.line, 3600);
+      }, 'dungeon', index);
+    });
+
+    // снимаемые факелы: забрать свет себе
+    (level.torchBrackets || []).forEach((b) => {
+      add(new THREE.Vector3(b.x, b.y, b.z), 2.4, 'Снять факел с кронштейна', () => {
+        if (b.taken) return;
+        b.taken = true;
+        if (b.flame) b.flame.visible = false;
+        if (b.light) b.light.intensity = 0;
+        const combat = ctx.systems.combat;
+        if (combat) combat.state.fuel = 100;
+        if (ctx.ambience) ctx.ambience.torchLight();
+        ctx.ui.toast('Факел с кронштейна теперь у вас в руке. Вокруг стало темнее.', 3200);
+      }, 'dungeon', index);
+    });
+
+    // «Ярус N» в подсказке над головой
+    ctx.ui.toast(`Ярус ${levelNum}: ${level.name}.`, 2600);
+  }
+
+  /** Порядковые числительные для названий ярусов. */
+  const ORDINAL = ['', 'первый', 'второй', 'третий', 'четвёртый', 'пятый'];
+
+  const dungeonRun = createDungeonRun(ctx, {
+    bossLevel,
+    switchLevel,
+    onBuilt: registerLevelInteractions,
+    seedBase: () => 1,
+  });
 
   /* ---------------- взаимодействия внутри локаций ---------------- */
   const add = ctx.systems.interactions.add;
@@ -388,7 +591,15 @@ export function createLocations(ctx) {
     'Спуститься в подземелье', () => setLocation('dungeon'));
 
   add(new THREE.Vector3(dungeonLoc.exit.x, dungeonLoc.exit.y, dungeonLoc.exit.z), 3.0,
-    'Подняться на поверхность', () => setLocation('village'), 'dungeon');
+    'Подняться на поверхность', () => setLocation('village'), 'dungeon', BOSS_INDEX);
+
+  // Подъём из зала Врат на четвёртый ярус: тот самый спуск, через который
+  // игрок сюда пришёл. Пещера у входа — узкое место, откуда можно вернуться.
+  add(new THREE.Vector3(0, 1.4, -24.4), 2.6, 'Подняться на четвёртый ярус', () => {
+    if (dungeonRun.ascend()) {
+      ctx.ui.toast('Наверх, к склепу големов. Там пахнет железом и сыростью.', 2800);
+    }
+  }, 'dungeon', BOSS_INDEX);
 
   /* ---- переход между ярусами: лестницы нет, спуск мгновенный ---- */
   // Спуск в зал Врат: у края шахты. Пока печать шахты держит — не спустишься.
@@ -408,7 +619,7 @@ export function createLocations(ctx) {
       ctx.player.y = 0; ctx.player.vy = 0; ctx.player.camY = null;
       ctx.player.keys.clear();
       ctx.ui.toast('Зал Врат. Здесь холоднее, и из глубины тянет чьим-то дыханием.', 3000);
-    }, 'dungeon');
+    }, 'dungeon', BOSS_INDEX);
 
   // Подъём обратно: из ниши шахты, со стороны зала Врат.
   add(new THREE.Vector3(dungeonLoc.shaftBottom.x, dungeonLoc.shaftBottom.y + 1.0, dungeonLoc.shaftBottom.z), 2.8,
@@ -417,7 +628,7 @@ export function createLocations(ctx) {
       ctx.player.y = 0; ctx.player.vy = 0; ctx.player.camY = null;
       ctx.player.keys.clear();
       ctx.ui.toast('Кристальный зал. Снова холодный свет и тишина.', 2600);
-    }, 'dungeon');
+    }, 'dungeon', BOSS_INDEX);
 
   const dungeonLines = [
     'Кристаллы растут прямо из камня, ладонь от них стынет. В долине таких не сыщешь.',
@@ -446,7 +657,7 @@ export function createLocations(ctx) {
           if (ctx.ambience) ctx.ambience.crystalChime();
         }
         ctx.ui.toast(dungeonLines[i % dungeonLines.length], 3600);
-      }, 'dungeon');
+      }, 'dungeon', BOSS_INDEX);
   });
 
   // снимаемые факелы на кронштейнах: забрать свет себе
@@ -460,7 +671,7 @@ export function createLocations(ctx) {
       if (combat) combat.state.fuel = 100;
       if (ctx.ambience) ctx.ambience.torchLight();
       ctx.ui.toast('Факел с кронштейна теперь у вас в руке. Вокруг стало темнее.', 3200);
-    }, 'dungeon');
+    }, 'dungeon', BOSS_INDEX);
   });
 
   // прикосновение к Вратам — самый мрачный момент локации
@@ -482,7 +693,7 @@ export function createLocations(ctx) {
         ctx.ui.toast('Самоцвет холодит ладонь, и на миг кажется, что из глубины '
           + 'кто-то коснулся её в ответ. Где-то внизу глухо ударило. Потом всё стихло.', 5200);
       }
-    }, 'dungeon');
+    }, 'dungeon', BOSS_INDEX);
 
   // ---- комнаты второго этажа: переночевать ----
   const nightLines = [
@@ -563,5 +774,15 @@ export function createLocations(ctx) {
     updateNpc,
     /** Текущая локация. */
     get current() { return current; },
+    /** Активный ярус подземелья.
+     *
+     *  Если подземелье ещё не открыто, отдаём зал Врат: так «звери в
+     *  пещере» можно расставить и не заходя в подземелье.
+     */
+    get activeDungeon() { return activeLevel || bossLevel(); },
+    /** Менеджер спуска по ярусам. */
+    dungeonRun,
+    /** Описания процедурных ярусов (для проверок и подсказок). */
+    dungeonLevels: DUNGEON_LEVELS,
   };
 }

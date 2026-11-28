@@ -40,6 +40,15 @@ const res = await page.evaluate(async () => {
   await new Promise((r) => setTimeout(r, 200));
   ok(d.loc === 'dungeon', `переход в подземелье: loc=${d.loc}`);
 
+  // Подземелье теперь — спуск по ярусам: вход ведёт на первый, процедурный
+  // ярус, а шахта, зал Врат и печати — это уже пятый ярус. Старые проверки
+  // маршрута относятся к нему, поэтому прыгаем туда.
+  const firstLevel = d.ctx.dungeonLevel;
+  ok(firstLevel === 0, `вход ведёт на первый ярус: ${firstLevel + 1}`);
+  d.dungeonRun.enter(4);
+  await new Promise((r) => setTimeout(r, 300));
+  ok(d.ctx.dungeonLevel === 4, `в зале Врат: ярус ${d.ctx.dungeonLevel + 1}`);
+
   const spot = d.dungeonLoc;
   if (!spot) { log.push('✗ локация подземелья недоступна'); return log; }
 

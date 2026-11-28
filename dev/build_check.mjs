@@ -400,7 +400,7 @@ const res = await page.evaluate(() => {
         const L = ctx.loc === 'tavern' ? d.tavernLoc
           : ctx.loc === 'barn' ? d.barnLoc
             : ctx.loc === 'church' ? d.churchLoc
-              : ctx.loc === 'dungeon' ? d.dungeonLoc : null;
+              : ctx.loc === 'dungeon' ? d.getActiveDungeon() : null;
         if (L) {
           rec.spawnInWall = hitsAt(L.colliders.boxes, p.pos.x, p.pos.z, 0).length;
           rec.spawnInWallPad = hitsAt(L.colliders.boxes, p.pos.x, p.pos.z, 0.34).length;
