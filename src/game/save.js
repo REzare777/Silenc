@@ -321,6 +321,11 @@ export function snapshot(ctx) {
     // и без него игрок после загрузки оказался бы в стене чужого зала
     dungeonLevel: typeof ctx.dungeonLevel === 'number' && ctx.dungeonLevel >= 0
       ? ctx.dungeonLevel : null,
+    // самый глубокий ярус, куда игрок доходил: с него начнётся новая вылазка
+    dungeonDeepest: (() => {
+      const run = ctx.systems && ctx.systems.locations && ctx.systems.locations.dungeonRun;
+      return run && typeof run.deepest === 'number' ? run.deepest : null;
+    })(),
     inv: slots,
     invSel: inv ? inv.sel : 0,
     caught: ctx.caught ? { ...ctx.caught } : {},
@@ -449,9 +454,12 @@ export function applySnapshot(ctx, data) {
   }
   // подземелье: сначала вернуть игрока на тот ярус, где он был сохранён,
   // иначе координаты окажутся в стенах другого зала
-  if (loc === 'dungeon' && typeof data.dungeonLevel === 'number' && data.dungeonLevel >= 0) {
-    const run = ctx.systems && ctx.systems.locations && ctx.systems.locations.dungeonRun;
-    if (run && typeof run.enter === 'function') {
+  const run = ctx.systems && ctx.systems.locations && ctx.systems.locations.dungeonRun;
+  if (run) {
+    // вспомнить, до какого яруса доходили: новая вылазка начнётся с него.
+    // Это нужно и когда игрок на поверхности — глубина вылазки не теряется
+    if (typeof data.dungeonDeepest === 'number') run.setDeepest(data.dungeonDeepest);
+    if (loc === 'dungeon' && typeof data.dungeonLevel === 'number' && data.dungeonLevel >= 0) {
       const wasLoading = ctx.loading;
       ctx.loading = true;
       try {

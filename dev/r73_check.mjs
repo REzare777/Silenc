@@ -262,6 +262,128 @@ ok('есть выход на поверхность с первого яруса
 ok('на поверхности', out.loc === 'village', out.loc);
 ok('вышли у входа в подземелье', out.near < 8, `${out.near.toFixed(1)} м`);
 
+/* ------------------------------------------------------------------
+ *  9. Пеший проход: до проёма можно дойти, шаг в него ведёт вниз
+ * ------------------------------------------------------------------ */
+console.log('=== 9. Пеший проход ===');
+const walk = await page.evaluate(async () => {
+  const d = window.__dbg;
+  const p = d.player;
+  d.dungeonRun.enter(0);
+  await new Promise((r) => setTimeout(r, 300));
+  const L = d.getActiveDungeon();
+  p.teleport(L.spawn.x, L.spawn.z, L.spawn.yaw);
+  p.y = 0; p.vy = 0; p.grounded = true; p.keys.clear();
+  p.groundY = p.groundAt(p.pos.x, p.pos.z);
+
+  const walkTo = (tx, tz, max = 900, tol = 0.35) => {
+    for (let i = 0; i < max; i++) {
+      const dx = tx - p.pos.x, dz = tz - p.pos.z;
+      if (Math.hypot(dx, dz) < tol) return true;
+      p.yaw = Math.atan2(-dx, -dz);
+      p.keys.add('KeyW');
+      p.update(1 / 60);
+      p.keys.clear();
+    }
+    return Math.hypot(tx - p.pos.x, tz - p.pos.z) < tol;
+  };
+
+  // пешком к проёму: печать держит, но подойти можно вплотную
+  walkTo(L.exit.x, L.exit.z - 0.6);
+  const stopDist = Math.hypot(p.pos.x - L.exit.x, p.pos.z - L.exit.z);
+  const stuckInHole = Math.hypot(p.pos.x - L.exit.x, p.pos.z - L.exit.z) < 0.5;
+
+  // выход наверх: к решётке у входа — и за её пределы не выйти
+  walkTo(L.up.x, L.up.z - 1.2);
+  const outDist = Math.hypot(p.pos.x - L.up.x, p.pos.z - L.up.z);
+
+  // чистим ярус
+  const m = d.ctx.systems.monsters;
+  for (const x of m.list) { x.hp = 0; x.dying = 0.75; x.state = 'dead'; x.veil = 0; }
+  d.dungeonRun.update(0.05);
+  const sealOpen = L.seals.find((s) => s.id === 'descent').open;
+
+  // шаг в проём — перенос должен быть сразу
+  walkTo(L.exit.x, L.exit.z + 1.0);
+  d.dungeonRun.update(0.05);
+  return {
+    stopDist: +stopDist.toFixed(2),
+    stuckInHole,
+    outDist: +outDist.toFixed(2),
+    sealOpen,
+    level: d.ctx.dungeonLevel,
+    hud: (document.getElementById('sealText') || {}).textContent || '',
+  };
+});
+ok('к проёму можно дойти пешком', walk.stopDist < 3.2, `остановился в ${walk.stopDist} м`);
+ok('печать держит проём', walk.stuckInHole === false);
+ok('из яруса не выйти на волю', walk.outDist < 2.5, `подошёл к решётке на ${walk.outDist} м`);
+ok('печать спуска упала после зачистки', walk.sealOpen === true);
+ok('шаг в проём переносит на следующий ярус', walk.level === 1, `ярус ${walk.level + 1}`);
+ok('подсказка после зачистки', /зачищен/.test(walk.hud), walk.hud);
+
+/* ------------------------------------------------------------------
+ *  10. Подписи подъёма и глубина спуска в сохранении
+ * ------------------------------------------------------------------ */
+console.log('=== 10. Подписи и сохранение ===');
+const labels = await page.evaluate(async () => {
+  const d = window.__dbg;
+  const out = {};
+  for (const i of [1, 2, 3]) {
+    d.dungeonRun.enter(i);
+    await new Promise((r) => setTimeout(r, 250));
+    const it = d.interactables.find((x) => x.where === 'dungeon' && x.level === i
+      && /Подняться/.test(x.label || ''));
+    out[`ярус${i + 1}`] = it ? it.label : null;
+  }
+  return out;
+});
+for (const [k, v] of Object.entries(labels)) {
+  ok(`подпись подъёма с ${k} читается`, !!v && !/\s\s/.test(v) && /ярус$/.test(v), v);
+}
+
+const depth = await page.evaluate(async () => {
+  const d = window.__dbg;
+  d.dungeonRun.enter(3);
+  await new Promise((r) => setTimeout(r, 300));
+  if (d.ctx.saveGame) d.ctx.saveGame(true);
+  const raw = d.ctx.readSave ? d.ctx.readSave() : null;
+  return {
+    deepest: d.dungeonRun.deepest,
+    savedDeepest: raw ? raw.dungeonDeepest : null,
+    savedLevel: raw ? raw.dungeonLevel : null,
+  };
+});
+ok('глубина спуска запомнена', depth.deepest >= 3, `ярус ${depth.deepest + 1}`);
+ok('глубина спуска попала в сохранение', depth.savedDeepest >= 3, `${depth.savedDeepest}`);
+
+/* ------------------------------------------------------------------
+ *  11. Зверинец показывает новые ярусы, а не прежние зоны
+ * ------------------------------------------------------------------ */
+console.log('=== 11. Зверинец ===');
+const beasts = await page.evaluate(() => {
+  const b = window.__dbg.ctx.systems.bestiary;
+  const rows = b.entries();
+  const pick = (id) => {
+    const r = rows.find((x) => x.id === id);
+    return r ? r.where : null;
+  };
+  return {
+    slime: pick('slime_red'),
+    ghost: pick('ghost'),
+    goblin: pick('goblin_sword'),
+    boss: pick('orc_boss'),
+    levels: window.__dbg.dungeonLevels.map((l) => l.name),
+  };
+});
+ok('слизни — в «Слизевом зале»', beasts.slime === 'Слизевой зал', beasts.slime);
+ok('призрак — в «Склепе големов»', beasts.ghost === 'Склеп големов', beasts.ghost);
+ok('гоблин — во «Входной пади»', beasts.goblin === 'Входная падь', beasts.goblin);
+ok('босс — в зале Врат', beasts.boss === 'Зал Врат', beasts.boss);
+ok('названия ярусов совпадают с описанием',
+  beasts.levels.join(',') === 'Входная падь,Костяной зал,Слизевой зал,Склеп големов',
+  beasts.levels.join(', '));
+
 console.log('ошибки в консоли:', errs.length, errs.slice(0, 5));
 console.log(bad ? `ПРОВАЛЕНО проверок: ${bad}` : 'Все проверки пройдены');
 await browser.close();

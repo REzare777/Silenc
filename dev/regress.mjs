@@ -9,7 +9,10 @@ await page.goto('http://127.0.0.1:4205/', { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => window.__villageReady === true, null, { timeout: 180000 });
 await page.click('#begin');
 await page.waitForTimeout(2000);
-const ok = (n, c) => console.log(`${c ? '✓' : '✗'} ${n}`);
+let bad = 0;
+// счётчик упавших проверок: без него прогонщик не видит «✗» —
+// тест печатал крестик, но выходил с кодом 0
+const ok = (n, c) => { if (!c) bad++; console.log(`${c ? '✓' : '✗'} ${n}`); };
 
 // 1. прыжок
 const jmp = await page.evaluate(() => {
@@ -94,5 +97,9 @@ await page.waitForTimeout(800);
 const toast = await page.evaluate(() => document.querySelector('#toast')?.textContent || '');
 ok(`взаимодействие у колодца: "${toast.slice(0, 40)}"`, toast.length > 3);
 
-console.log('\nошибки:', errs.length ? errs.join(' | ') : 'нет');
+console.log(`\nошибок в проверках: ${bad}`);
+console.log('ошибки:', errs.length ? errs.join(' | ') : 'нет');
 await browser.close();
+// process.exit после закрытия: SwiftShader иногда не отпускает GPU-процесс,
+// и node hang'ает — тест-зависание не должно выглядеть как падение.
+process.exit(bad || errs.length ? 1 : 0);

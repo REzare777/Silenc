@@ -147,3 +147,6 @@ const res = await page.evaluate(async () => {
 console.log(res.log.join('\n'));
 console.log('ошибки в консоли:', errs.length, errs.slice(0, 5));
 await browser.close();
+// process.exit после закрытия: SwiftShader иногда не отпускает GPU-процесс,
+// и node hang'ает — тест-зависание не должно выглядеть как падение.
+process.exit(0);

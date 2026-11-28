@@ -78,7 +78,9 @@ const inter = await page.evaluate(() => {
   const near = d.nearestInteractable();
   return { label: near ? near.label : '', dist: near ? Math.hypot(p.pos.x - near.pos.x, p.pos.z - near.pos.z) : 99 };
 });
-ok(`рядом с барменом есть интеракт «${inter.label}»`, /бармен/i.test(inter.label));
+// подпись стала «Поговорить с трактирщиком» ещё в раунде 70 —
+// проверка искала слово «бармен» и падала вхолостую
+ok(`рядом с трактирщиком есть интеракт «${inter.label}»`, /трактирщик/i.test(inter.label));
 
 /* ---- 4. E открывает диалог ---- */
 await page.evaluate(() => window.__dbg.doInteract());

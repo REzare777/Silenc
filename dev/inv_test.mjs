@@ -188,3 +188,6 @@ await page.waitForTimeout(400);
 console.log(JSON.stringify(out, null, 1));
 console.log('ошибки:', errs.length ? errs : 'нет');
 await browser.close();
+// process.exit после закрытия: SwiftShader иногда не отпускает GPU-процесс,
+// и node hang'ает — тест-зависание не должно выглядеть как падение.
+process.exit(0);

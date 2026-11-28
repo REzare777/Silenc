@@ -77,3 +77,6 @@ console.log('уникальность подписей:', res.unique);
 console.log('подписи:', res.names.join(' | '));
 console.log('ошибки:', errs.length, errs.slice(0, 3));
 await browser.close();
+// process.exit после закрытия: SwiftShader иногда не отпускает GPU-процесс,
+// и node hang'ает — тест-зависание не должно выглядеть как падение.
+process.exit(0);

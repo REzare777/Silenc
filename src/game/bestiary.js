@@ -24,6 +24,7 @@
  */
 
 import { MONSTERS, TIERS, ZONES, LOOT_TABLE } from './monsters.js';
+import { DUNGEON_LEVELS } from '../world/dungeonLevel.js';
 import { LOOT } from './items.js';
 
 /**
@@ -38,6 +39,27 @@ function itemName(id) {
 }
 
 /**
+ * Где водится порода.
+ *
+ *  Раньше порода привязывалась к ступени силы: «обычные» — значит
+ *  «Кристальный зал». Теперь подземелье разбито на яруса, и у каждой
+ *  породы своё место: слизни водятся в «Слизевом зале», призрак — в
+ *  «Склепе големов». Показываем ярус, где породу встречаешь впервые,
+ *  а для тех, кто остался только в зале Врат, — название его зала.
+ *
+ * @param {object} spec порода
+ * @returns {string[]} где водится
+ */
+function homeOf(spec) {
+  if (spec.boss) return ['Зал Врат'];
+  for (const lvl of DUNGEON_LEVELS) {
+    if (lvl.kinds.indexOf(spec.id) >= 0) return [lvl.name];
+  }
+  const zone = ZONES.find((z) => z.tier === spec.tier);
+  return zone ? [zone.name] : ['Зал Врат'];
+}
+
+/**
  * Собрать «Зверинец» — список пород, готовых к показу.
  *
  * @returns {object[]} породы по ступеням силы
@@ -47,13 +69,9 @@ export function buildBestiary() {
   return MONSTERS
     .map((spec) => {
       const tier = tierById.get(spec.tier) || TIERS[0];
-      // где водится: все зоны этой ступени. Босс стоит отдельно —
+      // где водится: свой ярус у каждой породы. Босс стоит отдельно —
       // в зале Врат, у самых Врат.
-      const where = spec.boss
-        ? ['Зал Врат']
-        : ZONES.filter((z) => z.tier === spec.tier)
-          .map((z) => z.name)
-          .filter((n, i, arr) => arr.indexOf(n) === i);
+      const where = homeOf(spec);
       return {
         id: spec.id,
         name: spec.name,

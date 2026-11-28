@@ -146,7 +146,9 @@ export function createDungeonRun(ctx, hooks) {
     const counts = m.zoneCounts ? m.zoneCounts() : null;
     const c = counts ? counts[lvl.zone.id] : null;
     const left = c ? c.alive : 0;
-    const hud = `Ярус ${lvl.num}: в зале осталось врагов — ${left}`;
+    const hud = cleared
+      ? `Ярус ${lvl.num}: зачищен — проём вниз открыт`
+      : `Ярус ${lvl.num}: в зале осталось врагов — ${left}`;
     if (hud !== lastHud) {
       lastHud = hud;
       if (ctx.ui && ctx.ui.setSeal) ctx.ui.setSeal(hud);
@@ -163,21 +165,37 @@ export function createDungeonRun(ctx, hooks) {
       descendT = DESCEND_DELAY;
     }
 
-    // 3) перенос на следующий ярус
+    // 3) шагнул в открывшийся проём — значит, пора глубже.
+    //    Проверяем раньше отсчёта: проём открыт, и стоять в нём незачем.
+    if (cleared && ctx.player) {
+      const p = ctx.player.pos;
+      if (Math.hypot(p.x - lvl.exit.x, p.z - lvl.exit.z) < 1.3) {
+        descendT = 0;
+        descend();
+        return;
+      }
+    }
+
+    // 4) перенос на следующий ярус — если игрок не пошёл в проём сам
     if (descendT > 0) {
       descendT -= dt;
       if (descendT <= 0) {
         descendT = 0;
         descend();
       }
-      return;
     }
+  }
 
-    // 4) шагнул в открывшийся проём — значит, пора глубже
-    if (cleared && ctx.player) {
-      const p = ctx.player.pos;
-      if (Math.hypot(p.x - lvl.exit.x, p.z - lvl.exit.z) < 1.3) descend();
-    }
+  /**
+   * Вспомнить, до какого яруса игрок доходил.
+   *
+   * Нужно после загрузки сохранения: без этого вылазка в подземелье
+   * начиналась бы с первого яруса, хотя игрок уже уходил глубже.
+   *
+   * @param {number} i номер яруса
+   */
+  function setDeepest(i) {
+    if (typeof i === 'number' && i > deepest && i <= BOSS_INDEX) deepest = i;
   }
 
   /**
@@ -199,7 +217,7 @@ export function createDungeonRun(ctx, hooks) {
   }
 
   return {
-    levels, current, ensure, enter, start, descend, ascend, update, state,
+    levels, current, ensure, enter, start, descend, ascend, update, state, setDeepest,
     get index() { return index; },
     get deepest() { return deepest; },
     get cleared() { return cleared; },

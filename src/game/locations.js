@@ -391,7 +391,6 @@ export function createLocations(ctx) {
    */
   function registerLevelInteractions(level, index) {
     if (!level.procedural) return;
-    const levelNum = index + 1;
 
     // спуск вниз — только когда печать упала
     add(new THREE.Vector3(level.exit.x, level.exit.y + 1.0, level.exit.z), 2.8,
@@ -410,9 +409,11 @@ export function createLocations(ctx) {
       }, 'dungeon', index);
 
     // подъём наверх: с первого яруса — на поверхность, с остальных — выше
+    // (ORDINAL[index] — порядковый номер того яруса, на который поднимаемся:
+    //  со второго — на первый, с пятого — на четвёртый)
     const upLabel = index === 0
       ? 'Подняться на поверхность'
-      : `Подняться на ${ORDINAL[index - 1]} ярус`;
+      : `Подняться на ${ORDINAL[index]} ярус`;
     add(new THREE.Vector3(level.up.x, level.up.y + 1.0, level.up.z), 2.6, upLabel, () => {
       if (index === 0) {
         setLocation('village');
@@ -441,9 +442,6 @@ export function createLocations(ctx) {
         ctx.ui.toast('Факел с кронштейна теперь у вас в руке. Вокруг стало темнее.', 3200);
       }, 'dungeon', index);
     });
-
-    // «Ярус N» в подсказке над головой
-    ctx.ui.toast(`Ярус ${levelNum}: ${level.name}.`, 2600);
   }
 
   /** Порядковые числительные для названий ярусов. */
