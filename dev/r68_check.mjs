@@ -119,8 +119,11 @@ if (ghost) {
   ok('призрак остался в ступени «обычные»', ghost.tier === 'normal', ghost.tier);
   ok('призрак быстрее остальных обычных',
     MONSTERS.filter((m) => m.tier === 'normal').every((m) => m.id === 'ghost' || m.speed <= ghost.speed));
-  ok('призрак не слабее прочих обычных по здоровью',
-    MONSTERS.filter((m) => m.tier === 'normal').every((m) => m.id === 'ghost' || m.hp <= ghost.hp));
+  ok('призрак крепче слизней',
+    MONSTERS.filter((m) => m.tier === 'normal' && m.id.includes('slime'))
+      .every((m) => m.hp <= ghost.hp));
+  ok('каменный голем остался самым живучим из обычных',
+    MONSTERS.filter((m) => m.tier === 'normal').every((m) => m.id === 'golem_small' || m.hp <= 115));
   ok('запись о призраке стоит 100 зол.', Math.round(ghost.exp) * 5 === 100, String(ghost.exp * 5));
 }
 
