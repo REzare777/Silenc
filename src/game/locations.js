@@ -26,7 +26,7 @@ import { buildHomeInterior, HOME_NAMES } from '../world/homes.js';
 import { buildChurchInterior, CHURCH_NAME } from '../world/church.js';
 import { barkeep } from '../world/npc.js';
 import { createNpc } from './npc.js';
-import { tavernDoor, barnExitPoint, dungeonGate, PLAYER_HOME, HOME_LINES } from './layout.js';
+import { tavernDoor, barnExitPoint, dungeonGate, HOME_LINES } from './layout.js';
 
 /**
  * Создаёт подсистему локаций.
@@ -536,18 +536,11 @@ export function createLocations(ctx) {
       }, 'tavern');
   });
 
-  /* ---- дом игрока: кровать, в которой можно переночевать ---- */
-  // Свой дом открыт всегда, хоть днём, хоть ночью, — и это единственное
-  // место в округе, где можно спокойно дождаться утра.
-  {
-    const loc = homeLocs[PLAYER_HOME.index];
-    if (loc && loc.bed) {
-      add(loc.bed.clone(), 2.0, 'Лечь и поспать', () => {
-        sleepThroughNight('Вы ложитесь на сухую постель. Сон приходит сразу — '
-          + 'а будят вас уже петухи.');
-      }, `home${PLAYER_HOME.index}`);
-    }
-  }
+  /* ---- дом игрока: спать тут уже негде ---- */
+  // Кровати в своём доме больше нет (по вашей просьбе дом пустой), поэтому
+  // переночевать можно только в трактире: у Хорта или в комнатах второго
+  // этажа. Дом остаётся открытым всегда — зайти и посмотреть можно.
+  // Если в доме появится постель, точка «Лечь и поспать» вернётся сюда.
 
   return {
     setLocation,

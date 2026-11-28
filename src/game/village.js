@@ -488,7 +488,7 @@ export function createVillage(ctx) {
       // просто одним из двенадцати. Теперь он стоит на поляне у опушки,
       // справа от дороги к пещере (место — как на скриншоте игрока), и стал
       // «твоим»: фасадом к дороге, дверь открыта.
-      [PLAYER_HOME.x, PLAYER_HOME.z, { w: 5.5, d: 4.6, h: 3.25, roof: 'thatch', floors: 1 }],
+      [PLAYER_HOME.x, PLAYER_HOME.z, { w: PLAYER_HOME.w, d: PLAYER_HOME.d, h: PLAYER_HOME.h, roof: 'thatch', floors: 1 }],
       [19, -34, { w: 5.5, d: 4.6, h: 3.25, roof: 'thatch', floors: 1 }],
     ];
     const wallKinds = ['plaster', 'plasterWarm', 'plasterGrey'];

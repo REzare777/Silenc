@@ -97,12 +97,26 @@ const res = await page.evaluate(() => {
   const otherIt = (ctx.interactables || []).find((i) => i.label === 'Запертая дверь дома');
   out.otherLocked = !!otherIt;
 
-  /* ---------- 3. сон на кровати ---------- */
+  /* ---------- 3. сон: в своём доме кровати больше нет ---------- */
+  // По вашей просьбе дом игрока пустой, включая кровать. Переночевать
+  // теперь можно в трактире: в комнатах второго этажа («Переночевать в
+  // комнате …») или у Хорта.
   {
     d.setLocation('home10');
-    const sleepIt = (ctx.interactables || []).find((i) => i.label === 'Лечь и поспать');
+    out.homeSleepInteract = !!(ctx.interactables || [])
+      .find((i) => i.label === 'Лечь и поспать');
+    d.setLocation('tavern');
+    const room = (d.tavernLoc?.rooms || [])[0];
+    const sleepIt = (ctx.interactables || []).find((i) => i.label === 'Лечь и поспать')
+      || (ctx.interactables || []).find((i) => /^Переночевать в комнате/.test(i.label));
     out.sleepInteract = !!sleepIt;
     if (sleepIt) {
+      // ночевать можно только на втором этаже: встаём к кровати и ставим
+      // игрока на настил
+      if (room) {
+        ctx.player.teleport(room.bedX, room.bedZ);
+        ctx.player.groundY = 4.2;          // высота настила второго этажа
+      }
       const day0 = ctx.calendar.day;
       const hp0 = ctx.stats.hp;
       ctx.stats.hp = 1;                       // «ранен» — чтобы было видно, что сон лечит
@@ -252,8 +266,9 @@ const checks = [
   ['в свой дом пускают и ночью', res.inHome === 'home10' && res.phase === 'night'],
   ['дом называется «Ваш дом у дороги»', res.homeName === 'Ваш дом у дороги'],
   ['чужие дома заперты по-прежнему', res.otherLocked],
-  ['в доме есть кровать', res.hasBed],
-  ['на кровати можно поспать', res.sleepInteract && res.sleepOk],
+  ['в своём доме кровати нет — дом пустой', !res.hasBed],
+  ['в доме нечего разглядывать', !res.homeSleepInteract],
+  ['переночевать можно в трактире', res.sleepInteract && res.sleepOk],
   ['сон лечит и сдвигает день', res.sleep && res.sleep.day1 !== res.sleep.day0 && res.sleep.hp1 > 1],
   ['к дому ведёт тропа', res.trailAtDoor < 1.5],
   ['доска стоит у дома', res.boardNearHouse < 6],

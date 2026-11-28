@@ -19,7 +19,7 @@
  *  @module game/roads
  */
 
-import { DUNGEON_TRAIL, dungeonGate } from './layout.js';
+import { DUNGEON_TRAIL, dungeonGate, homeCliffTrail } from './layout.js';
 
 /** Ширина главной улицы (вдоль Z). */
 export const MAIN_W = 7.4;
@@ -66,8 +66,11 @@ export const TRAILS = [
    *
    * Дом стоит на поляне у опушки, справа от дороги, и в него ведёт короткий
    * ответвок от полотна прямо к крыльцу: ступени дома выходят к дороге.
+   *
+   * Точки тропы считаются от двери (`homeCliffTrail`), поэтому при сдвиге
+   * дома тропа едет вместе с ним и всегда приходит к порогу.
    */
-  { id: 'homeCliff', pts: [[-12.66, -28.41], [-11.9, -29.65], [-10.92, -31.07]] },
+  { id: 'homeCliff', pts: homeCliffTrail() },
 
   /* --- дорога к скале ---
    *
