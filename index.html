@@ -337,6 +337,8 @@
   /* ---------- кнопки титульного экрана ---------- */
   #startBtns{display:flex;flex-direction:column;align-items:center;gap:12px;margin:26px auto 24px;max-width:420px}
   #startRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .langRow{display:flex;justify-content:center;margin:-10px auto 20px;pointer-events:auto}
+  .langRow .seg{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
   #startBtns button{appearance:none;font:inherit;cursor:pointer;transition:.22s;pointer-events:auto;
     border-radius:11px;text-transform:uppercase;letter-spacing:.18em;font-size:11.5px;padding:11px 24px;
     border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--ink-dim)}
@@ -656,7 +658,7 @@
     #viewCanvas{width:100%;height:180px}
   }
 </style>
-  <script type="module" crossorigin src="./assets/index-CHkxGbcz.js"></script>
+  <script type="module" crossorigin src="./assets/index-_afaellP.js"></script>
 </head>
 <body>
 <script>
@@ -857,6 +859,11 @@
       </div>
       <div id="settings" class="panel">
         <h3>Настройки</h3>
+        <div class="row"><span>Язык</span>
+          <div class="seg" id="segLang">
+            <button data-lang="ru" class="on">Русский</button><button data-lang="en">English</button>
+          </div>
+        </div>
         <div class="row"><span>Качество</span>
           <div class="seg" id="segQ">
             <button data-q="low">Низкое</button><button data-q="med" class="on">Среднее</button><button data-q="high">Высокое</button>
@@ -909,6 +916,12 @@
       <div id="startRow">
         <button id="continue" class="hidden">Продолжить<span id="contDay"></span></button>
         <button id="loadGame">Загрузить игру</button>
+      </div>
+    </div>
+
+    <div class="langRow">
+      <div class="seg" id="segLangStart">
+        <button data-lang="ru" class="on">Русский</button><button data-lang="en">English</button>
       </div>
     </div>
 
