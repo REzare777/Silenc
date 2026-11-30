@@ -100,6 +100,18 @@ import { ViewModel } from './game/viewmodel.js';
 import { bindSettings, loadVolume, loadMusicVolume, loadDifficulty } from './game/settings.js';
 import { Music } from './music.js';
 import { createColliderDebug } from './game/debug.js';
+import { initI18n, setLang, getLang, t } from './i18n.js';
+
+/* ================================================================== *
+ *  Локализация — самым первым, до любого текста на экране
+ * ================================================================== *
+ *
+ *  Здесь читается сохранённый язык и ставится перехват записи текста
+ *  в DOM. После этого всё, что игра выводит на экран, проходит через
+ *  перевод — и переключение языка работает мгновенно, без перезагрузки.
+ */
+
+initI18n();
 
 /* ================================================================== *
  *  Проверка поддержки WebGL
@@ -794,6 +806,12 @@ loadVolume(ctx);
 
 ui.onResume = () => resumeGame();
 ui.onSave = () => saveGame();
+// выбор языка в меню: переводится весь интерфейс на ходу
+ui.onLanguage = (id) => {
+  setLang(id);
+  ui.setLanguage(getLang());
+};
+ui.setLanguage(getLang());
 // «Загрузить игру…» прямо в меню паузы: список сохранений открывается
 // поверх меню, без похода на титульный экран
 ui.onLoadInMenu = () => {
@@ -1540,6 +1558,8 @@ window.__dbg = {
   /** Спуск по ярусам: активный ярус, менеджер и описания процедурных. */
   dungeonRun: locations.dungeonRun,
   getActiveDungeon: () => locations.activeDungeon,
+  /** Локализация: перевод строки и текущий язык (для автотестов). */
+  i18n: { t, setLang, getLang },
   dungeonLevels: locations.dungeonLevels,
   churchLoc: locations.churchLoc, sceneChurch: locations.sceneChurch,
   homeLocs: locations.homeLocs,

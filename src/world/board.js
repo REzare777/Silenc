@@ -12,6 +12,7 @@
 
 import * as THREE from 'three';
 import { Builder, box, cyl, mat } from './geo.js';
+import { t } from '../i18n.js';
 
 /**
  * Доска для записки.
@@ -73,7 +74,7 @@ export function noticeBoard(M, opts = {}) {
         c2d.fillStyle = 'rgba(38,28,18,.9)';
         c2d.font = 'italic 26px Georgia, serif';
         c2d.textAlign = 'center';
-        c2d.fillText(head, canvas.width / 2, 56);
+        c2d.fillText(t(head), canvas.width / 2, 56);
         c2d.beginPath();
         c2d.moveTo(60, 70); c2d.lineTo(canvas.width - 60, 70);
         c2d.strokeStyle = 'rgba(38,28,18,.5)'; c2d.lineWidth = 3; c2d.stroke();
@@ -99,7 +100,7 @@ export function noticeBoard(M, opts = {}) {
       c2d.fillStyle = 'rgba(30,22,14,.55)';
       c2d.font = 'italic 26px Georgia, serif';
       c2d.textAlign = 'center';
-      c2d.fillText('здесь можно написать', canvas.width / 2, canvas.height / 2 + 8);
+      c2d.fillText(t('здесь можно написать'), canvas.width / 2, canvas.height / 2 + 8);
     }
     tex.needsUpdate = true;
   }

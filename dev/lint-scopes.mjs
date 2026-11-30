@@ -32,6 +32,8 @@ const GLOBALS = new Set([
   'Quaternion','Euler','Raycaster','Vector4','Shape','Path','Curve','CatmullRomCurve3',
   'ExtrudeGeometry','LatheGeometry','TorusKnotGeometry','IcosahedronGeometry','OctahedronGeometry',
   'TetrahedronGeometry','Matrix4','Matrix3','Spherical','Cylindrical','Box3','Sphere','Line3',
+  // DOM
+  'Node','Element','CharacterData','Document','Text','NodeFilter',
 ]);
 
 const CTX_FIELDS = new Set([

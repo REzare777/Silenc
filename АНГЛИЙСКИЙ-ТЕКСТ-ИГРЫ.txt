@@ -1,0 +1,2790 @@
+ШЁПОТ-ДОЛИНА — АНГЛИЙСКИЕ ПЕРЕВОДЫ
+================================================================
+
+Что это: все видимые игроку строки и их английский перевод.
+Ключ словаря — русский текст. Правка перевода идёт в файлах
+src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
+
+Подстановки вида ${имя} — живые значения, их трогать нельзя.
+Всего переводов: 927
+
+"Русский"
+  → "Russian"
+
+"Русский язык"
+  → "Russian language"
+
+"M (материалы)"
+  → "M (materials)"
+
+"T (текстуры)"
+  → "T (textures)"
+
+"nav (сетка проходимости)"
+  → "nav (navigation grid)"
+
+"rng (генератор случайных чисел)"
+  → "rng (random number generator)"
+
+"doors.tavern (дверь таверны)"
+  → "doors.tavern (tavern door)"
+
+"doors.barnExit (выход из амбара)"
+  → "doors.barnExit (barn exit)"
+
+"Контекст игры не собран: не хватает — ${missing.join(', ')}"
+  → "Game context not assembled: missing — ${missing.join(', ')}"
+
+"Вы пали."
+  → "You fell."
+
+"весна"
+  → "spring"
+
+"лето"
+  → "summer"
+
+"осень"
+  → "autumn"
+
+"зима"
+  → "winter"
+
+"Границы столкновений скрыты."
+  → "Collision bounds hidden."
+
+"Границы столкновений показаны (C — скрыть)."
+  → "Collision bounds shown (C to hide)."
+
+"Последнее сохранение"
+  → "Last save"
+
+"Слот ${i}"
+  → "Slot ${i}"
+
+"Сложность: ${d.name}"
+  → "Difficulty: ${d.name}"
+
+"удочка на причале"
+  → "rod at the pier"
+
+"удочка на берегу"
+  → "rod at the shore"
+
+"Факела нет. Его продаёт кузнец Торн."
+  → "No torch. The blacksmith Torn sells them."
+
+"Факел в левой руке. F — зажечь."
+  → "Torch in your left hand. F — light it."
+
+"Факел убран."
+  → "Torch stowed."
+
+"Смола и фитиль: факел заправлен (${Math.round(combat.state.fuel)} из ${100})."
+  → "Resin and wick: torch refilled (${Math.round(combat.state.fuel)} of ${100})."
+
+"Здесь заклинания не действуют."
+  → "Spells do not work here."
+
+"нужна поддержка WebGL — включите аппаратное ускорение в браузере"
+  → "WebGL support is required — turn on hardware acceleration in your browser"
+
+"WebGL не поддерживается"
+  → "WebGL is not supported"
+
+"День ${data.day}, ${(data.season || 'spring') === 'spring' ? 'весна'⏎      : (data.season === 'summer' ? 'лето' : (data.season === 'autumn' ? 'осень' : 'зима'))}"
+  → "Day ${data.day}, ${(data.season || 'spring') === 'spring' ? 'spring'⏎      : (data.season === 'summer' ? 'summer' : (data.season === 'autumn' ? 'autumn' : 'winter'))}"
+
+"Игра сохранена."
+  → "Game saved."
+
+"Не удалось сохранить игру."
+  → "Could not save the game."
+
+"Сохранение не найдено или повреждено."
+  → "Save not found or damaged."
+
+"Сохранено в слот ${index}."
+  → "Saved to slot ${index}."
+
+"Не удалось сохранить в слот."
+  → "Could not save to the slot."
+
+"Захват мыши недоступен — осматривайтесь, зажав левую кнопку."
+  → "Pointer lock unavailable — look around by holding the left mouse button."
+
+"Добро пожаловать в долину. Ступайте куда глаза глядят."
+  → "Welcome to the valley. Go wherever your eyes take you."
+
+"С возвращением. ${ctx.calendar.label()}."
+  → "Welcome back. ${ctx.calendar.label()}."
+
+"Загружено. ${ctx.calendar.label()}."
+  → "Loaded. ${ctx.calendar.label()}."
+
+"Вы вернулись. ${ctx.calendar.label()}."
+  → "You are back. ${ctx.calendar.label()}."
+
+"Убрано в сумку."
+  → "Put into the bag."
+
+"Пёс бежит туда. Ладно, не бежит — шагает. Но решительно."
+  → "The dog runs there. Fine, it trots — but with determination."
+
+"Подсекайте! Жмите E"
+  → "Hook it! Press E"
+
+"Ждите поклёвки…"
+  → "Wait for a bite…"
+
+"закинуть удочку"
+  → "cast the line"
+
+"Посмотрите на удочку, чтобы её закинуть"
+  → "Look at the rod to cast it"
+
+"долина готова"
+  → "the valley is ready"
+
+"W — вверх, S — вниз"
+  → "W — up, S — down"
+
+"Смотрите вверх и жмите W — забраться"
+  → "Look up and press W to climb"
+
+"Смотрите вниз и жмите S — спуститься"
+  → "Look down and press S to descend"
+
+"С"
+  → "N"
+
+"СВ"
+  → "NE"
+
+"В"
+  → "E"
+
+"ЮВ"
+  → "SE"
+
+"Ю"
+  → "S"
+
+"ЮЗ"
+  → "SW"
+
+"З"
+  → "W"
+
+"СЗ"
+  → "NW"
+
+"· день ${day ?? 1}"
+  → "· day ${day ?? 1}"
+
+"последнее сохранение — день ${meta.day}, ${meta.seasonName || meta.season} · ${meta.coins} зол."
+  → "last save — day ${meta.day}, ${meta.seasonName || meta.season} · ${meta.coins} gold"
+
+"сохранений нет"
+  → "no saves"
+
+"Нечего продавать."
+  → "Nothing to sell."
+
+"даст ${m.price} зол."
+  → "for ${m.price} gold"
+
+"Продать"
+  → "Sell"
+
+"запись о породе · ${g.price} зол."
+  → "codex entry · ${g.price} gold"
+
+"урон ${g.dmg[0]}–${g.dmg[1]} · замах ${g.speed.toFixed(2)} с · ${g.price} зол."
+  → "damage ${g.dmg[0]}–${g.dmg[1]} · swing ${g.speed.toFixed(2)} s · ${g.price} gold"
+
+"${g.mana} маны за раз · ${g.price} зол."
+  → "${g.mana} mana per cast · ${g.price} gold"
+
+"${g.price} зол."
+  → "${g.price} gold"
+
+"Купить"
+  → "Buy"
+
+"В кошельке: ${coins} зол."
+  → "In the purse: ${coins} gold"
+
+"День ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} зол.${s.at ? ' · ' + fmt(s.at) : ''}"
+  → "Day ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} gold.${s.at ? ' · ' + fmt(s.at) : ''}"
+
+"пусто"
+  → "empty"
+
+"Загрузить"
+  → "Load"
+
+"Утро"
+  → "Morning"
+
+"День"
+  → "Day"
+
+"Золотой час"
+  → "Golden hour"
+
+"Сумерки"
+  → "Dusk"
+
+"Ночь"
+  → "Night"
+
+"· до смены ${m}:${String(sec).padStart(2, '0')}"
+  → "· until change ${m}:${String(sec).padStart(2, '0')}"
+
+"Пока никаких дел. Загляните к Хорту в трактир"
+  → "No jobs yet. Look in at Hort in the tavern"
+
+"или к Торну в кузню — там всегда найдётся работа."
+  → "or to Torn at the forge — there is always work there."
+
+"Награда:"
+  → "Reward:"
+
+"Изучено ${known} из ${rows.length}"
+  → "Known ${known} of ${rows.length}"
+
+"Пока никто не описан. Загляните в подземелье под скалой."
+  → "Nobody described yet. Visit the dungeon under the cliff."
+
+"здоровье"
+  → "health"
+
+"урон"
+  → "damage"
+
+"скорость"
+  → "speed"
+
+"дальность"
+  → "reach"
+
+"м"
+  → "m"
+
+"замах"
+  → "swing"
+
+"с"
+  → "s"
+
+"стойкость"
+  → "resilience"
+
+"броня"
+  → "armour"
+
+"щит"
+  → "shield"
+
+"стая"
+  → "pack"
+
+"вес"
+  → "weight"
+
+"как бить"
+  → "how to fight"
+
+"добыча"
+  → "loot"
+
+"не изучено"
+  → "unknown"
+
+"Характеристики неизвестны: этого зверя вы ещё не встречали."
+  → "Unknown stats: you have not met this creature yet."
+
+"как узнать"
+  → "how to learn"
+
+"Убейте одного такого — или купите запись у Хорта за ${r.price} зол."
+  → "Kill one — or buy an entry from Hort for ${r.price} gold."
+
+"Покинуть"
+  → "Leave"
+
+"${st.total} ${plural(st.total, 'предмет', 'предмета', 'предметов')} · ${st.kinds} ${plural(st.kinds, 'вид', 'вида', 'видов')}"
+  → "${st.total} ${plural(st.total, 'item', 'items', 'items')} · ${st.kinds} ${plural(st.kinds, 'kind', 'kinds', 'kinds')}"
+
+"В стаке: ${s.count} шт."
+  → "In the stack: ${s.count}"
+
+"Особенности"
+  → "Traits"
+
+"Где водится"
+  → "Where it lives"
+
+"Куда"
+  → "Where to"
+
+"Описание"
+  → "Description"
+
+"Шёпот-Долина · Whispervale — средневековая деревня в браузере"
+  → "Whispervale · Шёпот-Долина — a medieval village in your browser"
+
+"Описание игры"
+  → "About the game"
+
+"Шёпот-Долина — средневековая деревня в браузере"
+  → "Whispervale — a medieval village in your browser"
+
+"Шёпот-Долина (Whispervale) — уютная средневековая деревня, в которую можно"
+  → "Whispervale — a cozy medieval village you can walk right through"
+
+"пройтись прямо в браузере. Домики из фахверка, мельница с винтовой лестницей,"
+  → "in your browser. Timber-framed houses, a mill with a spiral stair,"
+
+"таверна с барменом, амбар с сеновалом, колодец, пруд с причалом, ферма, пёс,"
+  → "a tavern with a keeper, a barn with a hayloft, a well, a pond with a pier, a farm, a dog,"
+
+"котик и мрачное подземелье в скале в ста метрах от деревни."
+  → "a cat and a grim dungeon in the cliff a hundred paces from the village."
+
+"Управление: WASD — ходьба, мышь — обзор, Shift — бег, Space — прыжок,"
+  → "Controls: WASD — walk, mouse — look, Shift — run, Space — jump,"
+
+"E — взаимодействие, I — инвентарь, Esc — меню и настройки."
+  → "E — interact, I — inventory, Esc — menu and settings."
+
+"Игра работает на Three.js и WebGL, ничего не требует устанавливать."
+  → "The game runs on Three.js and WebGL — nothing to install."
+
+"Шёпот-Долина"
+  → "Whispervale"
+
+"Язык"
+  → "Language"
+
+"День 1, весна"
+  → "Day 1, spring"
+
+"идти"
+  → "walk"
+
+"бежать"
+  → "run"
+
+"прыжок"
+  → "jump"
+
+"Мышь"
+  → "Mouse"
+
+"смотреть"
+  → "look"
+
+"взаимодействовать"
+  → "interact"
+
+"время суток"
+  → "time of day"
+
+"настройки"
+  → "settings"
+
+"инвентарь"
+  → "inventory"
+
+"журнал дел"
+  → "quest log"
+
+"зверинец"
+  → "bestiary"
+
+"фото-режим"
+  → "photo mode"
+
+"убрать из рук"
+  → "put away"
+
+"пояс"
+  → "belt"
+
+"взять факел"
+  → "take torch"
+
+"зажечь факел"
+  → "light torch"
+
+"Инвентарь"
+  → "Inventory"
+
+"зол."
+  → "gold"
+
+"Пояс"
+  → "Belt"
+
+"ЛКМ"
+  → "LMB"
+
+"взять / положить"
+  → "take / put"
+
+"ПКМ"
+  → "RMB"
+
+"половина / одна"
+  → "half / one"
+
+"в пояс"
+  → "to belt"
+
+"взять из пояса в руки"
+  → "take from belt to hand"
+
+"или"
+  → "or"
+
+"— закрыть"
+  → "— close"
+
+"Пёс ждёт команды"
+  → "The dog awaits a command"
+
+"Что скажете хвостатому?"
+  → "What do you say to the shaggy one?"
+
+"Стой тут"
+  → "Stay here"
+
+"остаться на месте"
+  → "stay put"
+
+"Иди туда"
+  → "Go there"
+
+"щёлкните по земле"
+  → "click the ground"
+
+"За мной"
+  → "Follow me"
+
+"следовать за хозяином"
+  → "follow the master"
+
+"Прыжок"
+  → "Jump"
+
+"прыгнуть через голову"
+  → "jump over"
+
+"Доска у дороги"
+  → "Board by the road"
+
+"Написать можно только раз. Что напишете — останется навсегда."
+  → "You may write only once. Whatever you write stays forever."
+
+"Например: не ходите к скале после заката"
+  → "For example: do not go to the cliff after sunset"
+
+"Отойти"
+  → "Step back"
+
+"Написать"
+  → "Write"
+
+"Нажмите"
+  → "Press"
+
+", когда метка в зелёной зоне"
+  → " when the marker is in the green zone"
+
+"трактирщик"
+  → "tavern keeper"
+
+"— закончить разговор"
+  → "— end the conversation"
+
+"Печать держит путь"
+  → "The seal holds the way"
+
+"Дело"
+  → "Quest"
+
+"Пауза"
+  → "Pause"
+
+"Сохранить"
+  → "Save"
+
+"Загрузить…"
+  → "Load…"
+
+"Слоты…"
+  → "Slots…"
+
+"Зверинец…"
+  → "Bestiary…"
+
+"Продолжить"
+  → "Resume"
+
+"Настройки"
+  → "Settings"
+
+"Качество"
+  → "Quality"
+
+"Низкое"
+  → "Low"
+
+"Среднее"
+  → "Medium"
+
+"Высокое"
+  → "High"
+
+"Сложность"
+  → "Difficulty"
+
+"Свечение (bloom)"
+  → "Glow (bloom)"
+
+"Звук"
+  → "Sound"
+
+"Громкость"
+  → "Volume"
+
+"Музыка"
+  → "Music"
+
+"Чувствительность"
+  → "Sensitivity"
+
+"Качество картинки"
+  → "Resolution"
+
+"Покачивание камеры"
+  → "Camera sway"
+
+"Время суток"
+  → "Time of day"
+
+"«Сохранить» — быстрое сохранение · «Слоты…» — отдельные ячейки"
+  → "“Save” — quick save · “Slots…” — separate slots"
+
+"Esc — это меню · кликните по сцене, чтобы вернуть управление · C — показать границы столкновений"
+  → "Esc — this menu · click the scene to return to control · C — show collision bounds"
+
+"WASD — идти · Space — прыжок · T — время суток · P — фото-режим · M — звук"
+  → "WASD — walk · Space — jump · T — time of day · P — photo mode · M — sound"
+
+"интерактивная прогулка"
+  → "an interactive stroll"
+
+"Тёплые окна, колокол над селом и тень под скалой."
+  → "Warm windows, a bell above the village and a shadow under the cliff."
+
+"Начать игру"
+  → "Start game"
+
+"Загрузить игру"
+  → "Load game"
+
+"движение"
+  → "movement"
+
+"бег"
+  → "run"
+
+"обзор"
+  → "look"
+
+"действие"
+  → "action"
+
+"меню"
+  → "menu"
+
+"подготовка долины…"
+  → "preparing the valley…"
+
+"Погиб"
+  → "You died"
+
+"Загрузить последнее сохранение"
+  → "Load the last save"
+
+"В начало"
+  → "To the start"
+
+"Закрыть"
+  → "Close"
+
+"Ваши вещи"
+  → "Your goods"
+
+"Его товары"
+  → "His wares"
+
+"Журнал дел"
+  → "Quest log"
+
+"Что обещали — и что за это дадут"
+  → "What was promised — and what you get for it"
+
+"Дела Хорта и Торна"
+  → "Jobs from Hort and Torn"
+
+"Зверинец"
+  → "Bestiary"
+
+"Кто водится в подземелье под скалой"
+  → "What lives in the dungeon under the cliff"
+
+"Изучено 0 из 12"
+  → "Known 0 of 12"
+
+"Записи о не изученных породах продаёт Хорт"
+  → "Hort sells entries for creatures you have not met"
+
+"Загрузка игры"
+  → "Loading the game"
+
+"Автосохранение не затирает ручные слоты."
+  → "The autosave does not overwrite manual slots."
+
+"Хлеб"
+  → "Bread"
+
+"Тёплый ржаной каравай. К вечеру зачерствеет, но пахнет так, что рука сама тянется."
+  → "A warm rye loaf. It goes stale by evening, but it smells so good your hand reaches for it by itself."
+
+"Эль"
+  → "Ale"
+
+"Густой, тёмный, с корицей. Хорт наливает щедро."
+  → "Thick and dark, with cinnamon. Hort pours it generously."
+
+"Сыр"
+  → "Cheese"
+
+"Твёрдый, с жёсткой коркой. Режут его ножом — зубы жалко."
+  → "Hard, with a tough rind. They cut it with a knife — teeth are worth sparing."
+
+"Свеча"
+  → "Candle"
+
+"Пчелиный воск, льняной фитиль. Горит ровно и долго."
+  → "Beeswax and a linen wick. Burns steady and long."
+
+"Мёд"
+  → "Honey"
+
+"Тёмный, с горчинкой, пахнет дымом. В деревне его берут охотнее соли."
+  → "Dark, slightly bitter, smelling of smoke. In the village they buy it more eagerly than salt."
+
+"Соль"
+  → "Salt"
+
+"Мешочек грубой серой соли. Дороже, чем кажется: без неё мясо до зимы не доживёт."
+  → "A pouch of coarse grey salt. Costlier than it looks: without it, meat will not last till winter."
+
+"Смола и фитиль"
+  → "Resin and wick"
+
+"Смола в жестянке и моток пенькового фитиля. Факелу хватит надолго."
+  → "Resin in a tin and a coil of hemp wick. It will keep a torch going a long time."
+
+"Заправляет факел: +100 топлива."
+  → "Refills the torch: +100 fuel."
+
+"Факел"
+  → "Torch"
+
+"Обожжённая палка, обмотанная просмолённой пенькой. Внизу это единственный круг света вокруг вас."
+  → "A charred stick wrapped in tarred hemp. Down below it is the only circle of light around you."
+
+"Нажмите цифру слота пояса, где лежит факел, — он окажется в левой руке. F — зажечь или погасить."
+  → "Press the belt slot number where the torch lies — it will come to your left hand. F — light or douse it."
+
+"Огненная вспышка"
+  → "Fire flash"
+
+"Короткий взрыв огня. Свет разом отшвыривает всех, кто подобрался слишком близко."
+  → "A short burst of flame. The light throws back everyone who came too close."
+
+"Нажмите цифру слота пояса со свитком. Нужно 25 маны."
+  → "Press the belt slot number with the scroll. Costs 25 mana."
+
+"Лечебное слово"
+  → "Healing word"
+
+"Старое слово, которому учат травниц. Стягивает раны и возвращает силы."
+  → "An old word taught by herbalists. It draws wounds closed and restores strength."
+
+"Лечит 35 здоровья. Нужно 20 маны."
+  → "Heals 35 health. Costs 20 mana."
+
+"Живой огонь"
+  → "Living fire"
+
+"Огонь, которому не нужна смола: вспыхивает там, где нужен свет."
+  → "Fire that needs no resin: it flares wherever light is wanted."
+
+"Зажигает факел в руке и добавляет 60 топлива. Без факела — минуту светит вокруг вас."
+  → "Lights the torch in your hand and adds 60 fuel. With no torch it lights the way around you for a minute."
+
+"обычное"
+  → "common"
+
+"необычное"
+  → "uncommon"
+
+"редкое"
+  → "rare"
+
+"эпическое"
+  → "epic"
+
+"легендарное"
+  → "legendary"
+
+"Гоблинское ухо"
+  → "Goblin ear"
+
+"Покрошить в зелье — что-нибудь да сварится"
+  → "Crush into a potion — something will brew out of it"
+
+"Срезано под самый корень. Когда-то в деревне за такие платили — говорят, платят и сейчас."
+  → "Cut off at the very root. Once the village paid well for these — they say they still do."
+
+"Гоблинский клык"
+  → "Goblin fang"
+
+"Сгодится на амулет или на продажу"
+  → "Good for an amulet, or for sale"
+
+"Жёлтый клык с трещиной. Мелкие гоблины носят такие на шее."
+  → "A yellow fang with a crack in it. Small goblins wear these round their necks."
+
+"Слизь"
+  → "Slime"
+
+"Клей или основа для зелья"
+  → "Glue, or a base for potions"
+
+"Холодная тягучая капля. Пахнет кислым молоком и подземельем."
+  → "A cold, sticky drop. It smells of sour milk and the underworld."
+
+"Паутина"
+  → "Webbing"
+
+"Склеивает что угодно"
+  → "Glues anything together"
+
+"Нить, которую руками не порвать — только разрезать."
+  → "A thread no hands can tear — only cut."
+
+"Шляпка гриба"
+  → "Mushroom cap"
+
+"В суп или в зелье"
+  → "For soup or for a potion"
+
+"Шляпка в белых крапинках. Пахнет так, что хочется съесть прямо в пещере. Лучше не надо."
+  → "A cap with white speckles. It smells so good you want to eat it right there in the cave. Better not."
+
+"Призрачная пыль"
+  → "Ghost dust"
+
+"Рассыпается в воздухе, стоит встряхнуть"
+  → "Scatters into the air with a shake"
+
+"Серебристый порошок, который не липнет к ладони. Холодный и тихий."
+  → "Silvery powder that will not stick to your palm. Cold and quiet."
+
+"Змеиный яд"
+  → "Snake venom"
+
+"Им смазывают клинки"
+  → "Blades are smeared with it"
+
+"Мутная капля из ядовитой железы. Кузнец бы поморщился, но и выбросить жалко."
+  → "A murky drop from a venom gland. The blacksmith would frown, but throwing it away is a pity."
+
+"Ядро голема"
+  → "Golem core"
+
+"Вковать в клинок — будет светиться"
+  → "Forge it into a blade and it will glow"
+
+"Тёплый камень, внутри которого ещё дышит огонь. Торн такие покупает молча."
+  → "A warm stone with fire still breathing inside. Torn buys such stones in silence."
+
+"Жетон стража"
+  → "Guard token"
+
+"Кто-нибудь в деревне его узнает"
+  → "Someone in the village will recognise it"
+
+"Кованый кругляш с грубой насечкой. Чей-то долг, который так и не вернули."
+  → "A forged disc with coarse notches. Someone's debt, never repaid."
+
+"Печать надзирателя"
+  → "Overseer's seal"
+
+"Печать мёртвого надзирателя"
+  → "The seal of a dead overseer"
+
+"Сургучная печать с чужой подписью. Тот, кто её ставил, наверх больше не поднимется."
+  → "A wax seal with a stranger's signature. Whoever set it will not come back up."
+
+"Клык орка"
+  → "Orc tusk"
+
+"Охотничий трофей"
+  → "Hunting trophy"
+
+"Огромный клык со сколом. Орки носят такие на шее, чтобы враги не смеялись."
+  → "A huge chipped tusk. Orcs wear these round their necks so enemies do not laugh."
+
+"Венец Гримма"
+  → "Grimm's crown"
+
+"Настоящая реликвия"
+  → "A genuine relic"
+
+"Обруч из тёмного металла с семью зубцами. Наденете — поймёте зачем."
+  → "A hoop of dark metal with seven teeth. Wear it and you will understand why."
+
+"Хвост пещерной крысы"
+  → "Cave rat tail"
+
+"Высушить, покрошить — и вот приманка"
+  → "Dry it, crumble it — and there is bait"
+
+"Жёсткий, как проволока. Его хозяйка жила в темноте и ела что придётся."
+  → "Stiff as wire. Its owner lived in the dark and ate whatever came."
+
+"Мох с камня"
+  → "Moss from a stone"
+
+"Для зелий или для грядок"
+  → "For potions or for garden beds"
+
+"Влажный сине-зелёный комок. Пахнет дождём, хотя внизу не бывает дождя."
+  → "A damp blue-green clump. It smells of rain, though no rain falls down below."
+
+"Светящаяся шляпка"
+  → "Glowing cap"
+
+"Светит в темноте — пока не засохнет"
+  → "It glows in the dark — until it dries out"
+
+"Гриб с бледно-голубой шляпкой. Светится ещё сутки после того, как его сорвали."
+  → "A mushroom with a pale blue cap. It keeps glowing for a day after it is picked."
+
+"Крыло летучей мыши"
+  → "Bat wing"
+
+"Идёт на перчатки"
+  → "Goes into gloves"
+
+"Перепонка тоньше бумаги, но прочнее, чем кажется."
+  → "The membrane is thinner than paper, but tougher than it looks."
+
+"Споровая пыль"
+  → "Spore dust"
+
+"Развеять в воздухе — и кто-то уснёт"
+  → "Scatter it in the air and someone will fall asleep"
+
+"Рыжий порошок в мешочке из паучьей нити. В доме не открывать."
+  → "Rusty powder in a pouch of spider silk. Do not open it indoors."
+
+"Осколок обсидиана"
+  → "Obsidian shard"
+
+"Вковать в клинок — будет резать как бритва"
+  → "Forge it into a blade and it will cut like a razor"
+
+"Вулканическое стекло с острыми гранями. Торн берёт такие не глядя и не торгуется."
+  → "Volcanic glass with sharp edges. Torn takes such things without looking and without haggling."
+
+"${(w ?? 0).toFixed(2)} кг"
+  → "${(w ?? 0).toFixed(2)} kg"
+
+"${spec.mana} маны"
+  → "${spec.mana} mana"
+
+"Вес"
+  → "Weight"
+
+"Длина"
+  → "Length"
+
+"${l ?? 0} см"
+  → "${l ?? 0} cm"
+
+"Урон"
+  → "Damage"
+
+"Замах"
+  → "Swing"
+
+"${spec.speed.toFixed(2)} с"
+  → "${spec.speed.toFixed(2)} s"
+
+"В секунду"
+  → "Per second"
+
+"Дальность"
+  → "Reach"
+
+"${spec.reach} м"
+  → "${spec.reach} m"
+
+"Достаёт"
+  → "Outranges"
+
+"Сил"
+  → "Strength"
+
+"Руки"
+  → "Hands"
+
+"две"
+  → "two"
+
+"одна"
+  → "one"
+
+"Мана"
+  → "Mana"
+
+"${spec.mana} за удар"
+  → "${spec.mana} per hit"
+
+"Откат"
+  → "Cooldown"
+
+"${SPELL_COOLDOWN[spec.spell] ?? 6} с"
+  → "${SPELL_COOLDOWN[spec.spell] ?? 6} s"
+
+"${spec.weight ?? 0} кг"
+  → "${spec.weight ?? 0} kg"
+
+"Цена"
+  → "Price"
+
+"${spec.value ?? spec.price ?? 0} зол."
+  → "${spec.value ?? spec.price ?? 0} gold"
+
+"Кинжал"
+  → "Dagger"
+
+"Короткий клинок: быстрый, лёгкий, незаметный. С него все и начинают."
+  → "A short blade: fast, light, unnoticed. Everyone starts here."
+
+"Бьёт чаще всех, но слабо."
+  → "Strikes more often than any other, but weakly."
+
+"Короткий меч"
+  → "Short sword"
+
+"Клинок под одну руку. Лёгкий, надёжный, без затей."
+  → "A one-handed blade. Light, reliable, plain."
+
+"На все случаи: бьёт быстро и достаточно больно."
+  → "For any occasion: it hits fast and hurts plenty."
+
+"Длинный меч"
+  → "Longsword"
+
+"Стальной клинок с яблоком-противовесом. Рабочая лошадка любого ополченца."
+  → "A steel blade with an apple-shaped pommel. The workhorse of any militia man."
+
+"Бьёт заметно больнее кинжала, но замах дольше."
+  → "Hurts noticeably more than a dagger, but the swing takes longer."
+
+"Секира"
+  → "Axe"
+
+"Тяжёлое лезвие на дубовом топорище. Рубит и шкуры, и кости."
+  → "A heavy blade on an oak haft. Cuts hides as well as bone."
+
+"Медленнее меча, зато один удар стоит двух."
+  → "Slower than a sword, but one blow is worth two."
+
+"Двуручный меч"
+  → "Two-handed sword"
+
+"Двухметровая полоса стали. Чтобы замахнуться, нужно разбежаться."
+  → "A two-metre bar of steel. To swing it you have to run up."
+
+"Самый высокий урон в игре — и самый долгий замах."
+  → "The highest damage in the game — and the slowest swing."
+
+"Лук"
+  → "Bow"
+
+"Ясеневый лук с накладками из оленьего рога. Тетива поёт — и стрела уходит."
+  → "An ash bow with horn overlays. The string sings and the arrow flies."
+
+"Единственное оружие, которое достаёт врага издалека."
+  → "The only weapon that reaches an enemy from afar."
+
+"Жезл"
+  → "Staff"
+
+"Ольховый жезл с самоцветом в навершии. Сила идёт изнутри, а не из руки."
+  → "An alder staff with a gemstone in its head. The power comes from within, not from the hand."
+
+"Бьёт колдовством: слабее стали, зато издалека. Тратит ману."
+  → "It strikes with magic: weaker than steel, but it reaches from afar. Costs mana."
+
+"Обычная"
+  → "Common"
+
+"Редкая"
+  → "Rare"
+
+"Эпическая"
+  → "Epic"
+
+"Легендарная"
+  → "Legendary"
+
+"Мифическая"
+  → "Mythic"
+
+"Уклейка"
+  → "Bleak"
+
+"Мелкая и нежная, ходит стайками у самого берега."
+  → "Small and delicate, it swims in shoals right at the shore."
+
+"Елец"
+  → "Ide"
+
+"Шустрый и стайный, любит быстрое течение."
+  → "Quick and schooling, it likes fast water."
+
+"Плотва"
+  → "Roach"
+
+"Самая обычная рыба, но в ухе всегда к месту."
+  → "The most ordinary fish there is, but always good in the ear."
+
+"Окунь"
+  → "Perch"
+
+"Колючий, полосатый, клюёт на живца."
+  → "Spiny and striped, it bites on live bait."
+
+"Ёрш"
+  → "Ruffe"
+
+"Колючий и склизкий, зато уха из него знатная."
+  → "Spiny and slippery, but it makes a fine ear of fish."
+
+"Краснопёрка"
+  → "Redfin"
+
+"Красные плавники, золотистый бок. Жарится до хруста."
+  → "Red fins and a golden flank. Fries to a crisp."
+
+"Линь"
+  → "Tench"
+
+"Скользкий, золотисто-зелёный, любит тихие заводи. Уха из него выходит сладкая."
+  → "Slippery, golden-green, it likes quiet backwaters. It makes sweet fish soup."
+
+"Лещ"
+  → "Bream"
+
+"Плоский и серебристый, с крупным тёмным глазом."
+  → "Flat and silver, with a big dark eye."
+
+"Карась"
+  → "Crucian carp"
+
+"Чешуя что броня — выживает в любой заводи."
+  → "Scales like armour — it survives in any backwater."
+
+"Судак"
+  → "Pike-perch"
+
+"Хищный, с клыками: держится глубины и коряг."
+  → "A predator with fangs: it holds the deep and the snags."
+
+"Щука"
+  → "Pike"
+
+"Зелёная в пятнах, бросается из засады в траве."
+  → "Green and spotted, it strikes from ambush in the weeds."
+
+"Форель"
+  → "Trout"
+
+"Живёт в холодных ручьях, бока в розовых крапинках."
+  → "Lives in cold streams, its flanks flecked with pink."
+
+"Карп"
+  → "Carp"
+
+"Хозяин прудов: живуч, плодовит и тяжелее, чем кажется."
+  → "Lord of the ponds: hardy, prolific and heavier than it looks."
+
+"Зеркальный карп"
+  → "Mirror carp"
+
+"Редкая порода: почти без чешуи, спина отливает золотом."
+  → "A rare breed: nearly scaleless, its back sheened with gold."
+
+"Сом"
+  → "Catfish"
+
+"Ночной обжора с длинными усами, хватает всё живое."
+  → "A night glutton with long whiskers, it grabs anything alive."
+
+"Налим"
+  → "Burbot"
+
+"Ночной охотник: ползает по дну и шарит усами."
+  → "A night hunter: it crawls the bottom and feels its way with whiskers."
+
+"Осётр"
+  → "Sturgeon"
+
+"Древний хозяин реки, на спине костяные пластины."
+  → "An ancient lord of the river, bony plates along its back."
+
+"Золотая форель"
+  → "Golden trout"
+
+"Светится золотом и уходит на дно при луне."
+  → "It glows golden and sinks to the bottom at moonlight."
+
+"Дракон Долины"
+  → "Dragon of the Valley"
+
+"Легенда Долины: чешуя звенит, а глаза горят золотом."
+  → "A legend of the Valley: its scales ring and its eyes burn gold."
+
+"Хозяин Глубин"
+  → "Lord of the Deeps"
+
+"Тот, кто спит на дне. Рыбаки говорят о нём только шёпотом."
+  → "The one who sleeps on the bottom. Fishermen only whisper about him."
+
+"Удочка заброшена. Ждите поклёвки…"
+  → "The line is cast. Wait for a bite…"
+
+"Заброс. Ждите поклёвки…"
+  → "Cast. Wait for a bite…"
+
+"Клюёт!"
+  → "Bite!"
+
+"Ещё раз!"
+  → "Again!"
+
+"Поторопились — рыба сорвалась."
+  → "Too slow — the fish got away."
+
+"Рыба дёрнула! Ещё раз —"
+  → "The fish pulled! Again —"
+
+"Сумка полна — пришлось отпустить рыбу обратно в озеро."
+  → "Your bag is full — you had to let the fish go back into the lake."
+
+"Поймана рыба: ${spec.name} — ${rar ? rar.label : ''}, ${f.fish.weight.toFixed(2)} кг"
+  → "Caught: ${spec.name} — ${rar ? rar.label : ''}, ${f.fish.weight.toFixed(2)} kg"
+
+"Вы отошли слишком далеко — удочку утянуло под воду."
+  → "You walked too far — the rod was pulled under."
+
+"Рыба сошла с крючка. Терпение."
+  → "The fish slipped off the hook. Patience."
+
+"Эль, хлеб, сыр — цены я назначаю сам, не обессудь. А за улов дам сполна: в деревне рыба нарасхват. Свитки с заклинаниями — разговор особый."
+  → "Ale, bread, cheese — I set the prices myself, don't take offence. For your catch I'll pay in full: fish is in demand in the village. Scrolls with spells are a separate matter."
+
+"Мне нужен металл, тебе — оружие. Сговоримся. Только с двуручником поосторожней: он и правда тяжёлый. Факел тоже найдётся — крепкий, туго обмотанный."
+  → "I need metal, you need a weapon. Let's talk. Just be careful with the two-hander: it really is heavy. A torch too, sturdy and tightly wound."
+
+"Не хватает монет."
+  → "Not enough coin."
+
+"Куплена запись о породе «${spec.name}» за ${price} зол."
+  → "Bought an entry for “${spec.name}” for ${price} gold."
+
+"Теперь она изучена."
+  → "It is now known."
+
+"Продано: ${spec.name} за ${price} зол. В кошельке теперь ${ctx.stats.coins} зол."
+  → "Sold: ${spec.name} for ${price} gold. Your purse now holds ${ctx.stats.coins} gold."
+
+"Сумка полна — некуда положить."
+  → "Your bag is full — nowhere to put it."
+
+"Куплено: ${spec.name} за ${price} зол."
+  → "Bought: ${spec.name} for ${price} gold."
+
+"Куплено: ${spec.name} за ${price} зол. Взять в руки — клавиша ${beltSlot - BELT_START + 1}."
+  → "Bought: ${spec.name} for ${price} gold. Press ${beltSlot - BELT_START + 1} to take it in hand."
+
+"Куплено: ${spec.name} за ${price} зол. Пояс занят — оружие в сумке. Освободите ячейку пояса, перенесите его туда (Shift+ЛКМ) и нажмите цифру."
+  → "Bought: ${spec.name} for ${price} gold. Your belt is full — the weapon is in the bag. Free a belt slot, move it there (Shift+LMB) and press the number."
+
+"Куплено: ${spec.name} за ${price} зол. Колдовать — клавиша ${beltSlot - BELT_START + 1}."
+  → "Bought: ${spec.name} for ${price} gold. Press ${beltSlot - BELT_START + 1} to cast it."
+
+"Куплено: ${spec.name} за ${price} зол. Пояс занят — свиток в сумке. Освободите ячейку пояса и перенесите его туда (Shift+ЛКМ)."
+  → "Bought: ${spec.name} for ${price} gold. Your belt is full — the scroll is in the bag. Free a belt slot and move it there (Shift+LMB)."
+
+"Куплено: ${spec.name} за ${price} зол. Взять в руку — клавиша ${beltSlot - BELT_START + 1}."
+  → "Bought: ${spec.name} for ${price} gold. Press ${beltSlot - BELT_START + 1} to take it in hand."
+
+"Куплено: ${spec.name} за ${price} зол. Пояс занят — вещь в сумке. Освободите ячейку пояса и перенесите её туда (Shift+ЛКМ)."
+  → "Bought: ${spec.name} for ${price} gold. Your belt is full — the item is in the bag. Free a belt slot and move it there (Shift+LMB)."
+
+"Свет отшвыривает всех, кто подобрался слишком близко."
+  → "The light throws back everyone who came too close."
+
+"Стягивает раны: +35 здоровья."
+  → "Draws wounds closed: +35 health."
+
+"Зажигает факел в руке. Без факела — светит минуту."
+  → "Lights the torch in your hand. Without one it shines for a minute."
+
+"Вспышка! Тени шарахнулись прочь."
+  → "Flash! The shadows shrank back."
+
+"Лечебное слово: +${info.heal} здоровья."
+  → "Healing word: +${info.heal} health."
+
+"Живой огонь: факел горит."
+  → "Living fire: the torch is lit."
+
+"Живой огонь: факела в руках нет, но минуту вокруг вас будет светло."
+  → "Living fire: no torch in your hands, but the way around you will be bright for a minute."
+
+"«${info.name}» пока не отзывается: ещё ${left.toFixed(0)} с."
+  → "“${info.name}” does not answer yet: ${left.toFixed(0)} s more."
+
+"Мана кончилась — слово не звучит."
+  → "Out of mana — the word does not sound."
+
+"Зал Врат"
+  → "Gate Hall"
+
+"и"
+  → "and"
+
+"Запись в зверинце: ${spec.name}"
+  → "Bestiary entry: ${spec.name}"
+
+"Хорт записал, как берут такую породу: ${spec.desc || ''}"
+  → "Hort wrote down how to take such a beast: ${spec.desc || ''}"
+
+"Новая порода в зверинце: ${spec.name}."
+  → "New entry in the bestiary: ${spec.name}."
+
+"Весна"
+  → "Spring"
+
+"Весна в долине: трава сочная, листва молодая, в воздухе пахнет дождём."
+  → "Spring in the valley: the grass is lush, the leaves are young, and the air smells of rain."
+
+"Лето"
+  → "Summer"
+
+"Лето в долине: солнце высоко, трава выгорела и хрустит под ногами."
+  → "Summer in the valley: the sun is high, the grass has burnt dry and crunches underfoot."
+
+"Осень"
+  → "Autumn"
+
+"Осень в долине: листва горит, а по утрам с деревьев сыплется золото."
+  → "Autumn in the valley: the leaves burn, and in the mornings gold falls from the trees."
+
+"Зима"
+  → "Winter"
+
+"Зима в долине: дороги замело, дым из труб валит гуще, а темнеет рано."
+  → "Winter in the valley: the roads are buried, the smoke from the chimneys is thicker, and night comes early."
+
+"День ${state.day}, ${seasonName().toLowerCase()}"
+  → "Day ${state.day}, ${seasonName().toLowerCase()}"
+
+"В руках нет факела. Возьмите его с пояса — клавиша R."
+  → "You have no torch in hand. Take it from your belt — press R."
+
+"Факел потушен. В темноте тени подбираются ближе."
+  → "The torch is out. In the dark the shadows come closer."
+
+"Факел уже разжигается…"
+  → "The torch is already catching…"
+
+"Факел пуст. Подойдите к огню или купите смолу с фитилём."
+  → "The torch is empty. Get near a fire, or buy resin and wick."
+
+"Факел разгорается…"
+  → "The torch flares up…"
+
+"Мана кончилась — жезл молчит."
+  → "Out of mana — the staff is silent."
+
+"Сил не осталось — дайте рукам передохнуть."
+  → "No strength left — let your hands rest."
+
+"Его держит печать Врат. Сперва разберитесь со стражей."
+  → "The Gate seal holds it. Deal with the guards first."
+
+"Маны не хватило — вспышка не вышла."
+  → "Not enough mana — the flash did not come."
+
+"Топлива в факеле не хватило."
+  → "Not enough fuel in the torch."
+
+"Факел погас. Нужен огонь."
+  → "The torch went out. Fire is needed."
+
+"Вспышка копит силу — ещё ${state.flashCd.toFixed(1)} с"
+  → "The flash is gathering strength — ${state.flashCd.toFixed(1)} s more"
+
+"Взять факел — R"
+  → "Take torch — R"
+
+"Зажечь факел — F"
+  → "Light torch — F"
+
+"Факел пуст — нужен огонь"
+  → "Torch is empty — fire is needed"
+
+"Горит: ${pct} % — топливо на исходе"
+  → "Burning: ${pct} % — fuel running low"
+
+"Ударить факелом — ЛКМ"
+  → "Strike with torch — LMB"
+
+"Легко"
+  → "Easy"
+
+"Обычно"
+  → "Normal"
+
+"Трудно"
+  → "Hard"
+
+"Кошмар"
+  → "Nightmare"
+
+"Мелочь"
+  → "Critters"
+
+"Мелкие породы, которых в пещере много. Бьют слабо, но идут стаями."
+  → "Small breeds, plenty of them in the cave. They hit weakly, but they travel in packs."
+
+"Обычные"
+  → "Common"
+
+"Крепче мелочи. Один на один — терпимо, толпой — смертельно."
+  → "Stronger than critters. One on one is survivable; as a mob, deadly."
+
+"Стража"
+  → "Guards"
+
+"Стоят у Врат. Держат щит, бронированы и бьют сильно."
+  → "They stand at the Gates. Shielded, armoured and strong."
+
+"Владыка"
+  → "Overlord"
+
+"Орк-владыка Гримм. Хозяин зала Врат и виновник печати."
+  → "Orc overlord Grimm. Master of the Gate Hall and the cause of the seal."
+
+"Гоблин с мечом"
+  → "Goblin with a sword"
+
+"Тощий, зеленоватый, с кривым тесаком наперевес. Идёт первым в"
+  → "Thin, greenish, a crooked cleaver in hand. It comes at the front of"
+
+"свобой, орёт и рубит без разбора — только успевай отойти."
+  → "the mob, screaming and slashing at anything — just keep your distance."
+
+"Бьёт часто, но слабо: замах короткий, удар — через раз."
+  → "It strikes often but weakly: a short swing, a blow every other time."
+
+"Держите дистанцию и бейте в спину, пока он размахивается."
+  → "Keep your distance and strike its back while it swings."
+
+"Гоблин-лучник"
+  → "Goblin archer"
+
+"Худой, в чужой кожаной накидке, с коротким луком. Увидел вас —"
+  → "Skinny, in a borrowed leather cape, with a short bow. The moment it sees you it"
+
+"отбежал и встал навесом: стреляет через пол-пещеры."
+  → "runs off and takes cover: it shoots from half a cave away."
+
+"Самый опасный из мелочи: достаёт издалека. Следите за стрелами —"
+  → "The most dangerous of the critters: it reaches you from afar. Watch the arrows —"
+
+"они летят по прямой, и от них достаточно уйти вбок."
+  → "they fly straight, so stepping aside is enough."
+
+"Паук"
+  → "Spider"
+
+"Низкая тёмная тень на восьми ногах, ни одного глаза — только"
+  → "A low dark shadow on eight legs, not one eye — only"
+
+"ряды крючков. Бежит быстрее всех и прыгает на добычу с потолка."
+  → "rows of hooks. It runs faster than anything and drops on its prey from the ceiling."
+
+"Очень быстрый, но хрупкий: двух ударов средним мечом — и он"
+  → "Very fast but fragile: two blows with a common sword and it"
+
+"рассыпается. Бейте, пока он не подпрыгнул."
+  → "falls apart. Hit it before it jumps."
+
+"Зелёный слизень"
+  → "Green slime"
+
+"Кислотно-зелёный ком, который перекатывается по полу. Дышит"
+  → "An acid-green lump that rolls across the floor. It breathes"
+
+"едким соком — от него щиплет глаза."
+  → "corrosive juice — it stings your eyes."
+
+"Сам удар слабый, зато после него остаётся едкая лужа: она снимает"
+  → "The blow itself is weak, but it leaves an acidic puddle behind: it drains"
+
+"здоровье, пока вы в ней стоите. Не стойте в луже и не зажимайте"
+  → "your health while you stand in it. Do not stand in the puddle and do not corner"
+
+"зверя в углу."
+  → "the beast in a corner."
+
+"Живой гриб"
+  → "Living mushroom"
+
+"Гриб на тонкой ножке, в шляпке — глаза. Плюётся споровым облаком"
+  → "A mushroom on a thin stalk, eyes in its cap. It spits a cloud of spores"
+
+"и еле ползёт — зато плевок сбивает с ног."
+  → "and crawls barely — but the spit knocks you down."
+
+"Бьёт через десять шагов и очень медленно. Подойти можно, только"
+  → "It strikes from ten paces and very slowly. You can approach only if"
+
+"прикрывшись от спор: сбитый с ног бой идёт вполсилы."
+  → "you shield yourself from the spores: a knocked-down fighter fights at half strength."
+
+"Змея"
+  → "Snake"
+
+"Тонкая змея без лап, вся в пёстрых кольцах. Ползёт по камню"
+  → "A thin legless snake, all bright rings. It crawls over stone"
+
+"бесшумно и кусает мгновенно — без подготовки, из-под земли."
+  → "silently and bites instantly — no warning, from under the ground."
+
+"Самая низкая порода: ростом по колено. Укус короткий и злой, но"
+  → "The lowest breed: knee-high. The bite is short and vicious, but"
+
+"до того, кто ходит быстро, ей не дотянуться."
+  → "it cannot reach anyone who moves fast."
+
+"Синий слизень"
+  → "Blue slime"
+
+"Голубой, прохладный на вид, с тугим глянцевым боком. Бьёт"
+  → "Blue and cool to look at, with a taut glossy flank. It hits"
+
+"вдвое больнее зелёного слизня и оставляет после себя едкую лужу."
+  → "twice as hard as the green slime and leaves an acidic puddle behind."
+
+"Это уже не мелочь: двух-трёх ударов мало. Держите круг и не"
+  → "This is no longer a critter: two or three blows will not do. Keep a circle and do not"
+
+"давайте ему отступить — он медленный, и это его слабость."
+  → "let it back off — it is slow, and that is its weakness."
+
+"Красный слизень"
+  → "Red slime"
+
+"Тёмно-красный, в бурых прожилках, и тёплый — от него идёт пар."
+  → "Dark red with brown streaks, and warm — it gives off steam."
+
+"Самый едкий из слизней: его лужа снимает здоровье быстро и много."
+  → "The most corrosive of the slimes: its puddle drains health fast and heavily."
+
+"Крепкий и ядовитый, гасить его брандом долго. Выбивайте первым и"
+  → "Tough and poisonous — brandy takes a long time to quench it. Take it down first and"
+
+"не стойте в луже: после двух ударов он оставляет её даже в углу."
+  → "do not stand in the puddle: after two blows it leaves one even in a corner."
+
+"Каменный голем"
+  → "Stone golem"
+
+"Невысокая, но широкая груда камня, сбитая в тесную фигуру:"
+  → "Not tall, but a broad heap of stone shaped into a tight figure:"
+
+"вросшие в грудь кристаллы, покатые плечи. Идёт медленно, бьёт"
+  → "crystals grown into its chest, sloping shoulders. It walks slowly, hits"
+
+"тяжело, а стойкость у него как у брони."
+  → "heavily, and its resilience is like armour."
+
+"Медленный — успеете отойти и ударить в спину. Броня съедает пятую"
+  → "Slow — you have time to step away and strike its back. Armour eats a fifth of"
+
+"часть урона, поэтому бейте длинным или двуручным мечом, а не"
+  → "the damage, so use a longsword or a two-hander, not a"
+
+"кинжалом."
+  → "dagger."
+
+"Призрак"
+  → "Ghost"
+
+"Высокая тёмная фигура в капюшоне, под ней — туман, а не ноги."
+  → "A tall dark shape in a hood, and beneath it mist instead of legs."
+
+"Идёт сквозь камни, и факел его не удерживает: он идёт прямо на свет."
+  → "It walks through stone, and a torch does not hold it back: it walks straight at the light."
+
+"Теперь он живучий, как каменный голем, и самый быстрый из обычных."
+  → "Now it is as tough as a stone golem, and the fastest of the common breeds."
+
+"Факел не поможет — бейте тяжелее и сразу отходите: сквозь камни он достанет где угодно."
+  → "A torch will not help — strike harder and step away at once: through stone it will reach you anywhere."
+
+"Гоблин-страж"
+  → "Goblin guard"
+
+"В кольчужном нагруднике, с коротким мечом и широким щитом. Стоит"
+  → "In chainmail, with a short sword and a broad shield. It stands"
+
+"у Врат и держит строй: пока в зале живы звери, печать не рухнет."
+  → "at the Gates and holds the line: while beasts live in the hall, the seal will not fall."
+
+"Щит отбивает треть ударов, броня съедает ещё пятую часть. Бейте"
+  → "The shield turns aside every third blow and the armour eats a fifth more. Strike"
+
+"тяжёлым оружием в спину, пока он поднимает щит."
+  → "with heavy weapons at its back while it raises the shield."
+
+"Орк-владыка Гримм"
+  → "Orc overlord Grimm"
+
+"Вдвое выше игрока, с оскаленной мордой и секирой, которой владеет"
+  → "Twice the height of a player, with a snarling maw and an axe he wields"
+
+"как пером. Держит зал Врат и рушит печать, когда сходит с места."
+  → "like a feather. He holds the Gate Hall and breaks the seal when he leaves it."
+
+"Бьёт четырьмя ударами: обычный, с размаху, удар оземь и рёв —"
+  → "He strikes four ways: a normal blow, a sweeping one, a slam into the ground and a roar —"
+
+"рёв зовёт гоблинов и отталкивает. Сбивайте с расклада и бейте"
+  → "the roar calls goblins and pushes you back. Knock him off his feet and strike"
+
+"спину: за два круга он не прикончит, но доведёт."
+  → "his back: in two rounds he will not finish you, but he will wear you down."
+
+"Входной зал"
+  → "Entry hall"
+
+"Кристальный зал"
+  → "Crystal hall"
+
+"Подобрать добычу (${items.length})"
+  → "Pick up loot (${items.length})"
+
+"Сумка полна — некуда положить добычу."
+  → "Your bag is full — nowhere to put the loot."
+
+"Подобрать добычу (${left.length})"
+  → "Pick up loot (${left.length})"
+
+"Добыча: ${names.join(', ')}. Осталось в мешке: ${left.length}."
+  → "Loot: ${names.join(', ')}. Left in the bag: ${left.length}."
+
+"Добыча: ${names.join(', ')}."
+  → "Loot: ${names.join(', ')}."
+
+"${m.spec.name} — последнее, что вы увидели. Тьма сомкнулась."
+  → "${m.spec.name} — the last thing you saw. Darkness closed in."
+
+"Орк-владыка Гримм рухнул. Пещера затихла."
+  → "Orc overlord Grimm fell. The cave went quiet."
+
+"Орк ревёт — из темноты лезут гоблины!"
+  → "The orc roars — goblins crawl out of the dark!"
+
+"Стрела"
+  → "Arrow"
+
+"Печать входа рассыпалась. Проход в кристальный зал открыт —"
+  → "The entry seal crumbled. The way to the crystal hall is open —"
+
+"оттуда несёт вонью, и слышно, как там что-то ворочается."
+  → "a stench drifts from there, and you can hear something stirring."
+
+"Печать шахты лопнула. Вниз, по каменной лестнице, — там"
+  → "The shaft seal burst. Down the stone stair — it is"
+
+"холоднее, и слышно чьё-то дыхание."
+  → "colder down there, and you can hear someone breathing."
+
+"Стража пала. Печать Врат разбита — Гримм проснулся."
+  → "The guards have fallen. The Gate seal is broken — Grimm has woken."
+
+"Самоцвет горит так ярко, что видно весь зал."
+  → "The gemstone burns so brightly that the whole hall is lit."
+
+"Печать пала. Путь открыт."
+  → "The seal has fallen. The way is open."
+
+"Печать держит путь: {n}"
+  → "The seal holds the way: {n}"
+
+"Печать не спадёт, пока в зале остаются враги: ${left}."
+  → "The seal will not fade while enemies remain in the hall: ${left}."
+
+"Печать слабеет…"
+  → "The seal is weakening…"
+
+"Хорт"
+  → "Hort"
+
+"трактирщик «Уставшего вепря»"
+  → "keeper of the Weary Boar"
+
+"Торговать"
+  → "Trade"
+
+"Заходи, гость, грейся. Эль в кружке, огонь в очаге, а на цены лучше не смотри — крепче спать будешь. С чем пожаловал?"
+  → "Come in, guest, warm yourself. Ale in a mug, fire in the hearth — and don't look at the prices, you'll sleep all the better. What brings you?"
+
+"Чем угощаешь?"
+  → "What do you serve?"
+
+"Тёмный эль, яблочный сидр и сливовая настойка — с холма привезли. Платить можно медью, а можно добрым словом — только его я беру неохотно."
+  → "Dark ale, apple cider and plum tincture — brought down from the hill. You can pay in copper, or with a kind word — though I take the latter reluctantly."
+
+"Как тебя зовут?"
+  → "What is your name?"
+
+"Хорт. Третий год за этой стойкой. Раньше ковал, да надоело глотать дым у горна. Тут теплее, и народу побольше."
+  → "Hort. Third year behind this counter. I used to forge, but I got tired of swallowing forge smoke. It is warmer here, and there are more people."
+
+"Кто сюда заходит?"
+  → "Who comes here?"
+
+"Торн с кузни, лекарь из Чёрной рощи да твой пёс — он у меня пару зим отогревался. Народу немного, трактир невелик, зато поговорить тут любят все."
+  → "Torn from the forge, the healer from Black Grove, and your dog — he warmed himself by my fire a couple of winters. Not many people, and the tavern is small, but everyone here likes to talk."
+
+"Почему у тебя так темно?"
+  → "Why is it so dark in here?"
+
+"Окна завешены, свечи берегу. Столу свет ни к чему, а тем, кто бродит за стенами, незачем знать, что тут кто-то есть."
+  → "The windows are curtained and I save my candles. The table needs no light, and those who wander beyond the walls need not know that anyone is here."
+
+"А ночью ты здесь?"
+  → "Are you here at night?"
+
+"Нет. На закате ухожу домой, на другой конец деревни, — там ждут жена и очень сердитая курица. Ночью в трактире только ты, лютня да ветер в трубе."
+  → "No. At sunset I go home, to the other end of the village — my wife and a very angry hen are waiting there. At night the tavern holds only you, a lute and the wind in the chimney."
+
+"Можно у тебя переночевать?"
+  → "Can I stay the night?"
+
+"Наверху три комнаты: кровать, ночник, коврик — всё как у людей. Поднимайся и выбирай любую."
+  → "Three rooms upstairs: a bed, a nightstand, a rug — everything as it should be. Go up and pick any of them."
+
+"А кто играет на лютне?"
+  → "Who plays the lute?"
+
+"Я, когда пусто. Играю скверно, но слушатели не жалуются — их попросту нет."
+  → "Me, when it is empty. I play badly, but no listener complains — there simply are none."
+
+"Покажи товар"
+  → "Show me your wares"
+
+"Гляди. Хлеб, эль, сыр, свечи — всё, что есть на кухне. А рыбу твою возьму по полной цене: в деревне она нарасхват."
+  → "Look. Bread, ale, cheese, candles — everything the kitchen has. And your fish I will pay full price for: fish is in demand in the village."
+
+"Торн"
+  → "Torn"
+
+"кузнец"
+  → "blacksmith"
+
+"Ну? Опять с пустыми руками? У меня сталь, у тебя пустая сумка. Чего надо?"
+  → "Well? Empty-handed again? I have steel, you have an empty bag. What do you need?"
+
+"Что продаёшь?"
+  → "What do you sell?"
+
+"Клинки, топоры, луки, жезлы. На каждом моё клеймо — клинок поперёк горизонта. Задорого не продаю, но и задёшево не отдам: сталь не из дерева."
+  → "Blades, axes, bows, staves. Each carries my mark — a blade across the horizon. I do not sell dear, but I do not sell cheap either: steel is not made of wood."
+
+"Кто ты такой?"
+  → "Who are you?"
+
+"Торн. Кую двадцать лет, три из них — здесь. Казна платит монетой, деревня — чем богата: дровами, мукой, иной раз рыбой."
+  → "Torn. Twenty years forging, three of them here. The Crown pays in coin, the village in what it has: firewood, flour, and now and then fish."
+
+"Тяжело быть кузнецом?"
+  → "Is being a blacksmith hard?"
+
+"Тяжело, да привычно. Руки помнят, голова отдыхает. А как запоёт молот — забываешь и про хлеб, и про погоду."
+  → "Hard, but you get used to it. Your hands remember while your head rests. And once the hammer starts to sing you forget both bread and weather."
+
+"А борода не мешает?"
+  → "Does the beard not get in the way?"
+
+"Мешала бы — сбрил бы. Пока в горн не лезет, пусть растёт. Заказчикам нравится: говорят, с бородой кузнец солиднее."
+  → "If it did, I would shave it. While it does not get near the forge, let it grow. Customers like it — they say a blacksmith with a beard looks sturdier."
+
+"Что такое смола и фитиль?"
+  → "What are resin and wick?"
+
+"Смола — сосновая живица, вываренная до черноты. Фитиль — пенька. Вместе они держат огонь на факеле там, внизу, где огня больше взять негде."
+  → "Resin is pine sap boiled down until it is black. Wick is hemp. Together they hold a flame on a torch down there, where there is no other fire to be had."
+
+"Признайся, привираешь ведь, что оружие у тебя лучшее?"
+  → "Admit it — you brag that your weapons are the best?"
+
+"Привираю. Но самую малость. Мои клинки и через десять лет точат, а гвозди пусть другие куют. Спроси у тех, кто в стали понимает."
+  → "I do. But only just. My blades stay sharp for ten years, while nails are for others to forge. Ask those who understand steel."
+
+"Ярус ${lvl.num}: зачищен — проём вниз открыт"
+  → "Level ${lvl.num}: cleared — the way down is open"
+
+"Ярус ${lvl.num}: в зале осталось врагов — ${left}"
+  → "Level ${lvl.num}: enemies remain in the hall — ${left}"
+
+"${lvl.name}: зачищено. Печать спуска упала — проём вниз открыт."
+  → "${lvl.name}: cleared. The descent seal has fallen — the way down is open."
+
+"Гоблинья возня"
+  → "Goblin Trouble"
+
+"Снизу лезут гоблины: таскают припасы из погреба и грызут караваи."
+  → "Goblins are coming up from below: they drag stores out of the cellar and gnaw at the loaves."
+
+"Пока их не перебьёте, в трактире никто спокойно не уснёт."
+  → "Until they are killed off, nobody will sleep easy in the tavern."
+
+"Слышишь? Опять снизу скребутся. Уложи шестерых — остальные сами"
+  → "Hear that? Scratching again from below. Put down six of them and the rest will scatter"
+
+"разбегутся. А я в долгу не останусь: кое-что для тебя припас."
+  → "on their own. And I will not be in your debt: I have set something aside for you."
+
+"Убить гоблинов"
+  → "Kill the goblins"
+
+"Хорт отсчитывает монеты и суёт вам свёрток: «Уговор есть уговор."
+  → "Hort counts out the coins and pushes a parcel at you: “A deal is a deal."
+
+"Огонь, которому смола не нужна»."
+  → "Fire that needs no resin.”"
+
+"Грибы для котла"
+  → "Mushrooms for the Pot"
+
+"В пещере под холмом растут грибы — светящиеся, тёмные, всякие."
+  → "Mushrooms grow in the cave under the hill — glowing, dark, all sorts."
+
+"Хорт задумал суп, а соли в деревне мало — грибы её заменят."
+  → "Hort plans a soup, and the village has little salt — mushrooms will make up for it."
+
+"Внизу грибы растут — знаю, сам пробовал. Принеси мне"
+  → "Mushrooms grow down there — I know, I have tried them. Bring me"
+
+"три шляпки, и я сварю такую похлёбку, что вся улица сбежится."
+  → "three caps and I will cook a broth the whole street will come running for."
+
+"Заплачу, да и сыра не пожалею."
+  → "I will pay, and spare the cheese besides."
+
+"Принести шляпки грибов"
+  → "Bring mushroom caps"
+
+"Хорт ссыпает шляпки в миску, а вам отсчитывает"
+  → "Hort tips the caps into a bowl and counts out"
+
+"монеты: «Ну, котёл будет наваристый»."
+  → "the coins: “Well, that pot will be hearty.”"
+
+"Слухи из глубины"
+  → "Rumours from the Deep"
+
+"Хорт слышал: в самой глубине пещеры, за Вратами, что-то стучит."
+  → "Hort has heard: in the deepest part of the cave, behind the Gates, something is knocking."
+
+"Нужно дойти до зала Врат и увидеть всё своими глазами."
+  → "You have to reach the Gate Hall and see it for yourself."
+
+"Уже третью ночь мне снится стук. Ты ведь вглубь собираешься? Дойди до"
+  → "For three nights now I dream of knocking. You are going deeper, are you not? Get to the"
+
+"Врат, где самоцвет, и вернись живым. А я научу тебя слову, которым"
+  → "Gates, where the gemstone lies, and come back alive. And I will teach you the word with which"
+
+"травницы раны затягивают."
+  → "herbalists close wounds."
+
+"Дойти до зала Врат"
+  → "Reach the Gate Hall"
+
+"Хорт слушает ваш рассказ и медленно кивает:"
+  → "Hort listens to your story and nods slowly:"
+
+"«Значит, не почудилось». Лечебное слово теперь ваше."
+  → "“So it was not your imagination.” The healing word is yours now."
+
+"Голем держится на камне в груди. Торн вковывает такие камни"
+  → "A golem is held together by the stone in its chest. Torn forges such stones"
+
+"в клинки — оттого они и звенят, и не тупятся."
+  → "into blades — that is why they ring and do not dull."
+
+"Принеси ядро каменного голема. Одно. Не два — одно. Из таких"
+  → "Bring me the core of a stone golem. One. Not two — one. From a stone like"
+
+"камней я кую сердце клинка, и клинок поёт. Заплачу честно, а то, что выкую,"
+  → "this I forge the heart of a blade, and the blade sings. I will pay honestly, and what you forge"
+
+"тебе всю жизнь прослужит."
+  → "will serve you all your life."
+
+"Принести ядро голема"
+  → "Bring a golem core"
+
+"Торн берёт камень, разглядывает на просвет и молча уходит к"
+  → "Torn takes the stone, holds it to the light and walks away in silence towards the"
+
+"горну. Через час кладёт на стол секиру: «Держи. Береги лезвие»."
+  → "forge. An hour later he lays an axe on the table: “Here. Keep the edge.”"
+
+"Голова вожака"
+  → "The Leader's Head"
+
+"Торну нужен самый прочный клинок, а такой куют только из"
+  → "Torn needs the toughest blade there is, and such a blade is forged only from"
+
+"стали орка-владыки. Придётся спуститься к Гримму — и вернуться живым."
+  → "an orc overlord's steel. You will have to go down to Grimm — and come back alive."
+
+"Ты уже знаешь, кто там внизу. Орк-владыка. Из его стали я"
+  → "You already know who is down there. An orc overlord. From his steel I"
+
+"выкую двуручник — да только сталь эту он добром не отдаст."
+  → "will forge a two-hander — though he will not give up that steel for nothing."
+
+"Убей его — и двуручник твой."
+  → "Kill him and the two-hander is yours."
+
+"Убить орка-владыку Гримма"
+  → "Kill Orc overlord Grimm"
+
+"Торн молча раздувает горн, а через час кладёт на стол двуручник:"
+  → "Torn silently roars up the forge, and an hour later lays a two-hander on the table:"
+
+"«Держи. И не махай впустую»."
+  → "“Here. And do not swing at nothing.”"
+
+"${n} из ${obj.count}"
+  → "${n} of ${obj.count}"
+
+"Новое дело: «${quest.title}»."
+  → "New job: “${quest.title}”."
+
+"Дело ещё не закончено."
+  → "The job is not finished yet."
+
+"Сумка полна — награда не помещается: ${spec.name}."
+  → "Your bag is full — the reward does not fit: ${spec.name}."
+
+"${r.coins} зол."
+  → "${r.coins} gold"
+
+"Дело сдано: «${quest.title}»."
+  → "Job handed in: “${quest.title}”."
+
+"Награда: ${gain.join(' и ')}."
+  → "Reward: ${gain.join(' and ')}."
+
+"Цель выполнена: ${o.label}. Вернитесь к заказчику."
+  → "Goal complete: ${o.label}. Return to the giver."
+
+"${o.label}: ${n} из ${o.count}"
+  → "${o.label}: ${n} of ${o.count}"
+
+"Сдано"
+  → "Handed in"
+
+"${o.count} из ${o.count}"
+  → "${o.count} of ${o.count}"
+
+"Готово к сдаче"
+  → "Ready to hand in"
+
+"В работе"
+  → "In progress"
+
+"Можно взять"
+  → "Can be taken"
+
+"Позже"
+  → "Later"
+
+"— из ${o.count}"
+  → "— of ${o.count}"
+
+"Есть работа: «${quest.title}»"
+  → "There is work: “${quest.title}”"
+
+"Сдать дело: «${quest.title}»"
+  → "Hand in job: “${quest.title}”"
+
+"Всё сделано. Держи, как договаривались."
+  → "All done. Here, as agreed."
+
+"Славно сработано. Спасибо."
+  → "Well done. Thank you."
+
+"По делу: «${quest.title}»"
+  → "About the job: “${quest.title}”"
+
+"${lines}. Как управишься — приходи, я подожду."
+  → "${lines}. When you have sorted it, come by — I will wait."
+
+"Пятый ярус — зал Врат. Здесь холоднее, и из глубины тянет чьим-то дыханием."
+  → "The fifth level — the Gate Hall. It is colder here, and someone's breathing drifts up from the deep."
+
+"Подземелье. Холодный свет кристаллов и мёртвая тишина. Вглубь ведёт лестница в шахте."
+  → "The dungeon. Cold crystal light and dead silence. A stair in the shaft leads deeper."
+
+"«Уставший вепрь». Тепло, пахнет дымом и элем."
+  → "The Weary Boar. Warm, and it smells of smoke and ale."
+
+"${CHURCH_NAME}. Цветной свет витражей, запах ладана, тишина."
+  → "${CHURCH_NAME}. Coloured light from the windows, the smell of incense, silence."
+
+"Амбар. Пахнет сеном и зерном."
+  → "The barn. It smells of hay and grain."
+
+"Вы вернулись в деревню."
+  → "You are back in the village."
+
+"Подземелье."
+  → "The dungeon."
+
+"Спуститься глубже"
+  → "Descend deeper"
+
+"Печать спуска не пускает дальше: в зале осталось врагов — ${left}."
+  → "The descent seal bars the way: enemies remain in the hall — ${left}."
+
+"Печать спуска слабеет…"
+  → "The descent seal is weakening…"
+
+"Подняться на поверхность"
+  → "Climb to the surface"
+
+"Подняться на ${ORDINAL[index]} ярус"
+  → "Climb to the ${ORDINAL[index]} level"
+
+"Осмотреть"
+  → "Look around"
+
+"Снять факел с кронштейна"
+  → "Take the torch from its bracket"
+
+"Факел с кронштейна теперь у вас в руке. Вокруг стало темнее."
+  → "The torch is now in your hand. It has grown darker around you."
+
+"первый"
+  → "first"
+
+"второй"
+  → "second"
+
+"третий"
+  → "third"
+
+"четвёртый"
+  → "fourth"
+
+"пятый"
+  → "fifth"
+
+"Поговорить с трактирщиком"
+  → "Talk to the tavern keeper"
+
+"Трактир закрыт: Хорт ушёл домой. Вернётся с рассветом."
+  → "The tavern is closed: Hort has gone home. He will be back at dawn."
+
+"Хорт задул свечу и ушёл домой через заднюю дверь."
+  → "Hort put out the candle and left by the back door."
+
+"Хорт вернулся: протёр стойку, зажёг свечу и ждёт гостей."
+  → "Hort is back: he wiped the counter, lit a candle and waits for guests."
+
+"Выйти из амбара"
+  → "Leave the barn"
+
+"Телега гружена мешками: вчера привезли зерно с мельницы."
+  → "The cart is loaded with sacks: grain from the mill arrived yesterday."
+
+"Колёса крепкие, оглобли ровные. На такой и до ярмарки доедешь."
+  → "Strong wheels, even shafts. It would get to the fair like this."
+
+"Осмотреть телегу"
+  → "Look at the cart"
+
+"Осмотреть сено"
+  → "Look at the hay"
+
+"Сено сухое, душистое. Зимой коровы голодать не будут."
+  → "The hay is dry and fragrant. The cows will not go hungry this winter."
+
+"Осмотреть верстак"
+  → "Look at the workbench"
+
+"На верстаке — топор, колода и свежая стружка."
+  → "On the bench — an axe, a chopping block and fresh shavings."
+
+"Выйти из трактира"
+  → "Leave the tavern"
+
+"Погреться у очага"
+  → "Warm yourself by the hearth"
+
+"Очаг пышет жаром. Потрескивают дрова."
+  → "The hearth glows with heat. The logs crackle."
+
+"Осмотреть стойку"
+  → "Look at the counter"
+
+"Бутылки на полках — от тёмного эля до прозрачной сливовицы."
+  → "Bottles on the shelves — from dark ale to clear plum wine."
+
+"Взять лютню"
+  → "Take the lute"
+
+"Струны звонкие, но пыльные — на лютне давно никто не играл."
+  → "The strings are bright but dusty — no one has played the lute for ages."
+
+"Сесть за стол"
+  → "Sit at the table"
+
+"Дубовый стол, весь в зарубках и кругах от кружек. Хорошее место."
+  → "An oak table, all scarred and ringed with mug marks. A good place."
+
+"Открыть заднюю дверь"
+  → "Open the back door"
+
+"Щеколда щёлкнула, дверь подалась. За ней — сени с бочками и дровами."
+  → "The latch clicked and the door gave way. Behind it — a porch with barrels and firewood."
+
+"Дверь уже открыта. В сенях пахнет дровами и пролитым элем."
+  → "The door is already open. The porch smells of firewood and spilled ale."
+
+"Выйти на улицу"
+  → "Go outside"
+
+"Вы выходите на задний двор трактира. За забором — тропа к мельнице."
+  → "You step into the tavern's back yard. Beyond the fence — a path to the mill."
+
+"Выйти из дома"
+  → "Leave the house"
+
+"Выйти из храма"
+  → "Leave the church"
+
+"Открыть тяжёлую дверь"
+  → "Open the heavy door"
+
+"Засов отодвинут. За дверью — задний двор и тропа вниз, в долину."
+  → "The bolt slides back. Behind the door — the back yard and a path down into the valley."
+
+"Ударить в колокол"
+  → "Strike the bell"
+
+"Колокол гудит над долиной — глухо и тепло. Звук уходит далеко вниз."
+  → "The bell hums over the valley — muffled and warm. The sound travels far below."
+
+"Открыть дверь в башню"
+  → "Open the tower door"
+
+"За дверью — винтовая лестница. Наверху, на перекладине, висит колокол."
+  → "Behind the door — a spiral stair. At the top, on its beam, hangs the bell."
+
+"Вернуться в неф"
+  → "Return to the nave"
+
+"Спуститься в подземелье"
+  → "Descend into the dungeon"
+
+"Подняться на четвёртый ярус"
+  → "Climb to the fourth level"
+
+"Наверх, к склепу големов. Там пахнет железом и сыростью."
+  → "Up, to the golem crypt. It smells of iron and damp there."
+
+"Спуститься в зал Врат"
+  → "Descend into the Gate Hall"
+
+"Печать шахты не пускает дальше: в кристальном зале осталось врагов — ${left}."
+  → "The shaft seal bars the way: enemies remain in the crystal hall — ${left}."
+
+"Печать шахты слабеет… ещё минута."
+  → "The shaft seal is weakening… one more minute."
+
+"Зал Врат. Здесь холоднее, и из глубины тянет чьим-то дыханием."
+  → "The Gate Hall. It is colder here, and someone's breathing drifts up from the deep."
+
+"Подняться на верхний ярус"
+  → "Climb to the upper level"
+
+"Кристальный зал. Снова холодный свет и тишина."
+  → "The crystal hall. Cold light and silence once more."
+
+"Кристаллы растут прямо из камня, ладонь от них стынет. В долине таких не сыщешь."
+  → "Crystals grow straight out of the rock; your palm goes numb near them. You will not find such in the valley."
+
+"Врата в глубине: огромный синий самоцвет, внутри которого будто клубится туман."
+  → "The Gates in the deep: a huge blue gemstone with mist seeming to swirl inside."
+
+"Колонны из тёмного камня держат свод. Кто и зачем их поставил — неизвестно."
+  → "Columns of dark stone hold up the vault. Who put them there, and why, is unknown."
+
+"По полу стелется сизый туман. Звуки здесь глохнут, будто пещера прислушивается."
+  → "A blue-grey mist creeps along the floor. Sounds die here, as if the cave were listening."
+
+"Знаки на стене светятся синим. Их не высекли — нарисовали чем-то жидким."
+  → "Signs on the wall glow blue. They were not carved — they were painted with something liquid."
+
+"Самоцвет лежит в пыли, будто его положили только что. Рядом никого."
+  → "The gemstone lies in the dust as if just placed there. No one is near it."
+
+"Осмотреть кристалл"
+  → "Look at the crystal"
+
+"Осмотреть Врата"
+  → "Look at the Gates"
+
+"Осмотреть колонну"
+  → "Look at the column"
+
+"Прислушаться к туману"
+  → "Listen to the mist"
+
+"Прочитать руны на стене"
+  → "Read the runes on the wall"
+
+"Осмотреть самоцвет"
+  → "Look at the gemstone"
+
+"Прикоснуться к Вратам"
+  → "Touch the Gates"
+
+"Тишина после боя оказывается"
+  → "The silence after the fight turns out to be"
+
+"живой. Самоцвет горит ровно, будто ждёт. Где-то в глубине ударило —"
+  → "alive. The gemstone burns steadily, as if waiting. Somewhere in the deep something struck —"
+
+"на этот раз тихо, почти ласково."
+  → "this time quietly, almost gently."
+
+"Самоцвет холодит ладонь, и на миг кажется, что из глубины"
+  → "The gemstone cools your palm, and for a moment it seems that something"
+
+"кто-то коснулся её в ответ. Где-то внизу глухо ударило. Потом всё стихло."
+  → "in the deep touched it back. Somewhere below a dull blow sounded. Then all was still."
+
+"Вы устроились на ночь. Свеча догорела, за окном запел петух."
+  → "You settle in for the night. The candle burned out; a rooster crowed outside the window."
+
+"Тёплая постель — и сон приходит сразу, будто только вас и ждал."
+  → "A warm bed — and sleep comes at once, as if it had been waiting for you alone."
+
+"Вы засыпаете под тихий скрип половиц. Утро начнётся с колокола."
+  → "You fall asleep to the quiet creak of floorboards. The morning will begin with the bell."
+
+"Переночевать в комнате ${room.name}"
+  → "Sleep in the ${room.name} room"
+
+"Сначала поднимитесь на второй этаж — лестница у очага."
+  → "First go up to the second floor — the stair is by the hearth."
+
+"Ходит за хозяином"
+  → "Follows the master"
+
+"Дать команду псу"
+  → "Give the dog a command"
+
+"Погладить кота"
+  → "Pet the cat"
+
+"Кот довольно заурчал и подставил голову под ладонь."
+  → "The cat purred contentedly and pushed its head into your palm."
+
+"Ждёт хозяина у дома"
+  → "Waits for the master by the house"
+
+"Сидит и ждёт команды"
+  → "Sits and waits for a command"
+
+"Добежал до места и сидит"
+  → "Reached the spot and sits"
+
+"Идёт к выбранному месту"
+  → "Walks to the chosen place"
+
+"Щёлкните по земле — туда пёс и пойдёт."
+  → "Click the ground — the dog will go there."
+
+"Пёс сел и не сводит с вас глаз."
+  → "The dog sat and did not take its eyes off you."
+
+"Пёс трусцой бежит следом."
+  → "The dog trots after you."
+
+"Прыгнул!"
+  → "Jumped!"
+
+"Пёс прыгнул — гляньте, как летит!"
+  → "The dog jumped — watch it fly!"
+
+"Дом у костра: свет в окнах горит до полуночи."
+  → "House by the bonfire: lamplight in the windows until midnight."
+
+"Дом напротив костра. У крыльца — грядка, вся в саже."
+  → "House opposite the bonfire. By the porch is a garden bed, all sooted."
+
+"Дом в глубине улицы. Дверь выкрашена в синий."
+  → "House deep in the street. The door is painted blue."
+
+"Дом с большим огородом на задах."
+  → "House with a big garden at the back."
+
+"Двухэтажный дом: внизу печь, наверху сушатся травы."
+  → "Two-storey house: a stove below, herbs drying above."
+
+"Двухэтажный дом с мастерской — оттуда доносится визг точила."
+  → "Two-storey house with a workshop — the sound of a whetstone comes from it."
+
+"Дом ближе к храму: отсюда слышен колокол."
+  → "House nearer the church: you can hear the bell from here."
+
+"Дом у поля. Ветер пахнет скошенной травой."
+  → "House by the field. The wind smells of cut hay."
+
+"Дом на южной окраине, за трактиром. Тихо."
+  → "House on the southern edge, past the tavern. Quiet."
+
+"Дом у дальнего пруда: слышно, как плещется вода."
+  → "House by the far pond: you can hear the water sloshing."
+
+"Ваш дом у опушки: пока пустой — ни мебели, ни постели, переночевать придётся в трактире. Слева тропа уходит к скале — там, под камнем, что-то дышит."
+  → "Your house at the forest edge: still empty — no furniture, no bed, you will have to spend the night in the tavern. To the left a path leads to the cliff — under the stone there, something breathes."
+
+"Дом у мельницы: слышно, как скрипят жернова."
+  → "House by the mill: you can hear the millstones grinding."
+
+"трактир"
+  → "tavern"
+
+"Войти в трактир «Уставший вепрь»"
+  → "Enter the Weary Boar tavern"
+
+"кузня"
+  → "forge"
+
+"Раздуть горн"
+  → "Roar up the forge"
+
+"Горн разгорелся — жар пошёл!"
+  → "The forge blazed up — heat rolled out!"
+
+"Поговорить с кузнецом"
+  → "Talk to the blacksmith"
+
+"Купить смолу и фитиль — 12 зол."
+  → "Buy resin and wick — 12 gold"
+
+"Факел полон — нечего заправлять."
+  → "The torch is full — nothing to refill."
+
+"Торн заправил факел свежей смолой. Хватит надолго."
+  → "Torn refilled the torch with fresh resin. It will last a long time."
+
+"храм"
+  → "church"
+
+"колокольня"
+  → "bell tower"
+
+"крыльцо храма"
+  → "church porch"
+
+"Войти в храм"
+  → "Enter the church"
+
+"Войти в колокольню"
+  → "Enter the bell tower"
+
+"Погасить фонарь"
+  → "Put out the lantern"
+
+"Фонарь снова горит."
+  → "The lantern is lit again."
+
+"Фонарь погашен."
+  → "The lantern is out."
+
+"амбар"
+  → "barn"
+
+"Войти в амбар"
+  → "Enter the barn"
+
+"мельница"
+  → "mill"
+
+"Войти в мельницу"
+  → "Enter the mill"
+
+"Внутри винтовая лестница — наверх, к площадке на крыше."
+  → "A spiral stair inside — up to the platform on the roof."
+
+"колодец"
+  → "well"
+
+"Набрать воды"
+  → "Draw water"
+
+"Вода ледяная и чистая — аж зубы ломит."
+  → "The water is icy and clean — it makes your teeth ache."
+
+"дом ${i}"
+  → "house ${i}"
+
+"Войти в свой дом"
+  → "Enter your house"
+
+"Запертая дверь дома"
+  → "Locked house door"
+
+"Войти в дом"
+  → "Enter the house"
+
+"Заперто. Хозяева гостей не жалуют."
+  → "Locked. The owners are not fond of visitors."
+
+"Заперто: хозяева спят. Приходите утром или днём."
+  → "Locked: the owners are asleep. Come in the morning or daytime."
+
+"Дом уже заперли на ночь. Приходите утром."
+  → "The house is locked for the night. Come in the morning."
+
+"На прилавке — мёд, репа и кусок сыра."
+  → "On the stall — honey, a turnip and a piece of cheese."
+
+"Ткани, ленты и пряжа. Торговка кивает вам."
+  → "Cloth, ribbons and yarn. The trader nods at you."
+
+"Кувшин с квасом и свежие лепёшки."
+  → "A jug of kvass and fresh flatcakes."
+
+"Дичь, мёд и всё, что удалось добыть за ночь."
+  → "Game, honey and everything caught during the night."
+
+"прилавок"
+  → "stall"
+
+"Осмотреть прилавок"
+  → "Look at the stall"
+
+"стог"
+  → "haystack"
+
+"Забраться на стог"
+  → "Climb the haystack"
+
+"Сено тёплое и шуршащее. Отсюда видно всю долину."
+  → "The hay is warm and rustling. From here you can see the whole valley."
+
+"курятник"
+  → "henhouse"
+
+"пень"
+  → "stump"
+
+"телега"
+  → "cart"
+
+"лесная делянка"
+  → "forest clearing"
+
+"фонарь"
+  → "lantern"
+
+"Зажечь фонарь"
+  → "Light the lantern"
+
+"Осмотреть поленницу"
+  → "Look at the woodpile"
+
+"Дрова сухие, сосновые. До весны хватит — лесоруб всё лето колол."
+  → "Dry pine logs. They will last till spring — the woodcutters chopped all summer."
+
+"доска"
+  → "board"
+
+"написано углём"
+  → "written in charcoal"
+
+"Прочитать записку"
+  → "Read the note"
+
+"Написать на доске"
+  → "Write on the board"
+
+"На доске: «${ctx.boardNote}»"
+  → "On the board: “${ctx.boardNote}”"
+
+"Вы так ничего и не написали. Может, в другой раз."
+  → "You wrote nothing at all. Maybe another time."
+
+"Уголёк стёрся. Больше ничего не написать."
+  → "The charcoal is worn out. Nothing more to write."
+
+"Подбросить дрова"
+  → "Add wood to the fire"
+
+"Огонь взметнулся — тепло до самых ушей."
+  → "The fire flared up — warmth right to your ears."
+
+"поилка"
+  → "water trough"
+
+"указатель"
+  → "signpost"
+
+"Незнакомец"
+  → "Stranger"
+
+"Нет материала"
+  → "No material"
+
+"ДЛЯ ПЕРСОНАЛА"
+  → "STAFF ONLY"
+
+"здесь можно написать"
+  → "you can write here"
+
+"у окна"
+  → "by the window"
+
+"у лестницы"
+  → "by the stair"
+
+"над стойкой"
+  → "over the counter"
+
+"Храм Святого Покрова"
+  → "Church of the Holy Veil"
+
+"Дверь в башню на засове. За ней — винтовая лестница наверх, к колоколу."
+  → "The tower door is bolted. Behind it — a spiral stair up to the bell."
+
+"На алтаре — серебряная чаша и свечи. Цветы подвяли, но вода в вазе свежая."
+  → "On the altar — a silver bowl and candles. The flowers have wilted, but the water in the vase is fresh."
+
+"Курильница дымит ладаном. Дым кольцами поднимается к своду."
+  → "The censer smokes with incense. The smoke rises in rings to the vault."
+
+"Под сводом пахнет ладаном и холодным камнем."
+  → "Under the vault it smells of incense and cold stone."
+
+"В нефе тихо: только ваши шаги да еле слышный гул колокола в башне."
+  → "The nave is quiet: only your footsteps and the faint hum of the bell in the tower."
+
+"Печать входа"
+  → "Entry seal"
+
+"входном зале"
+  → "entry hall"
+
+"Печать входа: в зале ещё врагов — {n}"
+  → "Entry seal: enemies still in the hall — {n}"
+
+"Печать шахты"
+  → "Shaft seal"
+
+"кристальном зале"
+  → "crystal hall"
+
+"Печать шахты: в зале ещё врагов — {n}"
+  → "Shaft seal: enemies still in the hall — {n}"
+
+"Печать Врат"
+  → "Gate seal"
+
+"страже у Врат"
+  → "guards at the Gates"
+
+"Печать Врат: стражей на месте — {n}"
+  → "Gate seal: guards in place — {n}"
+
+"Входная падь"
+  → "Entry Chasm"
+
+"Первый ярус. Тесная каменная падь: гоблины с тесаком и пауки в потолке."
+  → "The first level. A narrow stone chasm: goblins with cleavers and spiders in the ceiling."
+
+"Костяной зал"
+  → "Bone Hall"
+
+"Второй ярус. По стенам — старые кости: гоблины-лучники держат проход, из-под камня ползут змеи."
+  → "The second level. Old bones line the walls: goblin archers hold the passage, snakes crawl out from under the stones."
+
+"Слизевой зал"
+  → "Slime Hall"
+
+"Третий ярус. Пол вязкий от слизи: синие и красные слизни ползут от стен к стенам."
+  → "The third level. The floor is sticky with slime: blue and red slimes crawl from wall to wall."
+
+"Склеп големов"
+  → "Golem Crypt"
+
+"Четвёртый ярус. Каменные големи и призраки: факел их не удерживает."
+  → "The fourth level. Stone golems and ghosts: a torch will not hold them back."
+
+"Печать спуска (ярус ${def.num})"
+  → "Descent seal (level ${def.num})"
+
+"ярусе"
+  → "level"
+
+"Ярус ${def.num}: в зале осталось врагов — {n}"
+  → "Level ${def.num}: enemies remain in the hall — {n}"
+
+"Кто-то считал на камне стёртые риски. Потом счёт сбился."
+  → "Someone carved worn tally marks on the stone. Then the count slipped."
+
+"Под камнем что-то шуршит и тут же затихает."
+  → "Something rustles under the stone and falls silent at once."
+
+"Сюда вели клетки: на камне кольца от цепей, вмёрзшие в породу."
+  → "Cages were dragged here: rings of chain worn into the stone."
+
+"Стены испещрены царапинами — будто кто-то считал дни."
+  → "The walls are scratched all over — as if someone were counting days."
+
+"На полу темнеет круг: то ли кровь, то ли смола."
+  → "A dark circle stains the floor: blood, or perhaps resin."
+
+"Дом трактирщика Хорта"
+  → "Hort the tavern keeper's house"
+
+"Дом вдовы Марты"
+  → "Widow Marta's house"
+
+"Дом красильщика"
+  → "The dyer's house"
+
+"Дом старого Якова"
+  → "Old Yakov's house"
+
+"Дом малышки Ани"
+  → "Little Anya's house"
+
+"Дом братьев-охотников"
+  → "The hunter brothers' house"
+
+"Дом прачки Веры"
+  → "Vera the washerwoman's house"
+
+"Дом старосты"
+  → "The elder's house"
+
+"Дом писаря Олега"
+  → "Oleg the scribe's house"
+
+"Дом хранительницы"
+  → "The keeper's house"
+
+"Ваш дом у дороги"
+  → "Your house by the road"
+
+"Дом на отшибе"
+  → "The house at the edge"
+
+"Печь пышет жаром, на плите вечно что-то булькает."
+  → "The stove glows with heat; something always bubbles on the plate."
+
+"В печи тлеют угли. Над ней — медная сковорода и связка лука."
+  → "Embers glow in the hearth. Above it — a copper pan and a bunch of onions."
+
+"Кровать застелена лоскутным одеялом. Тёплое, пахнет сухой травой."
+  → "The bed is made with a patchwork quilt. Warm, and it smells of dry hay."
+
+"Подушка в кружевной наволочке. Сон приходит быстро."
+  → "A pillow in a lace case. Sleep comes quickly."
+
+"Верстак весь в зарубках. В тисках зажат брусок."
+  → "The workbench is all scarred. A blank is clamped in the vice."
+
+"На стене — стамески, пилы и свёрла, каждое на своём месте."
+  → "On the wall — chisels, saws and drill bits, each in its place."
+
+"Мешки с зерном, бочки, а в углу — снопы прошлогодней ржи."
+  → "Sacks of grain, barrels, and in the corner — sheaves of last year's rye."
+
+"Сухие травы висят под потолком пучками. Пахнет сеном и жареным луком."
+  → "Dry herbs hang in bunches under the ceiling. It smells of hay and fried onions."
+
+"Колыбель подвешена на верёвках. В ней — тряпичная кукла, голова свесилась набок."
+  → "A cradle hangs on ropes. Inside — a rag doll, its head lolling sideways."
+
+"На полке — глиняные свистульки и деревянная лошадка."
+  → "On the shelf — clay whistles and a wooden horse."
+
+"Дубовый стол на шесть человек, вокруг — скамьи."
+  → "An oak table for six, with benches around it."
+
+"На столе — хлеб, сыр и кружка с квасом. Вас ждали."
+  → "On the table — bread, cheese and a mug of kvass. They were waiting for you."
+
+"Бочка с водой и стиральная доска. Бельё сохнет на жерди."
+  → "A water barrel and a washboard. Linen dries on a pole."
+
+"Пахнет мылом и горячей водой. Всё чисто, будто только что постирали."
+  → "It smells of soap and hot water. Everything is clean, as if just washed."
+
+"В стойке — копья и охотничьи рога. Древки отполированы ладонями до блеска."
+  → "In the rack — spears and hunting horns. The shafts are polished bright by hands."
+
+"На столе — ножи, верёвка и моток шерсти."
+  → "On the table — knives, cord and a hank of wool."
+
+"Письменный стол, чернильница и перо. На полке — ряд потрёпанных книг."
+  → "A writing desk, an inkwell and a quill. On the shelf — a row of battered books."
+
+"На столе раскрыта карта долины. Кто-то нарисовал новую тропу к мельнице."
+  → "A map of the valley lies open on the table. Someone has drawn a new path to the mill."
+
+"Скамья для молитвы, свечи в жестяных подсвечниках и вышитая икона."
+  → "A prayer bench, candles in tin holders and an embroidered icon."
+
+"Тихо. Пахнет воском и сушёными травами."
+  → "Quiet. It smells of wax and dried herbs."
+
+"Дом пустой: только кровать у стены и пыль на полу. Жильё придётся обустроить самому."
+  → "The house is empty: only a bed against the wall and dust on the floor. You will have to furnish it yourself."
+
+"Кровать грубо сколочена, но спать на ней можно. Одеяло пахнет пылью."
+  → "The bed is roughly boarded, but you can sleep on it. The blanket smells of dust."
+
+"В сундуке — сушёные травы, верёвка, обрывок письма и половина свечи."
+  → "In the chest — dried herbs, cord, a scrap of a letter and half a candle."
+
+"Сундук не заперт: ценного в нём нет, только хозяйские запасы."
+  → "The chest is not locked: there is nothing valuable in it, only household stores."
+
+"Ткацкий станок остался от прежней хозяйки. Нити до сих пор натянуты — те самые, что она оставила."
+  → "The loom remains from the former mistress. The threads are still strung — the very ones she left."
+
+"Станок тихо поскрипывает, будто ткачиха только что отошла."
+  → "The loom creaks quietly, as if the weaver had just stepped away."
+
+"Мотки пряжи у дальней стены: шерсть тонкая и белая, как снег."
+  → "Bobbins of yarn by the far wall: the wool is fine and white as snow."
+
+"Пряжа пахнет шалфеем. От этого запаха клонит в сон."
+  → "The yarn smells of sage. That scent makes you drowsy."
+
+"Под самой крышей — старые сундуки, паутина и сломанная прялка."
+  → "Right under the roof — old chests, cobwebs and a broken spinning wheel."
+
+"Пахнет пылью и старыми вещами. Сюда давно никто не заходил."
+  → "It smells of dust and old things. Nobody has been here for years."
+
+"Осмотреть печь"
+  → "Look at the stove"
+
+"Осмотреть стол"
+  → "Look at the table"
+
+"Осмотреть кровать"
+  → "Look at the bed"
+
+"Открыть сундук"
+  → "Open the chest"
+
+"Осмотреть ящик с инструментами"
+  → "Look at the tool chest"
+
+"Осмотреть мешки с зерном"
+  → "Look at the grain sacks"
+
+"Осмотреть полку с банками"
+  → "Look at the shelf of jars"
+
+"Заглянуть в колыбель"
+  → "Peek into the cradle"
+
+"Осмотреть игрушки"
+  → "Look at the toys"
+
+"Посмотреть на светильник"
+  → "Look at the lamp"
+
+"Заглянуть в бочку"
+  → "Peek into the barrel"
+
+"Осмотреть выстиранное бельё"
+  → "Look at the washed linen"
+
+"Осмотреть стойку с копьями"
+  → "Look at the spear rack"
+
+"Осмотреть письменный стол"
+  → "Look at the writing desk"
+
+"Осмотреть книги"
+  → "Look at the books"
+
+"Помолиться у иконы"
+  → "Pray at the icon"
+
+"Сесть на скамью"
+  → "Sit on the bench"
+
+"Открыть старый сундук"
+  → "Open the old chest"
+
+"Осмотреть полку"
+  → "Look at the shelf"

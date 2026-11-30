@@ -3,6 +3,7 @@ import { FishView } from './fishview.js';
 import { rarityOf } from './world/fish.js';
 import { clickSlot, MAIN_SLOTS, BELT_SLOTS, TOTAL_SLOTS } from './inventory.js';
 import { itemIcon, itemBadge, itemDesc } from './game/items.js';
+import { t } from './i18n.js';
 
 /** Русские окончания: plural(5,'рыба','рыбы','рыб') → 'рыб' */
 export function plural(n, one, few, many) {
@@ -71,6 +72,8 @@ export class UI {
       strip: document.getElementById('strip'),
       segQ: document.getElementById('segQ'),
       segDiff: document.getElementById('segDiff'),
+      segLang: document.getElementById('segLang'),
+      segLangStart: document.getElementById('segLangStart'),
       bossBar: document.getElementById('bossBar'),
       bossName: document.getElementById('bossName'),
       bossFill: document.getElementById('bossFill'),
@@ -351,6 +354,18 @@ export class UI {
           this.el.segDiff.querySelectorAll('button').forEach((x) => x.classList.remove('on'));
           b.classList.add('on');
           if (this.onDifficulty) this.onDifficulty(b.dataset.diff);
+        });
+      });
+    }
+    // выбор языка: и в меню паузы, и на стартовом экране
+    for (const seg of [this.el.segLang, this.el.segLangStart]) {
+      if (!seg) continue;
+      seg.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          seg.querySelectorAll('button').forEach((x) => x.classList.remove('on'));
+          b.classList.add('on');
+          if (this.onLanguage) this.onLanguage(b.dataset.lang);
         });
       });
     }
@@ -976,7 +991,7 @@ export class UI {
     // эмблема породы: буква названия в круге цвета ступени силы
     const med = document.createElement('div');
     med.className = 'bMedallion';
-    med.textContent = (r.name || '?').trim().charAt(0).toUpperCase();
+    med.textContent = t(r.name || '?').trim().charAt(0).toUpperCase();
     item.appendChild(med);
 
     const body = document.createElement('div');
@@ -1073,7 +1088,7 @@ export class UI {
 
     const med = document.createElement('div');
     med.className = 'bMedallion';
-    med.textContent = (r.name || '?').trim().charAt(0).toUpperCase();
+    med.textContent = t(r.name || '?').trim().charAt(0).toUpperCase();
     item.appendChild(med);
 
     const body = document.createElement('div');
@@ -1218,6 +1233,20 @@ export class UI {
     this.el.segDiff.querySelectorAll('button').forEach((x) => {
       x.classList.toggle('on', x.dataset.diff === id);
     });
+  }
+
+  /**
+   * Подсветить выбранный язык в обоих переключателях.
+   *
+   * @param {string} id идентификатор языка
+   */
+  setLanguage(id) {
+    for (const seg of [this.el.segLang, this.el.segLangStart]) {
+      if (!seg) continue;
+      seg.querySelectorAll('button').forEach((x) => {
+        x.classList.toggle('on', x.dataset.lang === id);
+      });
+    }
   }
 
   setThreat(v) {

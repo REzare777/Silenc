@@ -109,6 +109,8 @@ function extractLiterals(src) {
 function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     const p = path.join(dir, e.name);
+    // папка словаря — там английские переводы, а не текст для игрока
+    if (p === path.join(SRC, 'i18n')) continue;
     if (e.isDirectory()) walk(p, acc);
     else if (e.name.endsWith('.js')) acc.push(p);
   }
