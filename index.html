@@ -658,7 +658,7 @@
     #viewCanvas{width:100%;height:180px}
   }
 </style>
-  <script type="module" crossorigin src="./assets/index-_afaellP.js"></script>
+  <script type="module" crossorigin src="./assets/index-C3kYlpsU.js"></script>
 </head>
 <body>
 <script>
@@ -914,7 +914,7 @@
     <div id="startBtns">
       <button id="begin" class="primary">Начать игру</button>
       <div id="startRow">
-        <button id="continue" class="hidden">Продолжить<span id="contDay"></span></button>
+        <button id="continue" class="hidden">Продолжить игру<span id="contDay"></span></button>
         <button id="loadGame">Загрузить игру</button>
       </div>
     </div>
@@ -1040,8 +1040,15 @@
     if (window.__villageBooted) return;
     var load = document.getElementById('load');
     if (!load) return;
-    load.innerHTML = 'Сцена не запустилась. Откройте страницу через локальный сервер '
-      + '<b>npm run dev</b> — при прямом открытии файла с диска браузер блокирует загрузку модулей.';
+    // сюда попадаем, когда модули не загрузились: переводчик в игре ещё не
+    // работает, поэтому английский вариант пишем здесь же
+    var en = false;
+    try { en = localStorage.getItem('wv.lang') === 'en'; } catch (e) { en = false; }
+    load.innerHTML = en
+      ? 'The scene did not start. Open the page through a local server '
+        + '<b>npm run dev</b> — opening the file straight from disk blocks module loading.'
+      : 'Сцена не запустилась. Откройте страницу через локальный сервер '
+        + '<b>npm run dev</b> — при прямом открытии файла с диска браузер блокирует загрузку модулей.';
     load.style.maxWidth = '420px';
     load.style.lineHeight = '1.7';
     load.style.textTransform = 'none';
