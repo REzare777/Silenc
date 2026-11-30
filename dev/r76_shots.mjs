@@ -17,7 +17,7 @@ import { LAUNCH } from './browser.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
-const SITE = process.argv[2] || 'http://127.0.0.1:4205';
+const SITE = (process.argv[2] || 'http://127.0.0.1:4205').replace(/\/+$/, '');
 const SHOTS = path.join(ROOT, 'shots');
 
 const browser = await chromium.launch(LAUNCH);

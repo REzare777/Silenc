@@ -20,7 +20,7 @@ import { chromium } from 'playwright';
 import { LAUNCH } from './browser.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const SITE = process.argv[2] || 'http://127.0.0.1:4205';
+const SITE = (process.argv[2] || 'http://127.0.0.1:4205').replace(/\/+$/, '');
 
 let bad = 0;
 const ok = (name, cond, extra = '') => {
