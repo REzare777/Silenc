@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-30T00:10:14.606Z",
-  "total": 927,
+  "generated": "2026-11-30T02:38:31.729Z",
+  "total": 928,
   "entries": [
     {
       "ru": "Русский",
@@ -316,7 +316,7 @@
     },
     {
       "ru": "Пока никаких дел. Загляните к Хорту в трактир",
-      "en": "No jobs yet. Look in at Hort in the tavern"
+      "en": "No quests yet. Look in at Hort in the tavern"
     },
     {
       "ru": "или к Торну в кузню — там всегда найдётся работа.",
@@ -703,6 +703,10 @@
       "en": "Resume"
     },
     {
+      "ru": "Продолжить игру",
+      "en": "Continue"
+    },
+    {
       "ru": "Настройки",
       "en": "Settings"
     },
@@ -820,7 +824,7 @@
     },
     {
       "ru": "В начало",
-      "en": "To the start"
+      "en": "Back to title screen"
     },
     {
       "ru": "Закрыть",
@@ -844,7 +848,7 @@
     },
     {
       "ru": "Дела Хорта и Торна",
-      "en": "Jobs from Hort and Torn"
+      "en": "Quests from Hort and Torn"
     },
     {
       "ru": "Зверинец",
@@ -1036,7 +1040,7 @@
     },
     {
       "ru": "Паутина",
-      "en": "Webbing"
+      "en": "Spiderweb"
     },
     {
       "ru": "Склеивает что угодно",
@@ -1432,7 +1436,7 @@
     },
     {
       "ru": "Самая обычная рыба, но в ухе всегда к месту.",
-      "en": "The most ordinary fish there is, but always good in the ear."
+      "en": "The most ordinary fish there is, but it always makes good soup."
     },
     {
       "ru": "Окунь",
@@ -1448,11 +1452,11 @@
     },
     {
       "ru": "Колючий и склизкий, зато уха из него знатная.",
-      "en": "Spiny and slippery, but it makes a fine ear of fish."
+      "en": "Spiny and slippery, but it makes fine fish soup."
     },
     {
       "ru": "Краснопёрка",
-      "en": "Redfin"
+      "en": "Rudd"
     },
     {
       "ru": "Красные плавники, золотистый бок. Жарится до хруста.",
@@ -1624,7 +1628,7 @@
     },
     {
       "ru": "Куплена запись о породе «${spec.name}» за ${price} зол.",
-      "en": "Bought an entry for “${spec.name}” for ${price} gold."
+      "en": "Bought an entry on “${spec.name}” for ${price} gold."
     },
     {
       "ru": "Теперь она изучена.",
@@ -1928,7 +1932,7 @@
     },
     {
       "ru": "Очень быстрый, но хрупкий: двух ударов средним мечом — и он",
-      "en": "Very fast but fragile: two blows with a common sword and it"
+      "en": "Very fast but fragile: two blows with an ordinary sword and it"
     },
     {
       "ru": "рассыпается. Бейте, пока он не подпрыгнул.",
@@ -2132,11 +2136,11 @@
     },
     {
       "ru": "Входной зал",
-      "en": "Entry hall"
+      "en": "Entry Hall"
     },
     {
       "ru": "Кристальный зал",
-      "en": "Crystal hall"
+      "en": "Crystal Hall"
     },
     {
       "ru": "Подобрать добычу (${items.length})",
@@ -2176,7 +2180,7 @@
     },
     {
       "ru": "Печать входа рассыпалась. Проход в кристальный зал открыт —",
-      "en": "The entry seal crumbled. The way to the crystal hall is open —"
+      "en": "The entry seal crumbled. The way to the Crystal Hall is open —"
     },
     {
       "ru": "оттуда несёт вонью, и слышно, как там что-то ворочается.",
@@ -2544,11 +2548,11 @@
     },
     {
       "ru": "Новое дело: «${quest.title}».",
-      "en": "New job: “${quest.title}”."
+      "en": "New quest: “${quest.title}”."
     },
     {
       "ru": "Дело ещё не закончено.",
-      "en": "The job is not finished yet."
+      "en": "The quest is not finished yet."
     },
     {
       "ru": "Сумка полна — награда не помещается: ${spec.name}.",
@@ -2560,7 +2564,7 @@
     },
     {
       "ru": "Дело сдано: «${quest.title}».",
-      "en": "Job handed in: “${quest.title}”."
+      "en": "Quest handed in: “${quest.title}”."
     },
     {
       "ru": "Награда: ${gain.join(' и ')}.",
@@ -2608,7 +2612,7 @@
     },
     {
       "ru": "Сдать дело: «${quest.title}»",
-      "en": "Hand in job: “${quest.title}”"
+      "en": "Hand in quest: “${quest.title}”"
     },
     {
       "ru": "Всё сделано. Держи, как договаривались.",
@@ -2620,7 +2624,7 @@
     },
     {
       "ru": "По делу: «${quest.title}»",
-      "en": "About the job: “${quest.title}”"
+      "en": "About the quest: “${quest.title}”"
     },
     {
       "ru": "${lines}. Как управишься — приходи, я подожду.",
@@ -2864,7 +2868,7 @@
     },
     {
       "ru": "Печать шахты не пускает дальше: в кристальном зале осталось врагов — ${left}.",
-      "en": "The shaft seal bars the way: enemies remain in the crystal hall — ${left}."
+      "en": "The shaft seal bars the way: enemies remain in the Crystal Hall — ${left}."
     },
     {
       "ru": "Печать шахты слабеет… ещё минута.",
@@ -2880,7 +2884,7 @@
     },
     {
       "ru": "Кристальный зал. Снова холодный свет и тишина.",
-      "en": "The crystal hall. Cold light and silence once more."
+      "en": "The Crystal Hall. Cold light and silence once more."
     },
     {
       "ru": "Кристаллы растут прямо из камня, ладонь от них стынет. В долине таких не сыщешь.",
@@ -2976,7 +2980,7 @@
     },
     {
       "ru": "Ходит за хозяином",
-      "en": "Follows the master"
+      "en": "Follows the owner"
     },
     {
       "ru": "Дать команду псу",
@@ -2992,7 +2996,7 @@
     },
     {
       "ru": "Ждёт хозяина у дома",
-      "en": "Waits for the master by the house"
+      "en": "Waits for the owner by the house"
     },
     {
       "ru": "Сидит и ждёт команды",
@@ -3372,7 +3376,7 @@
     },
     {
       "ru": "входном зале",
-      "en": "entry hall"
+      "en": "Entry Hall"
     },
     {
       "ru": "Печать входа: в зале ещё врагов — {n}",
@@ -3384,7 +3388,7 @@
     },
     {
       "ru": "кристальном зале",
-      "en": "crystal hall"
+      "en": "Crystal Hall"
     },
     {
       "ru": "Печать шахты: в зале ещё врагов — {n}",
@@ -3528,7 +3532,7 @@
     },
     {
       "ru": "Подушка в кружевной наволочке. Сон приходит быстро.",
-      "en": "A pillow in a lace case. Sleep comes quickly."
+      "en": "A pillow in a lace pillowcase. Sleep comes quickly."
     },
     {
       "ru": "Верстак весь в зарубках. В тисках зажат брусок.",

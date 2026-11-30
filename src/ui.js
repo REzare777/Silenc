@@ -1348,8 +1348,18 @@ export class UI {
     }
   }
 
+  /**
+   * Показать всплывающее сообщение.
+   *
+   * Текст ставится через innerHTML: в некоторых подсказках клавиша выделена
+   * тегом <b> (например «Ещё раз — <b>E</b>»), и при textContent игрок видел бы
+   * сами теги. Все строки тостов — внутренние, внешних данных сюда не идёт.
+   *
+   * @param {string} text текст сообщения
+   * @param {number} [ms] сколько показывать, мс
+   */
   toast(text, ms = 2200) {
-    this.el.toast.textContent = text;
+    this.el.toast.innerHTML = text;
     this.el.toast.classList.add('on');
     clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => this.el.toast.classList.remove('on'), ms);

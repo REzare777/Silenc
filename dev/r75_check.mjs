@@ -97,6 +97,12 @@ ok('кнопка старта переведена', (await text('#begin')) === 
 ok('заголовок переведён', (await text('#card h2')) === 'Whispervale', await text('#card h2'));
 ok('подпись переведена', (await text('#card .sub')) === 'an interactive stroll', await text('#card .sub'));
 
+/* на титульном экране кнопка продолжения — «Continue», в меню паузы — «Resume» */
+const contBtn = await text('#continue');
+ok('кнопка продолжения на титуле — Continue', /^Continue/.test(contBtn || ''), contBtn);
+ok('заголовок журнала дел — Quest', (await text('#questTrack .qtHead span')) === 'Quest', await text('#questTrack .qtHead span'));
+ok('полоса печати переведена', (await text('#sealText')) === 'The seal holds the way', await text('#sealText'));
+
 const startCyr = await cyrillica();
 ok('на стартовом экране нет кириллицы', startCyr.length === 0, startCyr.slice(0, 5).join(' | '));
 

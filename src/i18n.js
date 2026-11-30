@@ -112,16 +112,18 @@ function isNumericExpr(expr) {
 function buildTemplates() {
   const list = [];
   for (const key of Object.keys(EN)) {
-    if (!key.includes('${')) continue;
-    const pieces = key.split(/(\$\{[^}]*\})/);
+    if (!key.includes('${') && !key.includes('{n}')) continue;
+    // подстановка бывает двух видов: ${…} в шаблонной строке и {n} —
+    // вручную подставляемое число (его код заменяет через .replace)
+    const pieces = key.split(/(\$\{[^}]*\}|\{n\})/);
     let re = '^';
     let n = 0;
     const nums = [];
     for (const p of pieces) {
-      const ph = /^\$\{([^}]*)\}$/.exec(p);
+      const ph = /^\$\{([^}]*)\}$/.exec(p) || /^\{n\}$/.exec(p);
       if (ph) {
         re += '([\\s\\S]*?)';
-        nums.push(isNumericExpr(ph[1]));
+        nums.push(isNumericExpr(ph[1] || 'n'));
         n++;
       } else {
         re += escapeRe(p);
@@ -134,7 +136,7 @@ function buildTemplates() {
         en: EN[key],
         n,
         nums,
-        lit: key.replace(/\$\{[^}]*\}/g, '').length,
+        lit: key.replace(/\$\{[^}]*\}/g, '').replace(/\{n\}/g, '').length,
       });
     } catch (e) { /* кривой шаблон — пропускаем */ }
   }
@@ -155,7 +157,7 @@ let phraseIndex = null;
  */
 function buildPhraseIndex() {
   phraseKeys = Object.keys(EN)
-    .filter((k) => !k.includes('${'))
+    .filter((k) => !k.includes('${') && !k.includes('{n}'))
     .sort((a, b) => b.length - a.length);
   phraseIndex = new Map();
   for (const k of phraseKeys) {
@@ -227,7 +229,7 @@ function phraseTranslate(str) {
  * @returns {string} готовый текст
  */function substitute(enTemplate, groups, depth) {
   let i = 0;
-  return enTemplate.replace(/\$\{[^}]*\}/g, () => {
+  return enTemplate.replace(/\$\{[^}]*\}|\{n\}/g, () => {
     const g = groups[i++] ?? '';
     return depth > 0 ? t(g, depth - 1) : g;
   });

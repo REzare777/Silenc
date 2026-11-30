@@ -6,7 +6,7 @@
 src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
 
 Подстановки вида ${имя} — живые значения, их трогать нельзя.
-Всего переводов: 927
+Всего переводов: 928
 
 "Русский"
   → "Russian"
@@ -243,7 +243,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "· until change ${m}:${String(sec).padStart(2, '0')}"
 
 "Пока никаких дел. Загляните к Хорту в трактир"
-  → "No jobs yet. Look in at Hort in the tavern"
+  → "No quests yet. Look in at Hort in the tavern"
 
 "или к Торну в кузню — там всегда найдётся работа."
   → "or to Torn at the forge — there is always work there."
@@ -533,6 +533,9 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
 "Продолжить"
   → "Resume"
 
+"Продолжить игру"
+  → "Continue"
+
 "Настройки"
   → "Settings"
 
@@ -621,7 +624,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Load the last save"
 
 "В начало"
-  → "To the start"
+  → "Back to title screen"
 
 "Закрыть"
   → "Close"
@@ -639,7 +642,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "What was promised — and what you get for it"
 
 "Дела Хорта и Торна"
-  → "Jobs from Hort and Torn"
+  → "Quests from Hort and Torn"
 
 "Зверинец"
   → "Bestiary"
@@ -783,7 +786,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "A cold, sticky drop. It smells of sour milk and the underworld."
 
 "Паутина"
-  → "Webbing"
+  → "Spiderweb"
 
 "Склеивает что угодно"
   → "Glues anything together"
@@ -1080,7 +1083,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Roach"
 
 "Самая обычная рыба, но в ухе всегда к месту."
-  → "The most ordinary fish there is, but always good in the ear."
+  → "The most ordinary fish there is, but it always makes good soup."
 
 "Окунь"
   → "Perch"
@@ -1092,10 +1095,10 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Ruffe"
 
 "Колючий и склизкий, зато уха из него знатная."
-  → "Spiny and slippery, but it makes a fine ear of fish."
+  → "Spiny and slippery, but it makes fine fish soup."
 
 "Краснопёрка"
-  → "Redfin"
+  → "Rudd"
 
 "Красные плавники, золотистый бок. Жарится до хруста."
   → "Red fins and a golden flank. Fries to a crisp."
@@ -1224,7 +1227,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Not enough coin."
 
 "Куплена запись о породе «${spec.name}» за ${price} зол."
-  → "Bought an entry for “${spec.name}” for ${price} gold."
+  → "Bought an entry on “${spec.name}” for ${price} gold."
 
 "Теперь она изучена."
   → "It is now known."
@@ -1452,7 +1455,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "rows of hooks. It runs faster than anything and drops on its prey from the ceiling."
 
 "Очень быстрый, но хрупкий: двух ударов средним мечом — и он"
-  → "Very fast but fragile: two blows with a common sword and it"
+  → "Very fast but fragile: two blows with an ordinary sword and it"
 
 "рассыпается. Бейте, пока он не подпрыгнул."
   → "falls apart. Hit it before it jumps."
@@ -1605,10 +1608,10 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "his back: in two rounds he will not finish you, but he will wear you down."
 
 "Входной зал"
-  → "Entry hall"
+  → "Entry Hall"
 
 "Кристальный зал"
-  → "Crystal hall"
+  → "Crystal Hall"
 
 "Подобрать добычу (${items.length})"
   → "Pick up loot (${items.length})"
@@ -1638,7 +1641,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Arrow"
 
 "Печать входа рассыпалась. Проход в кристальный зал открыт —"
-  → "The entry seal crumbled. The way to the crystal hall is open —"
+  → "The entry seal crumbled. The way to the Crystal Hall is open —"
 
 "оттуда несёт вонью, и слышно, как там что-то ворочается."
   → "a stench drifts from there, and you can hear something stirring."
@@ -1914,10 +1917,10 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "${n} of ${obj.count}"
 
 "Новое дело: «${quest.title}»."
-  → "New job: “${quest.title}”."
+  → "New quest: “${quest.title}”."
 
 "Дело ещё не закончено."
-  → "The job is not finished yet."
+  → "The quest is not finished yet."
 
 "Сумка полна — награда не помещается: ${spec.name}."
   → "Your bag is full — the reward does not fit: ${spec.name}."
@@ -1926,7 +1929,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "${r.coins} gold"
 
 "Дело сдано: «${quest.title}»."
-  → "Job handed in: “${quest.title}”."
+  → "Quest handed in: “${quest.title}”."
 
 "Награда: ${gain.join(' и ')}."
   → "Reward: ${gain.join(' and ')}."
@@ -1962,7 +1965,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "There is work: “${quest.title}”"
 
 "Сдать дело: «${quest.title}»"
-  → "Hand in job: “${quest.title}”"
+  → "Hand in quest: “${quest.title}”"
 
 "Всё сделано. Держи, как договаривались."
   → "All done. Here, as agreed."
@@ -1971,7 +1974,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Well done. Thank you."
 
 "По делу: «${quest.title}»"
-  → "About the job: “${quest.title}”"
+  → "About the quest: “${quest.title}”"
 
 "${lines}. Как управишься — приходи, я подожду."
   → "${lines}. When you have sorted it, come by — I will wait."
@@ -2154,7 +2157,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Descend into the Gate Hall"
 
 "Печать шахты не пускает дальше: в кристальном зале осталось врагов — ${left}."
-  → "The shaft seal bars the way: enemies remain in the crystal hall — ${left}."
+  → "The shaft seal bars the way: enemies remain in the Crystal Hall — ${left}."
 
 "Печать шахты слабеет… ещё минута."
   → "The shaft seal is weakening… one more minute."
@@ -2166,7 +2169,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Climb to the upper level"
 
 "Кристальный зал. Снова холодный свет и тишина."
-  → "The crystal hall. Cold light and silence once more."
+  → "The Crystal Hall. Cold light and silence once more."
 
 "Кристаллы растут прямо из камня, ладонь от них стынет. В долине таких не сыщешь."
   → "Crystals grow straight out of the rock; your palm goes numb near them. You will not find such in the valley."
@@ -2238,7 +2241,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "First go up to the second floor — the stair is by the hearth."
 
 "Ходит за хозяином"
-  → "Follows the master"
+  → "Follows the owner"
 
 "Дать команду псу"
   → "Give the dog a command"
@@ -2250,7 +2253,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "The cat purred contentedly and pushed its head into your palm."
 
 "Ждёт хозяина у дома"
-  → "Waits for the master by the house"
+  → "Waits for the owner by the house"
 
 "Сидит и ждёт команды"
   → "Sits and waits for a command"
@@ -2535,7 +2538,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Entry seal"
 
 "входном зале"
-  → "entry hall"
+  → "Entry Hall"
 
 "Печать входа: в зале ещё врагов — {n}"
   → "Entry seal: enemies still in the hall — {n}"
@@ -2544,7 +2547,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Shaft seal"
 
 "кристальном зале"
-  → "crystal hall"
+  → "Crystal Hall"
 
 "Печать шахты: в зале ещё врагов — {n}"
   → "Shaft seal: enemies still in the hall — {n}"
@@ -2652,7 +2655,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "The bed is made with a patchwork quilt. Warm, and it smells of dry hay."
 
 "Подушка в кружевной наволочке. Сон приходит быстро."
-  → "A pillow in a lace case. Sleep comes quickly."
+  → "A pillow in a lace pillowcase. Sleep comes quickly."
 
 "Верстак весь в зарубках. В тисках зажат брусок."
   → "The workbench is all scarred. A blank is clamped in the vice."
