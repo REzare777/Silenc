@@ -102,6 +102,13 @@ const contBtn = await text('#continue');
 ok('кнопка продолжения на титуле — Continue', /^Continue/.test(contBtn || ''), contBtn);
 ok('заголовок журнала дел — Quest', (await text('#questTrack .qtHead span')) === 'Quest', await text('#questTrack .qtHead span'));
 ok('полоса печати переведена', (await text('#sealText')) === 'The seal holds the way', await text('#sealText'));
+ok('название в HUD без повтора', await page.evaluate(() => {
+  const sp = document.querySelector('#brand span');
+  if (!sp) return false;
+  // в английском режиме латинская подпись скрыта — иначе она повторяла бы
+  // заголовок «Whispervale»
+  return getComputedStyle(sp).display === 'none';
+}), await text('#brand h1'));
 
 const startCyr = await cyrillica();
 ok('на стартовом экране нет кириллицы', startCyr.length === 0, startCyr.slice(0, 5).join(' | '));
