@@ -363,6 +363,38 @@ export function createMonsters(ctx) {
   let levelIndex = 0;
   /** Место, где игрок появляется: рядом с ним звери не появляются. */
   let safeSpot = null;
+  /**
+   * Пауза входа: столько секунд звери не замечают игрока.
+   *
+   * Игрок сходит в ярус — и сразу получает урон, не сделав ни шага.
+   * Немного передышки нужно, чтобы оглядеться и взять факел.
+   */
+  let grace = 0;
+  /** Сколько секунд длится передышка при входе в ярус. */
+  const GRACE_TIME = 4.5;
+  /**
+   * Насколько близко зверь может подойти к игроку.
+   *
+   * Без этого ограничения звери залезали прямо в камеру. Призраки
+   * проходят сквозь стены и расстояние не соблюдают.
+   */
+  const KEEP_OFF = 1.25;
+  /**
+   * На каком расстоянии зверь может остановиться.
+   *
+   * Звери не должны влезать в камеру, но им нужно оставаться на расстоянии
+   * удара — иначе зверь подойдёт вплотную и не достанет игрока. Поэтому
+   * дистанция считается от размера породы и от длины её хвата.
+   *
+   * @param {object} spec порода зверя
+   * @returns {number} расстояние, ближе которого зверь не подходит
+   */
+  function keepOffFor(spec) {
+    const radius = spec.radius || 0.5;
+    const bySize = KEEP_OFF + radius * 0.5;
+    const byReach = Math.max(0.6, (spec.reach || 1.5) * 0.85);
+    return Math.min(bySize, byReach);
+  }
   let playerInvuln = 0;
   let playerStun = 0;
   let paused = false;
@@ -704,6 +736,8 @@ export function createMonsters(ctx) {
     bounds = lvl.bounds || { x0: -15, x1: 15, z0: -34.5, z1: 36.5 };
     levelIndex = lvl.index || 0;
     safeSpot = lvl.safe || null;
+    // передышка на входе: звери замечают игрока не сразу
+    grace = GRACE_TIME;
 
     const kinds = lvl.kinds;
     if (kinds && kinds.length) {
@@ -1455,9 +1489,16 @@ export function createMonsters(ctx) {
       m.vz *= decay;
       const nx = m.x + m.vx * dt;
       const nz = m.z + m.vz * dt;
-      // отброс не должен втолкнуть монстра в стену: если там глухо,
-      // гасим скорость и останавливаемся
-      if (m.spec.ghost || freeSpot(nx, nz, m.spec.radius, m.y, beastHeight(m))) {
+      // добежка после удара не должна вталкивать зверя в камеру:
+      // если движение ведёт ближе, чем на KEEP_OFF — гасим рывок
+      const dNew = Math.hypot(px - nx, pz - nz);
+      const dOld = Math.hypot(px - m.x, pz - m.z);
+      if (dNew < keepOffFor(spec) && dNew < dOld) {
+        m.vx = 0;
+        m.vz = 0;
+      } else if (m.spec.ghost || freeSpot(nx, nz, m.spec.radius, m.y, beastHeight(m))) {
+        // отброс не должен втолкнуть монстра в стену: если там глухо,
+        // гасим скорость и останавливаемся
         m.x = nx;
         m.z = nz;
       } else {
@@ -1473,7 +1514,8 @@ export function createMonsters(ctx) {
         m.stateT = 0;
       }
     } else if (m.state === 'sleep') {
-      if (dist < aggro && !(m.boss && bossLocked)) {
+      // во время передышки на входе звери игрока не замечают
+      if (grace <= 0 && dist < aggro && !(m.boss && bossLocked)) {
         m.state = 'stalk';
         m.stateT = 0;
       } else {
@@ -1507,6 +1549,8 @@ export function createMonsters(ctx) {
       // (призраки и стрелки факела не боятся)
       const standoff = (lit && !spec.ghost && spec.attack !== 'ranged' && spec.attack !== 'spore')
         ? 3.0 : 0;
+      // и без горящего факела зверь не лезет в камеру
+      const keepoff = spec.ghost ? 0 : KEEP_OFF;
 
       if (spec.attack === 'ranged' || spec.attack === 'spore') {
         // держать дистанцию
@@ -1514,12 +1558,12 @@ export function createMonsters(ctx) {
           // отступать
           const ang = Math.atan2(m.z - pz, m.x - px);
           moveToward(m, m.x + Math.cos(ang) * 3, m.z + Math.sin(ang) * 3, sp * dt);
-        } else if (dist > wantRange * 1.15) {
+        } else if (dist > wantRange * 1.15 && grace <= 0) {
           moveToward(m, px, pz, sp * dt);
         } else {
           m.moveSpeed = 0;
         }
-      } else if (dist > wantRange && dist > standoff) {
+      } else if (dist > wantRange && dist > standoff && dist > keepoff && grace <= 0) {
         moveToward(m, px, pz, sp * dt);
       } else {
         m.moveSpeed = 0;
@@ -1562,7 +1606,9 @@ export function createMonsters(ctx) {
       if (m.attackName === 'charge') {
         // наскок: орк несётся вперёд и ранит на пути
         const ang = Math.atan2(pz - m.z, px - m.x);
-        const step = sp * 2.6 * dt;
+        // наскок тоже не должен проскочить сквозь игрока
+        const d0 = Math.hypot(px - m.x, pz - m.z);
+        const step = Math.min(sp * 2.6 * dt, Math.max(0, d0 - keepOffFor(spec)));
         const nx = m.x + Math.cos(ang) * step;
         const nz = m.z + Math.sin(ang) * step;
         // орк тяжёлый: мелкие камни его не остановят
@@ -1580,10 +1626,13 @@ export function createMonsters(ctx) {
           hitPlayer(m, Math.round(m.dmg * 1.2));
         }
       } else if (m.attackName === 'leap') {
-        // паук прыгает к игроку
+        // паук прыгает к игроку — но не втыкается в камеру:
+        // прыжок обрывается, когда до игрока остаётся меньше метра
         const ang = Math.atan2(pz - m.z, px - m.x);
-        const nx = m.x + Math.cos(ang) * sp * 2.2 * dt;
-        const nz = m.z + Math.sin(ang) * sp * 2.2 * dt;
+        const d0 = Math.hypot(px - m.x, pz - m.z);
+        const step = Math.min(sp * 2.2 * dt, Math.max(0, d0 - keepOffFor(spec)));
+        const nx = m.x + Math.cos(ang) * step;
+        const nz = m.z + Math.sin(ang) * step;
         if (freeSpot(nx, nz, spec.radius, m.y, beastHeight(m))) { m.x = nx; m.z = nz; }
         m.moveSpeed = sp * 2.2;
       } else {
@@ -1705,6 +1754,7 @@ export function createMonsters(ctx) {
     if (!list.length && !projectiles.length) return;
     playerInvuln = Math.max(0, playerInvuln - dt);
     playerStun = Math.max(0, playerStun - dt);
+    grace = Math.max(0, grace - dt);
 
     const combat = ctx.systems.combat;
     const lit = combat ? combat.state.lit : false;

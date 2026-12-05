@@ -905,7 +905,8 @@ export function buildDungeon(M, glowTex) {
     props.add(box(1.6, 0.1, 0.1, 1), 'iron', mat(px, py + 1.32, pz, pry));
   }
 
-  group.add(props.build({ wood: rotWood, iron: rotIron, bone: boneMat }, null,
+  // rockDark нужен реквизиту: без него часть геометрии молча пропадала
+  group.add(props.build({ wood: rotWood, iron: rotIron, bone: boneMat, rockDark }, null,
     { name: 'dungeonProps' }));
 
   /* --- лужи: тёмная вода в углублениях пола --- */

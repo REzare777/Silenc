@@ -72,7 +72,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "rod at the shore"
 
 "Факела нет. Его продаёт кузнец Торн."
-  → "No torch. The blacksmith Torn sells them."
+  → "No torch. The blacksmith Torn sells it."
 
 "Факел в левой руке. F — зажечь."
   → "Torch in your left hand. F — light it."
@@ -81,7 +81,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Torch stowed."
 
 "Смола и фитиль: факел заправлен (${Math.round(combat.state.fuel)} из ${100})."
-  → "Resin and wick: torch refilled (${Math.round(combat.state.fuel)} of ${100})."
+  → "Resin and wick: torch refilled (${Math.round(combat.state.fuel)} out of ${100})."
 
 "Здесь заклинания не действуют."
   → "Spells do not work here."
@@ -126,7 +126,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "You are back. ${ctx.calendar.label()}."
 
 "Убрано в сумку."
-  → "Put into the bag."
+  → "Put away in the bag."
 
 "Пёс бежит туда. Ладно, не бежит — шагает. Но решительно."
   → "The dog runs there. Fine, it trots — but with determination."
@@ -216,7 +216,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "In the purse: ${coins} gold"
 
 "День ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} зол.${s.at ? ' · ' + fmt(s.at) : ''}"
-  → "Day ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} gold.${s.at ? ' · ' + fmt(s.at) : ''}"
+  → "Day ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} gold${s.at ? ' · ' + fmt(s.at) : ''}."
 
 "пусто"
   → "empty"
@@ -351,7 +351,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "a tavern with a keeper, a barn with a hayloft, a well, a pond with a pier, a farm, a dog,"
 
 "котик и мрачное подземелье в скале в ста метрах от деревни."
-  → "a cat and a grim dungeon in the cliff a hundred paces from the village."
+  → "a cat and a grim dungeon in the cliff a hundred metres from the village."
 
 "Управление: WASD — ходьба, мышь — обзор, Shift — бег, Space — прыжок,"
   → "Controls: WASD — walk, mouse — look, Shift — run, Space — jump,"
@@ -474,7 +474,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Follow me"
 
 "следовать за хозяином"
-  → "follow the master"
+  → "follow the owner"
 
 "Прыжок"
   → "Jump"
@@ -492,7 +492,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "For example: do not go to the cliff after sunset"
 
 "Отойти"
-  → "Step back"
+  → "Cancel"
 
 "Написать"
   → "Write"
@@ -662,6 +662,12 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
 "Автосохранение не затирает ручные слоты."
   → "The autosave does not overwrite manual slots."
 
+"Ошибка геометрии: нет материала «${key}»"
+  → "Geometry error: no material «${key}»"
+
+"[Шёпот-Долина] НЕТ МАТЕРИАЛА «${key}» — кусок геометрии пропущен"
+  → "[Whispervale] NO MATERIAL «${key}» — a piece of geometry was skipped"
+
 "Хлеб"
   → "Bread"
 
@@ -678,7 +684,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Cheese"
 
 "Твёрдый, с жёсткой коркой. Режут его ножом — зубы жалко."
-  → "Hard, with a tough rind. They cut it with a knife — teeth are worth sparing."
+  → "Hard, with a tough rind. They cut it with a knife — kinder to your teeth."
 
 "Свеча"
   → "Candle"
@@ -717,7 +723,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Press the belt slot number where the torch lies — it will come to your left hand. F — light or douse it."
 
 "Огненная вспышка"
-  → "Fire flash"
+  → "Fireflash"
 
 "Короткий взрыв огня. Свет разом отшвыривает всех, кто подобрался слишком близко."
   → "A short burst of flame. The light throws back everyone who came too close."
@@ -1011,7 +1017,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Longsword"
 
 "Стальной клинок с яблоком-противовесом. Рабочая лошадка любого ополченца."
-  → "A steel blade with an apple-shaped pommel. The workhorse of any militia man."
+  → "A steel blade with an apple-shaped pommel. The workhorse of any foot soldier."
 
 "Бьёт заметно больнее кинжала, но замах дольше."
   → "Hurts noticeably more than a dagger, but the swing takes longer."
@@ -1221,7 +1227,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Ale, bread, cheese — I set the prices myself, don't take offence. For your catch I'll pay in full: fish is in demand in the village. Scrolls with spells are a separate matter."
 
 "Мне нужен металл, тебе — оружие. Сговоримся. Только с двуручником поосторожней: он и правда тяжёлый. Факел тоже найдётся — крепкий, туго обмотанный."
-  → "I need metal, you need a weapon. Let's talk. Just be careful with the two-hander: it really is heavy. A torch too, sturdy and tightly wound."
+  → "I need metal, you need a weapon. Let's talk. Just be careful with the two-handed sword: it really is heavy. A torch too, sturdy and tightly wound."
 
 "Не хватает монет."
   → "Not enough coin."
@@ -1230,7 +1236,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Bought an entry on “${spec.name}” for ${price} gold."
 
 "Теперь она изучена."
-  → "It is now known."
+  → "Now it is known."
 
 "Продано: ${spec.name} за ${price} зол. В кошельке теперь ${ctx.stats.coins} зол."
   → "Sold: ${spec.name} for ${price} gold. Your purse now holds ${ctx.stats.coins} gold."
@@ -1476,7 +1482,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "your health while you stand in it. Do not stand in the puddle and do not corner"
 
 "зверя в углу."
-  → "the beast in a corner."
+  → "the beast."
 
 "Живой гриб"
   → "Living mushroom"
@@ -1518,10 +1524,10 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "twice as hard as the green slime and leaves an acidic puddle behind."
 
 "Это уже не мелочь: двух-трёх ударов мало. Держите круг и не"
-  → "This is no longer a critter: two or three blows will not do. Keep a circle and do not"
+  → "This is no longer a critter: two or three blows will not do. Keep circling it and do not"
 
 "давайте ему отступить — он медленный, и это его слабость."
-  → "let it back off — it is slow, and that is its weakness."
+  → "let it retreat — it is slow, and that is its weakness."
 
 "Красный слизень"
   → "Red slime"
@@ -1533,7 +1539,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "The most corrosive of the slimes: its puddle drains health fast and heavily."
 
 "Крепкий и ядовитый, гасить его брандом долго. Выбивайте первым и"
-  → "Tough and poisonous — brandy takes a long time to quench it. Take it down first and"
+  → "Tough and poisonous — brandy takes a long time to douse it. Take it down first and"
 
 "не стойте в луже: после двух ударов он оставляет её даже в углу."
   → "do not stand in the puddle: after two blows it leaves one even in a corner."
@@ -1554,7 +1560,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Slow — you have time to step away and strike its back. Armour eats a fifth of"
 
 "часть урона, поэтому бейте длинным или двуручным мечом, а не"
-  → "the damage, so use a longsword or a two-hander, not a"
+  → "the damage, so use a longsword or a two-handed sword, not a"
 
 "кинжалом."
   → "dagger."
@@ -1899,16 +1905,16 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "You already know who is down there. An orc overlord. From his steel I"
 
 "выкую двуручник — да только сталь эту он добром не отдаст."
-  → "will forge a two-hander — though he will not give up that steel for nothing."
+  → "will forge a two-handed sword — though he will not give up that steel for nothing."
 
 "Убей его — и двуручник твой."
-  → "Kill him and the two-hander is yours."
+  → "Kill him and the two-handed sword is yours."
 
 "Убить орка-владыку Гримма"
-  → "Kill Orc overlord Grimm"
+  → "Kill the orc overlord Grimm"
 
 "Торн молча раздувает горн, а через час кладёт на стол двуручник:"
-  → "Torn silently roars up the forge, and an hour later lays a two-hander on the table:"
+  → "Torn silently roars up the forge, and an hour later lays a two-handed sword on the table:"
 
 "«Держи. И не махай впустую»."
   → "“Here. And do not swing at nothing.”"
@@ -1969,9 +1975,6 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
 
 "Всё сделано. Держи, как договаривались."
   → "All done. Here, as agreed."
-
-"Славно сработано. Спасибо."
-  → "Well done. Thank you."
 
 "По делу: «${quest.title}»"
   → "About the quest: “${quest.title}”"
@@ -2088,7 +2091,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Look at the counter"
 
 "Бутылки на полках — от тёмного эля до прозрачной сливовицы."
-  → "Bottles on the shelves — from dark ale to clear plum wine."
+  → "Bottles on the shelves — from dark ale to clear plum brandy."
 
 "Взять лютню"
   → "Take the lute"
@@ -2498,9 +2501,6 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
 "Незнакомец"
   → "Stranger"
 
-"Нет материала"
-  → "No material"
-
 "ДЛЯ ПЕРСОНАЛА"
   → "STAFF ONLY"
 
@@ -2649,7 +2649,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "The stove glows with heat; something always bubbles on the plate."
 
 "В печи тлеют угли. Над ней — медная сковорода и связка лука."
-  → "Embers glow in the hearth. Above it — a copper pan and a bunch of onions."
+  → "Embers smoulder in the stove. Above it — a copper pan and a bunch of onions."
 
 "Кровать застелена лоскутным одеялом. Тёплое, пахнет сухой травой."
   → "The bed is made with a patchwork quilt. Warm, and it smells of dry hay."

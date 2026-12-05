@@ -237,6 +237,10 @@ export function buildDungeonLevel(M, glowTex, def, seedBase = 1) {
   wall('z', X0, Z0, Z1, [], H);
   wall('z', X1, Z0, Z1, [], H);
 
+  // стены собираем здесь: без этого в ярусе вместо камня была чёрная
+  // пустота со звёздами (сборщик лежал в памяти и никогда не строился)
+  group.add(walls.build({ rock, rockDark, rockWarm }, null, { name: 'levelWalls' }));
+
   /* ================================================================
    *  ПОЛ И СВОД
    * ================================================================ */
@@ -462,6 +466,9 @@ export function buildDungeonLevel(M, glowTex, def, seedBase = 1) {
   // жаровня у середины зала
   const bx = rr(X0 + 3, X1 - 3), bz = rr(Z0 + 3, Z1 - 3);
   brazier(bx, 0, bz);
+
+  // реквизит тоже собираем: без этого жаровни и кронштейны не видны
+  group.add(props.build({ iron: rotIron, wood: rotWood, rockDark }, null, { name: 'levelProps' }));
 
   /* ================================================================
    *  КРИСТАЛЛЫ
@@ -875,7 +882,7 @@ export function buildDungeonLevel(M, glowTex, def, seedBase = 1) {
     /** Точка входа: игрок падает сверху, лицом вглубь яруса. */
     spawn: { x: entryX, z: Z0 + 2.6, yaw: Math.PI },
     /** Место появления игрока: рядом с ним звери не появляются. */
-    safe: { x: entryX, z: Z0 + 2.6, r: 4.2 },
+    safe: { x: entryX, z: Z0 + 2.6, r: 7.0 },
     /** Проём вниз: сюда игрок уходит на следующий ярус. */
     exit: { x: exitX, y: 0, z: Z1 - 0.9 },
     /** Проём наверх: отсюда игрок поднимается на предыдущий ярус. */

@@ -112,7 +112,6 @@ export const EN_STORY = {
   'Есть работа: «${quest.title}»': 'There is work: “${quest.title}”',
   'Сдать дело: «${quest.title}»': 'Hand in quest: “${quest.title}”',
   'Всё сделано. Держи, как договаривались.': 'All done. Here, as agreed.',
-  'Славно сработано. Спасибо.': 'Well done. Thank you.',
   'По делу: «${quest.title}»': 'About the quest: “${quest.title}”',
   '${lines}. Как управишься — приходи, я подожду.': '${lines}. When you have sorted it, come by — I will wait.',
 
@@ -298,7 +297,6 @@ export const EN_STORY = {
 
   /* --------------------------------- прочее --------------------------------- */
   'Незнакомец': 'Stranger',
-  'Нет материала': 'No material',
   'ДЛЯ ПЕРСОНАЛА': 'STAFF ONLY',
   'здесь можно написать': 'you can write here',
   'у окна': 'by the window',

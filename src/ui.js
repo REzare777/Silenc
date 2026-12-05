@@ -58,6 +58,8 @@ export class UI {
       tradeClose: document.getElementById('tradeClose'),
       prompt: document.getElementById('prompt'),
       promptText: document.getElementById('promptText'),
+      promptSub: document.getElementById('promptSub'),
+      promptSubText: document.getElementById('promptSubText'),
       toast: document.getElementById('toast'),
       menu: document.getElementById('menu'),
       resume: document.getElementById('resume'),
@@ -1339,12 +1341,29 @@ export class UI {
     if (this.onSound) this.onSound(wantOn);
   }
 
-  setPrompt(text) {
+  /**
+   * Подсказка у прицела.
+   *
+   * Главная строка — что можно сделать сейчас (действие). Вторая строка —
+   * отдельная пометка (например, про факел): раньше она спорила с действием
+   * и игрок не видел «Е Подобрать добычу».
+   *
+   * @param {string} text главная подсказка
+   * @param {string} [sub] вторая строка подсказки
+   */
+  setPrompt(text, sub) {
     if (text) {
       this.el.promptText.textContent = text;
       this.el.prompt.classList.add('on');
     } else {
       this.el.prompt.classList.remove('on');
+    }
+    const s = sub || '';
+    if (s) {
+      this.el.promptSubText.textContent = s;
+      this.el.promptSub.classList.add('on');
+    } else {
+      this.el.promptSub.classList.remove('on');
     }
   }
 

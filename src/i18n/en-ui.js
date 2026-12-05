@@ -245,4 +245,8 @@ export const EN_UI = {
   'Записи о не изученных породах продаёт Хорт': 'Hort sells entries for creatures you have not met',
   'Загрузка игры': 'Loading the game',
   'Автосохранение не затирает ручные слоты.': 'The autosave does not overwrite manual slots.',
+  // служебное сообщение о сломанной геометрии: видно только при ошибке сборки
+  'Ошибка геометрии: нет материала «${key}»': 'Geometry error: no material «${key}»',
+  '[Шёпот-Долина] НЕТ МАТЕРИАЛА «${key}» — кусок геометрии пропущен':
+    '[Whispervale] NO MATERIAL «${key}» — a piece of geometry was skipped',
 };

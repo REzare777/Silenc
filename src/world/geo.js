@@ -246,6 +246,28 @@ export function hipRoof(w, d, h, ridgeFrac = 0.45, scale = 1) {
 /* ------------------------------------------------------------------ *
  *  Builder — копит геометрию по материалам и мержит в меши
  * ------------------------------------------------------------------ */
+
+/**
+ * Сообщить, что куску геометрии не досталось материала.
+ *
+ * Молча пропускать такое нельзя: в игре это выглядит как дыра в стене —
+ * чёрная пустота вместо камня, — и заметить её можно только глазами.
+ * Поэтому пишем в консоль как об ошибку и вешаем красную плашку на экран.
+ *
+ * @param {string} key ключ материала, которого не нашлось
+ */
+function reportMissingMaterial(key) {
+  console.error(`[Шёпот-Долина] НЕТ МАТЕРИАЛА «${key}» — кусок геометрии пропущен`);
+  if (typeof document === 'undefined' || !document.body) return;
+  const box = document.createElement('div');
+  box.textContent = `Ошибка геометрии: нет материала «${key}»`;
+  box.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:9999;'
+    + 'padding:10px 14px;border-radius:8px;background:#5a1414;color:#ffd7d7;'
+    + 'border:1px solid #ff6b6b;font:12px/1.4 monospace;max-width:60vw;'
+    + 'pointer-events:none;white-space:pre-wrap';
+  document.body.appendChild(box);
+}
+
 export class Builder {
   constructor() { this.buckets = new Map(); }
 
@@ -272,7 +294,7 @@ export class Builder {
     group.name = name;
     for (const [key, list] of this.buckets) {
       const mat = materials[key];
-      if (!mat) { console.warn('Нет материала', key); continue; }
+      if (!mat) { reportMissingMaterial(key); continue; }
       let merged;
       try {
         merged = mergeGeometries(list, false);

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T02:38:31.729Z",
+  "generated": "2026-12-05T20:55:19.055Z",
   "total": 928,
   "entries": [
     {
@@ -88,7 +88,7 @@
     },
     {
       "ru": "Факела нет. Его продаёт кузнец Торн.",
-      "en": "No torch. The blacksmith Torn sells them."
+      "en": "No torch. The blacksmith Torn sells it."
     },
     {
       "ru": "Факел в левой руке. F — зажечь.",
@@ -100,7 +100,7 @@
     },
     {
       "ru": "Смола и фитиль: факел заправлен (${Math.round(combat.state.fuel)} из ${100}).",
-      "en": "Resin and wick: torch refilled (${Math.round(combat.state.fuel)} of ${100})."
+      "en": "Resin and wick: torch refilled (${Math.round(combat.state.fuel)} out of ${100})."
     },
     {
       "ru": "Здесь заклинания не действуют.",
@@ -160,7 +160,7 @@
     },
     {
       "ru": "Убрано в сумку.",
-      "en": "Put into the bag."
+      "en": "Put away in the bag."
     },
     {
       "ru": "Пёс бежит туда. Ладно, не бежит — шагает. Но решительно.",
@@ -280,7 +280,7 @@
     },
     {
       "ru": "День ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} зол.${s.at ? ' · ' + fmt(s.at) : ''}",
-      "en": "Day ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} gold.${s.at ? ' · ' + fmt(s.at) : ''}"
+      "en": "Day ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} gold${s.at ? ' · ' + fmt(s.at) : ''}."
     },
     {
       "ru": "пусто",
@@ -460,7 +460,7 @@
     },
     {
       "ru": "котик и мрачное подземелье в скале в ста метрах от деревни.",
-      "en": "a cat and a grim dungeon in the cliff a hundred paces from the village."
+      "en": "a cat and a grim dungeon in the cliff a hundred metres from the village."
     },
     {
       "ru": "Управление: WASD — ходьба, мышь — обзор, Shift — бег, Space — прыжок,",
@@ -624,7 +624,7 @@
     },
     {
       "ru": "следовать за хозяином",
-      "en": "follow the master"
+      "en": "follow the owner"
     },
     {
       "ru": "Прыжок",
@@ -648,7 +648,7 @@
     },
     {
       "ru": "Отойти",
-      "en": "Step back"
+      "en": "Cancel"
     },
     {
       "ru": "Написать",
@@ -875,6 +875,14 @@
       "en": "The autosave does not overwrite manual slots."
     },
     {
+      "ru": "Ошибка геометрии: нет материала «${key}»",
+      "en": "Geometry error: no material «${key}»"
+    },
+    {
+      "ru": "[Шёпот-Долина] НЕТ МАТЕРИАЛА «${key}» — кусок геометрии пропущен",
+      "en": "[Whispervale] NO MATERIAL «${key}» — a piece of geometry was skipped"
+    },
+    {
       "ru": "Хлеб",
       "en": "Bread"
     },
@@ -896,7 +904,7 @@
     },
     {
       "ru": "Твёрдый, с жёсткой коркой. Режут его ножом — зубы жалко.",
-      "en": "Hard, with a tough rind. They cut it with a knife — teeth are worth sparing."
+      "en": "Hard, with a tough rind. They cut it with a knife — kinder to your teeth."
     },
     {
       "ru": "Свеча",
@@ -948,7 +956,7 @@
     },
     {
       "ru": "Огненная вспышка",
-      "en": "Fire flash"
+      "en": "Fireflash"
     },
     {
       "ru": "Короткий взрыв огня. Свет разом отшвыривает всех, кто подобрался слишком близко.",
@@ -1340,7 +1348,7 @@
     },
     {
       "ru": "Стальной клинок с яблоком-противовесом. Рабочая лошадка любого ополченца.",
-      "en": "A steel blade with an apple-shaped pommel. The workhorse of any militia man."
+      "en": "A steel blade with an apple-shaped pommel. The workhorse of any foot soldier."
     },
     {
       "ru": "Бьёт заметно больнее кинжала, но замах дольше.",
@@ -1620,7 +1628,7 @@
     },
     {
       "ru": "Мне нужен металл, тебе — оружие. Сговоримся. Только с двуручником поосторожней: он и правда тяжёлый. Факел тоже найдётся — крепкий, туго обмотанный.",
-      "en": "I need metal, you need a weapon. Let's talk. Just be careful with the two-hander: it really is heavy. A torch too, sturdy and tightly wound."
+      "en": "I need metal, you need a weapon. Let's talk. Just be careful with the two-handed sword: it really is heavy. A torch too, sturdy and tightly wound."
     },
     {
       "ru": "Не хватает монет.",
@@ -1632,7 +1640,7 @@
     },
     {
       "ru": "Теперь она изучена.",
-      "en": "It is now known."
+      "en": "Now it is known."
     },
     {
       "ru": "Продано: ${spec.name} за ${price} зол. В кошельке теперь ${ctx.stats.coins} зол.",
@@ -1960,7 +1968,7 @@
     },
     {
       "ru": "зверя в углу.",
-      "en": "the beast in a corner."
+      "en": "the beast."
     },
     {
       "ru": "Живой гриб",
@@ -2016,11 +2024,11 @@
     },
     {
       "ru": "Это уже не мелочь: двух-трёх ударов мало. Держите круг и не",
-      "en": "This is no longer a critter: two or three blows will not do. Keep a circle and do not"
+      "en": "This is no longer a critter: two or three blows will not do. Keep circling it and do not"
     },
     {
       "ru": "давайте ему отступить — он медленный, и это его слабость.",
-      "en": "let it back off — it is slow, and that is its weakness."
+      "en": "let it retreat — it is slow, and that is its weakness."
     },
     {
       "ru": "Красный слизень",
@@ -2036,7 +2044,7 @@
     },
     {
       "ru": "Крепкий и ядовитый, гасить его брандом долго. Выбивайте первым и",
-      "en": "Tough and poisonous — brandy takes a long time to quench it. Take it down first and"
+      "en": "Tough and poisonous — brandy takes a long time to douse it. Take it down first and"
     },
     {
       "ru": "не стойте в луже: после двух ударов он оставляет её даже в углу.",
@@ -2064,7 +2072,7 @@
     },
     {
       "ru": "часть урона, поэтому бейте длинным или двуручным мечом, а не",
-      "en": "the damage, so use a longsword or a two-hander, not a"
+      "en": "the damage, so use a longsword or a two-handed sword, not a"
     },
     {
       "ru": "кинжалом.",
@@ -2524,19 +2532,19 @@
     },
     {
       "ru": "выкую двуручник — да только сталь эту он добром не отдаст.",
-      "en": "will forge a two-hander — though he will not give up that steel for nothing."
+      "en": "will forge a two-handed sword — though he will not give up that steel for nothing."
     },
     {
       "ru": "Убей его — и двуручник твой.",
-      "en": "Kill him and the two-hander is yours."
+      "en": "Kill him and the two-handed sword is yours."
     },
     {
       "ru": "Убить орка-владыку Гримма",
-      "en": "Kill Orc overlord Grimm"
+      "en": "Kill the orc overlord Grimm"
     },
     {
       "ru": "Торн молча раздувает горн, а через час кладёт на стол двуручник:",
-      "en": "Torn silently roars up the forge, and an hour later lays a two-hander on the table:"
+      "en": "Torn silently roars up the forge, and an hour later lays a two-handed sword on the table:"
     },
     {
       "ru": "«Держи. И не махай впустую».",
@@ -2617,10 +2625,6 @@
     {
       "ru": "Всё сделано. Держи, как договаривались.",
       "en": "All done. Here, as agreed."
-    },
-    {
-      "ru": "Славно сработано. Спасибо.",
-      "en": "Well done. Thank you."
     },
     {
       "ru": "По делу: «${quest.title}»",
@@ -2776,7 +2780,7 @@
     },
     {
       "ru": "Бутылки на полках — от тёмного эля до прозрачной сливовицы.",
-      "en": "Bottles on the shelves — from dark ale to clear plum wine."
+      "en": "Bottles on the shelves — from dark ale to clear plum brandy."
     },
     {
       "ru": "Взять лютню",
@@ -3323,10 +3327,6 @@
       "en": "Stranger"
     },
     {
-      "ru": "Нет материала",
-      "en": "No material"
-    },
-    {
       "ru": "ДЛЯ ПЕРСОНАЛА",
       "en": "STAFF ONLY"
     },
@@ -3524,7 +3524,7 @@
     },
     {
       "ru": "В печи тлеют угли. Над ней — медная сковорода и связка лука.",
-      "en": "Embers glow in the hearth. Above it — a copper pan and a bunch of onions."
+      "en": "Embers smoulder in the stove. Above it — a copper pan and a bunch of onions."
     },
     {
       "ru": "Кровать застелена лоскутным одеялом. Тёплое, пахнет сухой травой.",

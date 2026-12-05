@@ -119,7 +119,7 @@ export function createLocations(ctx) {
       lights: dungeonLoc.lights,
       spawn: dungeonLoc.spawn,
       /** Место появления игрока: у входа звери не появляются. */
-      safe: { x: dungeonLoc.spawn.x, z: dungeonLoc.spawn.z, r: 4.5 },
+      safe: { x: dungeonLoc.spawn.x, z: dungeonLoc.spawn.z, r: 7.0 },
       update: dungeonLoc.update,
       seals: dungeonLoc.seals,
       openSeal: dungeonLoc.openSeal,

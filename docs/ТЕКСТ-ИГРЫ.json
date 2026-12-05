@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T02:38:31.392Z",
+  "generated": "2026-12-05T20:55:18.436Z",
   "total": 1058,
   "files": [
     {
@@ -2186,52 +2186,52 @@
           "type": "string"
         },
         {
-          "line": 904,
+          "line": 938,
           "text": "Подобрать добычу (${items.length})",
           "type": "template"
         },
         {
-          "line": 930,
+          "line": 964,
           "text": "Сумка полна — некуда положить добычу.",
           "type": "string"
         },
         {
-          "line": 937,
+          "line": 971,
           "text": "Подобрать добычу (${left.length})",
           "type": "template"
         },
         {
-          "line": 939,
+          "line": 973,
           "text": "Добыча: ${names.join(', ')}. Осталось в мешке: ${left.length}.",
           "type": "template"
         },
         {
-          "line": 950,
+          "line": 984,
           "text": "Добыча: ${names.join(', ')}.",
           "type": "template"
         },
         {
-          "line": 1024,
+          "line": 1058,
           "text": "${m.spec.name} — последнее, что вы увидели. Тьма сомкнулась.",
           "type": "template"
         },
         {
-          "line": 1216,
+          "line": 1250,
           "text": "Орк-владыка Гримм рухнул. Пещера затихла.",
           "type": "string"
         },
         {
-          "line": 1338,
+          "line": 1372,
           "text": "Орк ревёт — из темноты лезут гоблины!",
           "type": "string"
         },
         {
-          "line": 1751,
+          "line": 1801,
           "text": "Стрела",
           "type": "string"
         },
         {
-          "line": 1769,
+          "line": 1819,
           "text": "Слизь",
           "type": "string"
         }
@@ -2564,102 +2564,97 @@
           "type": "template"
         },
         {
-          "line": 415,
+          "line": 419,
           "text": "Цель выполнена: ${o.label}. Вернитесь к заказчику.",
           "type": "template"
         },
         {
-          "line": 418,
+          "line": 422,
           "text": "${o.label}: ${n} из ${o.count}",
           "type": "template"
         },
         {
-          "line": 438,
+          "line": 442,
           "text": "Цель выполнена: ${o.label}. Вернитесь к заказчику.",
           "type": "template"
         },
         {
-          "line": 504,
+          "line": 508,
           "text": "Сдано",
           "type": "string"
         },
         {
-          "line": 508,
+          "line": 512,
           "text": "${o.count} из ${o.count}",
           "type": "template"
         },
         {
-          "line": 523,
+          "line": 527,
           "text": "Готово к сдаче",
           "type": "string"
         },
         {
-          "line": 523,
+          "line": 527,
           "text": "В работе",
           "type": "string"
         },
         {
-          "line": 542,
+          "line": 546,
           "text": "Можно взять",
           "type": "string"
         },
         {
-          "line": 542,
+          "line": 546,
           "text": "Позже",
           "type": "string"
         },
         {
-          "line": 546,
+          "line": 550,
           "text": "— из ${o.count}",
           "type": "template"
         },
         {
-          "line": 562,
+          "line": 566,
           "text": "Хорт",
           "type": "string"
         },
         {
-          "line": 562,
+          "line": 566,
           "text": "Торн",
           "type": "string"
         },
         {
-          "line": 574,
+          "line": 578,
           "text": "${r.coins} зол.",
           "type": "template"
         },
         {
-          "line": 610,
+          "line": 614,
           "text": "Есть работа: «${quest.title}»",
           "type": "template"
         },
         {
-          "line": 622,
+          "line": 626,
           "text": "Сдать дело: «${quest.title}»",
           "type": "template"
         },
         {
-          "line": 623,
+          "line": 627,
           "text": "Всё сделано. Держи, как договаривались.",
           "type": "string"
         },
         {
-          "line": 626,
-          "text": "Славно сработано. Спасибо.",
-          "type": "string"
-        },
-        {
-          "line": 634,
+          "line": 638,
           "text": "По делу: «${quest.title}»",
           "type": "template"
         },
         {
-          "line": 635,
+          "line": 639,
           "text": "${lines}. Как управишься — приходи, я подожду.",
           "type": "template"
         },
         {
-          "line": 682,
+          "line": 688,
           "text": "Цель выполнена: ${o.label}. Вернитесь к заказчику.",
           "type": "template"
         }
@@ -3297,102 +3292,102 @@
           "type": "template"
         },
         {
-          "line": 488,
+          "line": 496,
           "text": "День ${data.day}, ${(data.season || 'spring') === 'spring' ? 'весна'\n      : (data.season === 'summer' ? 'лето' : (data.season === 'autumn' ? 'осень' : 'зима'))}",
           "type": "template"
         },
         {
-          "line": 577,
+          "line": 589,
           "text": "Игра сохранена.",
           "type": "string"
         },
         {
-          "line": 577,
+          "line": 589,
           "text": "Не удалось сохранить игру.",
           "type": "string"
         },
         {
-          "line": 744,
+          "line": 756,
           "text": "Сохранение не найдено или повреждено.",
           "type": "string"
         },
         {
-          "line": 775,
+          "line": 787,
           "text": "Сохранено в слот ${index}.",
           "type": "template"
         },
         {
-          "line": 775,
+          "line": 787,
           "text": "Не удалось сохранить в слот.",
           "type": "string"
         },
         {
-          "line": 864,
+          "line": 876,
           "text": "Захват мыши недоступен — осматривайтесь, зажав левую кнопку.",
           "type": "string"
         },
         {
-          "line": 872,
+          "line": 884,
           "text": "Добро пожаловать в долину. Ступайте куда глаза глядят.",
           "type": "string"
         },
         {
-          "line": 879,
+          "line": 891,
           "text": "Сохранение не найдено или повреждено.",
           "type": "string"
         },
         {
-          "line": 883,
+          "line": 895,
           "text": "С возвращением. ${ctx.calendar.label()}.",
           "type": "template"
         },
         {
-          "line": 895,
+          "line": 907,
           "text": "Загружено. ${ctx.calendar.label()}.",
           "type": "template"
         },
         {
-          "line": 908,
+          "line": 920,
           "text": "Вы вернулись. ${ctx.calendar.label()}.",
           "type": "template"
         },
         {
-          "line": 1027,
+          "line": 1056,
           "text": "Убрано в сумку.",
           "type": "string"
         },
         {
-          "line": 1136,
+          "line": 1174,
           "text": "Идёт к выбранному месту",
           "type": "string"
         },
         {
-          "line": 1137,
+          "line": 1175,
           "text": "Пёс бежит туда. Ладно, не бежит — шагает. Но решительно.",
           "type": "string"
         },
         {
-          "line": 1411,
+          "line": 1453,
           "text": "Подсекайте! Жмите E",
           "type": "string"
         },
         {
-          "line": 1413,
+          "line": 1455,
           "text": "Ждите поклёвки…",
           "type": "string"
         },
         {
-          "line": 1417,
+          "line": 1461,
           "text": "закинуть удочку",
           "type": "string"
         },
         {
-          "line": 1425,
+          "line": 1467,
           "text": "Посмотрите на удочку, чтобы её закинуть",
           "type": "string"
         },
         {
-          "line": 1594,
+          "line": 1640,
           "text": "долина готова",
           "type": "string"
         }
@@ -3424,422 +3419,422 @@
       "kind": "file",
       "items": [
         {
-          "line": 198,
+          "line": 200,
           "text": "С",
           "type": "string"
         },
         {
-          "line": 198,
+          "line": 200,
           "text": "СВ",
           "type": "string"
         },
         {
-          "line": 198,
+          "line": 200,
           "text": "В",
           "type": "string"
         },
         {
-          "line": 198,
+          "line": 200,
           "text": "ЮВ",
           "type": "string"
         },
         {
-          "line": 198,
+          "line": 200,
           "text": "Ю",
           "type": "string"
         },
         {
-          "line": 198,
+          "line": 200,
           "text": "ЮЗ",
           "type": "string"
         },
         {
-          "line": 198,
+          "line": 200,
           "text": "З",
           "type": "string"
         },
         {
-          "line": 198,
+          "line": 200,
           "text": "СЗ",
           "type": "string"
         },
         {
-          "line": 496,
+          "line": 498,
           "text": "· день ${day ?? 1}",
           "type": "template"
         },
         {
-          "line": 521,
+          "line": 523,
           "text": "Вы пали.",
           "type": "string"
         },
         {
-          "line": 524,
+          "line": 526,
           "text": "последнее сохранение — день ${meta.day}, ${meta.seasonName || meta.season} · ${meta.coins} зол.",
           "type": "template"
         },
         {
-          "line": 525,
+          "line": 527,
           "text": "сохранений нет",
           "type": "string"
         },
         {
-          "line": 591,
+          "line": 593,
           "text": "Нечего продавать.",
           "type": "string"
         },
         {
-          "line": 604,
+          "line": 606,
           "text": "даст ${m.price} зол.",
           "type": "template"
         },
         {
-          "line": 610,
+          "line": 612,
           "text": "Продать",
           "type": "string"
         },
         {
-          "line": 631,
+          "line": 633,
           "text": "запись о породе · ${g.price} зол.",
           "type": "template"
         },
         {
-          "line": 633,
+          "line": 635,
           "text": "урон ${g.dmg[0]}–${g.dmg[1]} · замах ${g.speed.toFixed(2)} с · ${g.price} зол.",
           "type": "template"
         },
         {
-          "line": 635,
+          "line": 637,
           "text": "${g.mana} маны за раз · ${g.price} зол.",
           "type": "template"
         },
         {
-          "line": 636,
+          "line": 638,
           "text": "${g.price} зол.",
           "type": "template"
         },
         {
-          "line": 642,
+          "line": 644,
           "text": "Купить",
           "type": "string"
         },
         {
-          "line": 653,
+          "line": 655,
           "text": "В кошельке: ${coins} зол.",
           "type": "template"
         },
         {
-          "line": 697,
+          "line": 699,
           "text": "весна",
           "type": "string"
         },
         {
-          "line": 697,
+          "line": 699,
           "text": "лето",
           "type": "string"
         },
         {
-          "line": 697,
+          "line": 699,
           "text": "осень",
           "type": "string"
         },
         {
-          "line": 697,
+          "line": 699,
           "text": "зима",
           "type": "string"
         },
         {
-          "line": 701,
+          "line": 703,
           "text": "День ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} зол.${s.at ? ' · ' + fmt(s.at) : ''}",
           "type": "template"
         },
         {
-          "line": 702,
+          "line": 704,
           "text": "пусто",
           "type": "string"
         },
         {
-          "line": 704,
+          "line": 706,
           "text": "<div class=\"slotRow ${isAuto ? 'auto' : ''} ${s.exists ? '' : 'empty'}\" data-key=\"${s.key}\" data-index=\"${s.index}\">\n        <div class=\"slotInfo\"><b>${s.title}</b><span>${meta}</span></div>\n        <div class=\"slotActs\">\n          <button data-act=\"load\"${s.exists ? '' : ' disabled'}>Загрузить</button>\n          ${isAuto ? '' : ",
           "type": "template"
         },
         {
-          "line": 732,
+          "line": 734,
           "text": "Утро",
           "type": "string"
         },
         {
-          "line": 732,
+          "line": 734,
           "text": "День",
           "type": "string"
         },
         {
-          "line": 732,
+          "line": 734,
           "text": "Золотой час",
           "type": "string"
         },
         {
-          "line": 733,
+          "line": 735,
           "text": "Сумерки",
           "type": "string"
         },
         {
-          "line": 733,
+          "line": 735,
           "text": "Ночь",
           "type": "string"
         },
         {
-          "line": 737,
+          "line": 739,
           "text": "<b>${names[phase] || phase}</b> · до смены ${m}:${String(sec).padStart(2, '0')}",
           "type": "template"
         },
         {
-          "line": 839,
+          "line": 841,
           "text": "Пока никаких дел. Загляните к Хорту в трактир ",
           "type": "string"
         },
         {
-          "line": 840,
+          "line": 842,
           "text": "или к Торну в кузню — там всегда найдётся работа.",
           "type": "string"
         },
         {
-          "line": 859,
+          "line": 861,
           "text": "Готово к сдаче",
           "type": "string"
         },
         {
-          "line": 888,
+          "line": 890,
           "text": "Награда: <b></b>",
           "type": "string"
         },
         {
-          "line": 936,
+          "line": 938,
           "text": "Мелочь",
           "type": "string"
         },
         {
-          "line": 942,
+          "line": 944,
           "text": "Изучено ${known} из ${rows.length}",
           "type": "template"
         },
         {
-          "line": 948,
+          "line": 950,
           "text": "Пока никто не описан. Загляните в подземелье под скалой.",
           "type": "string"
         },
         {
-          "line": 1038,
+          "line": 1040,
           "text": "здоровье",
           "type": "string"
         },
         {
-          "line": 1039,
+          "line": 1041,
           "text": "урон",
           "type": "string"
         },
         {
-          "line": 1040,
+          "line": 1042,
           "text": "скорость",
           "type": "string"
         },
         {
-          "line": 1041,
+          "line": 1043,
           "text": "дальность",
           "type": "string"
         },
         {
-          "line": 1041,
+          "line": 1043,
           "text": " м",
           "type": "string"
         },
         {
-          "line": 1042,
+          "line": 1044,
           "text": "замах",
           "type": "string"
         },
         {
-          "line": 1042,
+          "line": 1044,
           "text": " с",
           "type": "string"
         },
         {
-          "line": 1043,
+          "line": 1045,
           "text": "стойкость",
           "type": "string"
         },
         {
-          "line": 1044,
+          "line": 1046,
           "text": "броня",
           "type": "string"
         },
         {
-          "line": 1045,
+          "line": 1047,
           "text": "щит",
           "type": "string"
         },
         {
-          "line": 1046,
+          "line": 1048,
           "text": "стая",
           "type": "string"
         },
         {
-          "line": 1047,
+          "line": 1049,
           "text": "вес",
           "type": "string"
         },
         {
-          "line": 1055,
+          "line": 1057,
           "text": "как бить",
           "type": "string"
         },
         {
-          "line": 1066,
+          "line": 1068,
           "text": "добыча",
           "type": "string"
         },
         {
-          "line": 1107,
+          "line": 1109,
           "text": "не изучено",
           "type": "string"
         },
         {
-          "line": 1115,
+          "line": 1117,
           "text": "Характеристики неизвестны: этого зверя вы ещё не встречали.",
           "type": "string"
         },
         {
-          "line": 1121,
+          "line": 1123,
           "text": "как узнать",
           "type": "string"
         },
         {
-          "line": 1124,
+          "line": 1126,
           "text": "Убейте одного такого — или купите запись у Хорта за ${r.price} зол.",
           "type": "template"
         },
         {
-          "line": 1479,
+          "line": 1508,
           "text": "Торговать",
           "type": "string"
         },
         {
-          "line": 1503,
+          "line": 1532,
           "text": "Покинуть",
           "type": "string"
         },
         {
-          "line": 1534,
+          "line": 1563,
           "text": "${st.total} ${plural(st.total, 'предмет', 'предмета', 'предметов')} · ${st.kinds} ${plural(st.kinds, 'вид', 'вида', 'видов')}",
           "type": "template"
         },
         {
-          "line": 1535,
+          "line": 1564,
           "text": "пусто",
           "type": "string"
         },
         {
-          "line": 1625,
+          "line": 1654,
           "text": "В стаке: ${s.count} шт.",
           "type": "template"
         },
         {
-          "line": 1666,
+          "line": 1695,
           "text": "Вес",
           "type": "string"
         },
         {
-          "line": 1667,
+          "line": 1696,
           "text": "Длина",
           "type": "string"
         },
         {
-          "line": 1667,
+          "line": 1696,
           "text": "Длина",
           "type": "string"
         },
         {
-          "line": 1667,
+          "line": 1696,
           "text": "Урон",
           "type": "string"
         },
         {
-          "line": 1668,
+          "line": 1697,
           "text": "${spec.value ?? spec.price ?? 0} зол.",
           "type": "template"
         },
         {
-          "line": 1670,
+          "line": 1699,
           "text": "Вес",
           "type": "string"
         },
         {
-          "line": 1670,
+          "line": 1699,
           "text": "Длина",
           "type": "string"
         },
         {
-          "line": 1670,
+          "line": 1699,
           "text": "Цена",
           "type": "string"
         },
         {
-          "line": 1676,
+          "line": 1705,
           "text": "Урон",
           "type": "string"
         },
         {
-          "line": 1676,
+          "line": 1705,
           "text": "Замах",
           "type": "string"
         },
         {
-          "line": 1676,
+          "line": 1705,
           "text": "Цена",
           "type": "string"
         },
         {
-          "line": 1676,
+          "line": 1705,
           "text": "Особенности",
           "type": "string"
         },
         {
-          "line": 1678,
+          "line": 1707,
           "text": "Вес",
           "type": "string"
         },
         {
-          "line": 1678,
+          "line": 1707,
           "text": "Длина",
           "type": "string"
         },
         {
-          "line": 1678,
+          "line": 1707,
           "text": "Цена",
           "type": "string"
         },
         {
-          "line": 1678,
+          "line": 1707,
           "text": "Где водится",
           "type": "string"
         },
         {
-          "line": 1679,
+          "line": 1708,
           "text": "Вес",
           "type": "string"
         },
         {
-          "line": 1679,
+          "line": 1708,
           "text": "Цена",
           "type": "string"
         },
         {
-          "line": 1679,
+          "line": 1708,
           "text": "Куда",
           "type": "string"
         },
         {
-          "line": 1679,
+          "line": 1708,
           "text": "Описание",
           "type": "string"
         }
@@ -3908,47 +3903,47 @@
       "kind": "file",
       "items": [
         {
-          "line": 1239,
+          "line": 1240,
           "text": "Печать входа",
           "type": "string"
         },
         {
-          "line": 1241,
+          "line": 1242,
           "text": "входном зале",
           "type": "string"
         },
         {
-          "line": 1242,
+          "line": 1243,
           "text": "Печать входа: в зале ещё врагов — {n}",
           "type": "string"
         },
         {
-          "line": 1252,
+          "line": 1253,
           "text": "Печать шахты",
           "type": "string"
         },
         {
-          "line": 1254,
+          "line": 1255,
           "text": "кристальном зале",
           "type": "string"
         },
         {
-          "line": 1255,
+          "line": 1256,
           "text": "Печать шахты: в зале ещё врагов — {n}",
           "type": "string"
         },
         {
-          "line": 1262,
+          "line": 1263,
           "text": "Печать Врат",
           "type": "string"
         },
         {
-          "line": 1264,
+          "line": 1265,
           "text": "страже у Врат",
           "type": "string"
         },
         {
-          "line": 1265,
+          "line": 1266,
           "text": "Печать Врат: стражей на месте — {n}",
           "type": "string"
         }
@@ -3999,42 +3994,42 @@
           "type": "string"
         },
         {
-          "line": 660,
+          "line": 667,
           "text": "Печать спуска (ярус ${def.num})",
           "type": "template"
         },
         {
-          "line": 662,
+          "line": 669,
           "text": "ярусе",
           "type": "string"
         },
         {
-          "line": 663,
+          "line": 670,
           "text": "Ярус ${def.num}: в зале осталось врагов — {n}",
           "type": "template"
         },
         {
-          "line": 750,
+          "line": 757,
           "text": "Кто-то считал на камне стёртые риски. Потом счёт сбился.",
           "type": "string"
         },
         {
-          "line": 751,
+          "line": 758,
           "text": "Под камнем что-то шуршит и тут же затихает.",
           "type": "string"
         },
         {
-          "line": 752,
+          "line": 759,
           "text": "Сюда вели клетки: на камне кольца от цепей, вмёрзшие в породу.",
           "type": "string"
         },
         {
-          "line": 753,
+          "line": 760,
           "text": "Стены испещрены царапинами — будто кто-то считал дни.",
           "type": "string"
         },
         {
-          "line": 754,
+          "line": 761,
           "text": "На полу темнеет круг: то ли кровь, то ли смола.",
           "type": "string"
         }
@@ -4287,9 +4282,14 @@
       "kind": "file",
       "items": [
         {
-          "line": 275,
-          "text": "Нет материала",
-          "type": "string"
+          "line": 260,
+          "text": "[Шёпот-Долина] НЕТ МАТЕРИАЛА «${key}» — кусок геометрии пропущен",
+          "type": "template"
+        },
+        {
+          "line": 263,
+          "text": "Ошибка геометрии: нет материала «${key}»",
+          "type": "template"
         }
       ]
     },
@@ -4766,767 +4766,767 @@
           "type": "html"
         },
         {
-          "line": 672,
+          "line": 679,
           "text": "Описание игры",
           "type": "attr"
         },
         {
-          "line": 673,
+          "line": 680,
           "text": "Шёпот-Долина — средневековая деревня в браузере",
           "type": "html"
         },
         {
-          "line": 677,
+          "line": 684,
           "text": "котик и мрачное подземелье в скале в ста метрах от деревни.",
           "type": "html"
         },
         {
-          "line": 679,
+          "line": 686,
           "text": "E — взаимодействие, I — инвентарь, Esc — меню и настройки.",
           "type": "html"
         },
         {
-          "line": 680,
+          "line": 687,
           "text": "Игра работает на Three.js и WebGL, ничего не требует устанавливать.",
           "type": "html"
         },
         {
-          "line": 686,
+          "line": 693,
           "text": "Шёпот-Долина",
           "type": "html"
         },
         {
-          "line": 688,
+          "line": 695,
           "text": "и обновите страницу.",
           "type": "html"
         },
         {
-          "line": 694,
+          "line": 701,
           "text": "Шёпот-Долина",
           "type": "html"
         },
         {
-          "line": 700,
+          "line": 707,
           "text": "Утро",
           "type": "html"
         },
         {
-          "line": 701,
+          "line": 708,
           "text": "День",
           "type": "html"
         },
         {
-          "line": 702,
+          "line": 709,
           "text": "Золотой час",
           "type": "html"
         },
         {
-          "line": 703,
+          "line": 710,
           "text": "Сумерки",
-          "type": "html"
-        },
-        {
-          "line": 704,
-          "text": "Ночь",
-          "type": "html"
-        },
-        {
-          "line": 706,
-          "text": "День 1, весна",
           "type": "html"
         },
         {
           "line": 711,
-          "text": "идти",
-          "type": "html"
-        },
-        {
-          "line": 712,
-          "text": "бежать",
-          "type": "html"
-        },
-        {
-          "line": 713,
-          "text": "прыжок",
-          "type": "html"
-        },
-        {
-          "line": 714,
-          "text": "Мышь",
-          "type": "html"
-        },
-        {
-          "line": 714,
-          "text": "смотреть",
-          "type": "html"
-        },
-        {
-          "line": 715,
-          "text": "взаимодействовать",
-          "type": "html"
-        },
-        {
-          "line": 716,
-          "text": "время суток",
-          "type": "html"
-        },
-        {
-          "line": 717,
-          "text": "настройки",
-          "type": "html"
-        },
-        {
-          "line": 718,
-          "text": "инвентарь",
-          "type": "html"
-        },
-        {
-          "line": 719,
-          "text": "журнал дел",
-          "type": "html"
-        },
-        {
-          "line": 720,
-          "text": "зверинец",
-          "type": "html"
-        },
-        {
-          "line": 721,
-          "text": "фото-режим",
-          "type": "html"
-        },
-        {
-          "line": 722,
-          "text": "убрать из рук",
-          "type": "html"
-        },
-        {
-          "line": 723,
-          "text": "пояс",
-          "type": "html"
-        },
-        {
-          "line": 724,
-          "text": "взять факел",
-          "type": "html"
-        },
-        {
-          "line": 725,
-          "text": "зажечь факел",
-          "type": "html"
-        },
-        {
-          "line": 730,
-          "text": "Инвентарь",
-          "type": "html"
-        },
-        {
-          "line": 731,
-          "text": "зол.",
-          "type": "html"
-        },
-        {
-          "line": 732,
-          "text": "пусто",
-          "type": "html"
-        },
-        {
-          "line": 737,
-          "text": "Пояс",
-          "type": "html"
-        },
-        {
-          "line": 747,
-          "text": "Вес",
-          "type": "html"
-        },
-        {
-          "line": 748,
-          "text": "Длина",
-          "type": "html"
-        },
-        {
-          "line": 749,
-          "text": "Цена",
-          "type": "html"
-        },
-        {
-          "line": 750,
-          "text": "Где водится",
-          "type": "html"
-        },
-        {
-          "line": 757,
-          "text": "ЛКМ",
-          "type": "html"
-        },
-        {
-          "line": 757,
-          "text": "взять / положить",
-          "type": "html"
-        },
-        {
-          "line": 758,
-          "text": "ПКМ",
-          "type": "html"
-        },
-        {
-          "line": 758,
-          "text": "половина / одна",
-          "type": "html"
-        },
-        {
-          "line": 759,
-          "text": "ЛКМ",
-          "type": "html"
-        },
-        {
-          "line": 759,
-          "text": "в пояс",
-          "type": "html"
-        },
-        {
-          "line": 760,
-          "text": "взять из пояса в руки",
-          "type": "html"
-        },
-        {
-          "line": 761,
-          "text": "или",
-          "type": "html"
-        },
-        {
-          "line": 761,
-          "text": "— закрыть",
-          "type": "html"
-        },
-        {
-          "line": 770,
-          "text": "Пёс ждёт команды",
-          "type": "html"
-        },
-        {
-          "line": 771,
-          "text": "Что скажете хвостатому?",
-          "type": "html"
-        },
-        {
-          "line": 773,
-          "text": "Стой тут",
-          "type": "html"
-        },
-        {
-          "line": 773,
-          "text": "остаться на месте",
-          "type": "html"
-        },
-        {
-          "line": 774,
-          "text": "Иди туда",
-          "type": "html"
-        },
-        {
-          "line": 774,
-          "text": "щёлкните по земле",
-          "type": "html"
-        },
-        {
-          "line": 775,
-          "text": "За мной",
-          "type": "html"
-        },
-        {
-          "line": 775,
-          "text": "следовать за хозяином",
-          "type": "html"
-        },
-        {
-          "line": 776,
-          "text": "Прыжок",
-          "type": "html"
-        },
-        {
-          "line": 776,
-          "text": "прыгнуть через голову",
-          "type": "html"
-        },
-        {
-          "line": 778,
-          "text": "— закрыть",
-          "type": "html"
-        },
-        {
-          "line": 784,
-          "text": "Доска у дороги",
-          "type": "html"
-        },
-        {
-          "line": 785,
-          "text": "Написать можно только раз. Что напишете — останется навсегда.",
-          "type": "html"
-        },
-        {
-          "line": 786,
-          "text": "Например: не ходите к скале после заката",
-          "type": "attr"
-        },
-        {
-          "line": 788,
-          "text": "Отойти",
-          "type": "html"
-        },
-        {
-          "line": 789,
-          "text": "Написать",
-          "type": "html"
-        },
-        {
-          "line": 791,
-          "text": "— закрыть",
-          "type": "html"
-        },
-        {
-          "line": 796,
-          "text": "Клюёт!",
-          "type": "html"
-        },
-        {
-          "line": 799,
-          "text": "Нажмите",
-          "type": "html"
-        },
-        {
-          "line": 799,
-          "text": ", когда метка в зелёной зоне",
-          "type": "html"
-        },
-        {
-          "line": 806,
-          "text": "Хорт",
-          "type": "html"
-        },
-        {
-          "line": 806,
-          "text": "трактирщик",
-          "type": "html"
-        },
-        {
-          "line": 810,
-          "text": "Торговать",
-          "type": "html"
-        },
-        {
-          "line": 811,
-          "text": "— закончить разговор",
-          "type": "html"
-        },
-        {
-          "line": 824,
-          "text": "Печать держит путь",
-          "type": "html"
-        },
-        {
-          "line": 828,
-          "text": "Дело",
-          "type": "html"
-        },
-        {
-          "line": 835,
-          "text": "Орк-владыка Гримм",
-          "type": "html"
-        },
-        {
-          "line": 844,
-          "text": "зол.",
-          "type": "html"
-        },
-        {
-          "line": 850,
-          "text": "Пауза",
-          "type": "html"
-        },
-        {
-          "line": 851,
-          "text": "Шёпот-Долина",
-          "type": "html"
-        },
-        {
-          "line": 853,
-          "text": "Сохранить",
-          "type": "html"
-        },
-        {
-          "line": 854,
-          "text": "Загрузить…",
-          "type": "html"
-        },
-        {
-          "line": 855,
-          "text": "Слоты…",
-          "type": "html"
-        },
-        {
-          "line": 856,
-          "text": "Зверинец…",
-          "type": "html"
-        },
-        {
-          "line": 857,
-          "text": "Продолжить",
-          "type": "html"
-        },
-        {
-          "line": 860,
-          "text": "Настройки",
-          "type": "html"
-        },
-        {
-          "line": 861,
-          "text": "Язык",
-          "type": "html"
-        },
-        {
-          "line": 863,
-          "text": "Русский",
-          "type": "html"
-        },
-        {
-          "line": 866,
-          "text": "Качество",
-          "type": "html"
-        },
-        {
-          "line": 868,
-          "text": "Низкое",
-          "type": "html"
-        },
-        {
-          "line": 868,
-          "text": "Среднее",
-          "type": "html"
-        },
-        {
-          "line": 868,
-          "text": "Высокое",
-          "type": "html"
-        },
-        {
-          "line": 871,
-          "text": "Сложность",
-          "type": "html"
-        },
-        {
-          "line": 873,
-          "text": "Легко",
-          "type": "html"
-        },
-        {
-          "line": 873,
-          "text": "Обычно",
-          "type": "html"
-        },
-        {
-          "line": 873,
-          "text": "Трудно",
-          "type": "html"
-        },
-        {
-          "line": 873,
-          "text": "Кошмар",
-          "type": "html"
-        },
-        {
-          "line": 876,
-          "text": "Свечение (bloom)",
-          "type": "html"
-        },
-        {
-          "line": 877,
-          "text": "Звук",
-          "type": "html"
-        },
-        {
-          "line": 878,
-          "text": "Громкость",
-          "type": "html"
-        },
-        {
-          "line": 881,
-          "text": "Музыка",
-          "type": "html"
-        },
-        {
-          "line": 884,
-          "text": "Чувствительность",
-          "type": "html"
-        },
-        {
-          "line": 885,
-          "text": "Качество картинки",
-          "type": "html"
-        },
-        {
-          "line": 886,
-          "text": "Покачивание камеры",
-          "type": "html"
-        },
-        {
-          "line": 887,
-          "text": "Время суток",
-          "type": "html"
-        },
-        {
-          "line": 889,
-          "text": "Утро",
-          "type": "html"
-        },
-        {
-          "line": 889,
-          "text": "День",
-          "type": "html"
-        },
-        {
-          "line": 889,
-          "text": "Золотой час",
-          "type": "html"
-        },
-        {
-          "line": 889,
-          "text": "Сумерки",
-          "type": "html"
-        },
-        {
-          "line": 889,
           "text": "Ночь",
           "type": "html"
         },
         {
-          "line": 893,
-          "text": "«Сохранить» — быстрое сохранение · «Слоты…» — отдельные ячейки",
+          "line": 713,
+          "text": "День 1, весна",
           "type": "html"
         },
         {
-          "line": 895,
-          "text": "Esc — это меню · кликните по сцене, чтобы вернуть управление · C — показать границы столкновений",
+          "line": 718,
+          "text": "идти",
           "type": "html"
         },
         {
-          "line": 909,
-          "text": "Шёпот-Долина",
+          "line": 719,
+          "text": "бежать",
           "type": "html"
         },
         {
-          "line": 910,
-          "text": "интерактивная прогулка",
-          "type": "html"
-        },
-        {
-          "line": 911,
-          "text": "Тёплые окна, колокол над селом и тень под скалой.",
-          "type": "html"
-        },
-        {
-          "line": 914,
-          "text": "Начать игру",
-          "type": "html"
-        },
-        {
-          "line": 916,
-          "text": "Продолжить игру",
-          "type": "html"
-        },
-        {
-          "line": 917,
-          "text": "Загрузить игру",
-          "type": "html"
-        },
-        {
-          "line": 923,
-          "text": "Русский",
-          "type": "html"
-        },
-        {
-          "line": 928,
-          "text": "движение",
-          "type": "html"
-        },
-        {
-          "line": 929,
-          "text": "бег",
-          "type": "html"
-        },
-        {
-          "line": 930,
+          "line": 720,
           "text": "прыжок",
           "type": "html"
         },
         {
-          "line": 931,
+          "line": 721,
           "text": "Мышь",
           "type": "html"
         },
         {
-          "line": 931,
-          "text": "обзор",
+          "line": 721,
+          "text": "смотреть",
           "type": "html"
         },
         {
-          "line": 932,
-          "text": "действие",
+          "line": 722,
+          "text": "взаимодействовать",
           "type": "html"
         },
         {
-          "line": 933,
+          "line": 723,
           "text": "время суток",
           "type": "html"
         },
         {
-          "line": 934,
+          "line": 724,
+          "text": "настройки",
+          "type": "html"
+        },
+        {
+          "line": 725,
           "text": "инвентарь",
           "type": "html"
         },
         {
-          "line": 935,
+          "line": 726,
+          "text": "журнал дел",
+          "type": "html"
+        },
+        {
+          "line": 727,
+          "text": "зверинец",
+          "type": "html"
+        },
+        {
+          "line": 728,
+          "text": "фото-режим",
+          "type": "html"
+        },
+        {
+          "line": 729,
+          "text": "убрать из рук",
+          "type": "html"
+        },
+        {
+          "line": 730,
           "text": "пояс",
           "type": "html"
         },
         {
-          "line": 936,
-          "text": "меню",
+          "line": 731,
+          "text": "взять факел",
           "type": "html"
         },
         {
-          "line": 938,
-          "text": "подготовка долины…",
+          "line": 732,
+          "text": "зажечь факел",
           "type": "html"
         },
         {
-          "line": 952,
-          "text": "Погиб",
+          "line": 737,
+          "text": "Инвентарь",
           "type": "html"
         },
         {
-          "line": 953,
-          "text": "Вы пали.",
+          "line": 738,
+          "text": "зол.",
           "type": "html"
         },
         {
-          "line": 956,
-          "text": "Загрузить последнее сохранение",
+          "line": 739,
+          "text": "пусто",
           "type": "html"
         },
         {
-          "line": 958,
-          "text": "Загрузить",
+          "line": 744,
+          "text": "Пояс",
           "type": "html"
         },
         {
-          "line": 959,
-          "text": "В начало",
+          "line": 754,
+          "text": "Вес",
           "type": "html"
         },
         {
-          "line": 970,
+          "line": 755,
+          "text": "Длина",
+          "type": "html"
+        },
+        {
+          "line": 756,
+          "text": "Цена",
+          "type": "html"
+        },
+        {
+          "line": 757,
+          "text": "Где водится",
+          "type": "html"
+        },
+        {
+          "line": 764,
+          "text": "ЛКМ",
+          "type": "html"
+        },
+        {
+          "line": 764,
+          "text": "взять / положить",
+          "type": "html"
+        },
+        {
+          "line": 765,
+          "text": "ПКМ",
+          "type": "html"
+        },
+        {
+          "line": 765,
+          "text": "половина / одна",
+          "type": "html"
+        },
+        {
+          "line": 766,
+          "text": "ЛКМ",
+          "type": "html"
+        },
+        {
+          "line": 766,
+          "text": "в пояс",
+          "type": "html"
+        },
+        {
+          "line": 767,
+          "text": "взять из пояса в руки",
+          "type": "html"
+        },
+        {
+          "line": 768,
+          "text": "или",
+          "type": "html"
+        },
+        {
+          "line": 768,
+          "text": "— закрыть",
+          "type": "html"
+        },
+        {
+          "line": 777,
+          "text": "Пёс ждёт команды",
+          "type": "html"
+        },
+        {
+          "line": 778,
+          "text": "Что скажете хвостатому?",
+          "type": "html"
+        },
+        {
+          "line": 780,
+          "text": "Стой тут",
+          "type": "html"
+        },
+        {
+          "line": 780,
+          "text": "остаться на месте",
+          "type": "html"
+        },
+        {
+          "line": 781,
+          "text": "Иди туда",
+          "type": "html"
+        },
+        {
+          "line": 781,
+          "text": "щёлкните по земле",
+          "type": "html"
+        },
+        {
+          "line": 782,
+          "text": "За мной",
+          "type": "html"
+        },
+        {
+          "line": 782,
+          "text": "следовать за хозяином",
+          "type": "html"
+        },
+        {
+          "line": 783,
+          "text": "Прыжок",
+          "type": "html"
+        },
+        {
+          "line": 783,
+          "text": "прыгнуть через голову",
+          "type": "html"
+        },
+        {
+          "line": 785,
+          "text": "— закрыть",
+          "type": "html"
+        },
+        {
+          "line": 791,
+          "text": "Доска у дороги",
+          "type": "html"
+        },
+        {
+          "line": 792,
+          "text": "Написать можно только раз. Что напишете — останется навсегда.",
+          "type": "html"
+        },
+        {
+          "line": 793,
+          "text": "Например: не ходите к скале после заката",
+          "type": "attr"
+        },
+        {
+          "line": 795,
+          "text": "Отойти",
+          "type": "html"
+        },
+        {
+          "line": 796,
+          "text": "Написать",
+          "type": "html"
+        },
+        {
+          "line": 798,
+          "text": "— закрыть",
+          "type": "html"
+        },
+        {
+          "line": 803,
+          "text": "Клюёт!",
+          "type": "html"
+        },
+        {
+          "line": 806,
+          "text": "Нажмите",
+          "type": "html"
+        },
+        {
+          "line": 806,
+          "text": ", когда метка в зелёной зоне",
+          "type": "html"
+        },
+        {
+          "line": 813,
           "text": "Хорт",
           "type": "html"
         },
         {
-          "line": 971,
+          "line": 813,
           "text": "трактирщик",
           "type": "html"
         },
         {
-          "line": 973,
+          "line": 817,
+          "text": "Торговать",
+          "type": "html"
+        },
+        {
+          "line": 818,
+          "text": "— закончить разговор",
+          "type": "html"
+        },
+        {
+          "line": 834,
+          "text": "Печать держит путь",
+          "type": "html"
+        },
+        {
+          "line": 838,
+          "text": "Дело",
+          "type": "html"
+        },
+        {
+          "line": 845,
+          "text": "Орк-владыка Гримм",
+          "type": "html"
+        },
+        {
+          "line": 854,
+          "text": "зол.",
+          "type": "html"
+        },
+        {
+          "line": 860,
+          "text": "Пауза",
+          "type": "html"
+        },
+        {
+          "line": 861,
+          "text": "Шёпот-Долина",
+          "type": "html"
+        },
+        {
+          "line": 863,
+          "text": "Сохранить",
+          "type": "html"
+        },
+        {
+          "line": 864,
+          "text": "Загрузить…",
+          "type": "html"
+        },
+        {
+          "line": 865,
+          "text": "Слоты…",
+          "type": "html"
+        },
+        {
+          "line": 866,
+          "text": "Зверинец…",
+          "type": "html"
+        },
+        {
+          "line": 867,
+          "text": "Продолжить",
+          "type": "html"
+        },
+        {
+          "line": 870,
+          "text": "Настройки",
+          "type": "html"
+        },
+        {
+          "line": 871,
+          "text": "Язык",
+          "type": "html"
+        },
+        {
+          "line": 873,
+          "text": "Русский",
+          "type": "html"
+        },
+        {
+          "line": 876,
+          "text": "Качество",
+          "type": "html"
+        },
+        {
+          "line": 878,
+          "text": "Низкое",
+          "type": "html"
+        },
+        {
+          "line": 878,
+          "text": "Среднее",
+          "type": "html"
+        },
+        {
+          "line": 878,
+          "text": "Высокое",
+          "type": "html"
+        },
+        {
+          "line": 881,
+          "text": "Сложность",
+          "type": "html"
+        },
+        {
+          "line": 883,
+          "text": "Легко",
+          "type": "html"
+        },
+        {
+          "line": 883,
+          "text": "Обычно",
+          "type": "html"
+        },
+        {
+          "line": 883,
+          "text": "Трудно",
+          "type": "html"
+        },
+        {
+          "line": 883,
+          "text": "Кошмар",
+          "type": "html"
+        },
+        {
+          "line": 886,
+          "text": "Свечение (bloom)",
+          "type": "html"
+        },
+        {
+          "line": 887,
+          "text": "Звук",
+          "type": "html"
+        },
+        {
+          "line": 888,
+          "text": "Громкость",
+          "type": "html"
+        },
+        {
+          "line": 891,
+          "text": "Музыка",
+          "type": "html"
+        },
+        {
+          "line": 894,
+          "text": "Чувствительность",
+          "type": "html"
+        },
+        {
+          "line": 895,
+          "text": "Качество картинки",
+          "type": "html"
+        },
+        {
+          "line": 896,
+          "text": "Покачивание камеры",
+          "type": "html"
+        },
+        {
+          "line": 897,
+          "text": "Время суток",
+          "type": "html"
+        },
+        {
+          "line": 899,
+          "text": "Утро",
+          "type": "html"
+        },
+        {
+          "line": 899,
+          "text": "День",
+          "type": "html"
+        },
+        {
+          "line": 899,
+          "text": "Золотой час",
+          "type": "html"
+        },
+        {
+          "line": 899,
+          "text": "Сумерки",
+          "type": "html"
+        },
+        {
+          "line": 899,
+          "text": "Ночь",
+          "type": "html"
+        },
+        {
+          "line": 903,
+          "text": "«Сохранить» — быстрое сохранение · «Слоты…» — отдельные ячейки",
+          "type": "html"
+        },
+        {
+          "line": 905,
+          "text": "Esc — это меню · кликните по сцене, чтобы вернуть управление · C — показать границы столкновений",
+          "type": "html"
+        },
+        {
+          "line": 919,
+          "text": "Шёпот-Долина",
+          "type": "html"
+        },
+        {
+          "line": 920,
+          "text": "интерактивная прогулка",
+          "type": "html"
+        },
+        {
+          "line": 921,
+          "text": "Тёплые окна, колокол над селом и тень под скалой.",
+          "type": "html"
+        },
+        {
+          "line": 924,
+          "text": "Начать игру",
+          "type": "html"
+        },
+        {
+          "line": 926,
+          "text": "Продолжить игру",
+          "type": "html"
+        },
+        {
+          "line": 927,
+          "text": "Загрузить игру",
+          "type": "html"
+        },
+        {
+          "line": 933,
+          "text": "Русский",
+          "type": "html"
+        },
+        {
+          "line": 938,
+          "text": "движение",
+          "type": "html"
+        },
+        {
+          "line": 939,
+          "text": "бег",
+          "type": "html"
+        },
+        {
+          "line": 940,
+          "text": "прыжок",
+          "type": "html"
+        },
+        {
+          "line": 941,
+          "text": "Мышь",
+          "type": "html"
+        },
+        {
+          "line": 941,
+          "text": "обзор",
+          "type": "html"
+        },
+        {
+          "line": 942,
+          "text": "действие",
+          "type": "html"
+        },
+        {
+          "line": 943,
+          "text": "время суток",
+          "type": "html"
+        },
+        {
+          "line": 944,
+          "text": "инвентарь",
+          "type": "html"
+        },
+        {
+          "line": 945,
+          "text": "пояс",
+          "type": "html"
+        },
+        {
+          "line": 946,
+          "text": "меню",
+          "type": "html"
+        },
+        {
+          "line": 948,
+          "text": "подготовка долины…",
+          "type": "html"
+        },
+        {
+          "line": 962,
+          "text": "Погиб",
+          "type": "html"
+        },
+        {
+          "line": 963,
+          "text": "Вы пали.",
+          "type": "html"
+        },
+        {
+          "line": 966,
+          "text": "Загрузить последнее сохранение",
+          "type": "html"
+        },
+        {
+          "line": 968,
+          "text": "Загрузить",
+          "type": "html"
+        },
+        {
+          "line": 969,
+          "text": "В начало",
+          "type": "html"
+        },
+        {
+          "line": 980,
+          "text": "Хорт",
+          "type": "html"
+        },
+        {
+          "line": 981,
+          "text": "трактирщик",
+          "type": "html"
+        },
+        {
+          "line": 983,
           "text": "Закрыть",
           "type": "attr"
         },
         {
-          "line": 978,
+          "line": 988,
           "text": "Ваши вещи",
           "type": "html"
         },
         {
-          "line": 982,
+          "line": 992,
           "text": "Его товары",
           "type": "html"
         },
         {
-          "line": 995,
+          "line": 1005,
           "text": "Журнал дел",
           "type": "html"
         },
         {
-          "line": 996,
+          "line": 1006,
           "text": "Что обещали — и что за это дадут",
           "type": "html"
         },
         {
-          "line": 998,
+          "line": 1008,
           "text": "Закрыть",
           "type": "attr"
         },
         {
-          "line": 1001,
+          "line": 1011,
           "text": "или",
-          "type": "html"
-        },
-        {
-          "line": 1001,
-          "text": "— закрыть",
-          "type": "html"
-        },
-        {
-          "line": 1001,
-          "text": "Дела Хорта и Торна",
-          "type": "html"
-        },
-        {
-          "line": 1010,
-          "text": "Зверинец",
           "type": "html"
         },
         {
           "line": 1011,
-          "text": "Кто водится в подземелье под скалой",
-          "type": "html"
-        },
-        {
-          "line": 1014,
-          "text": "Изучено 0 из 12",
-          "type": "html"
-        },
-        {
-          "line": 1015,
-          "text": "Закрыть",
-          "type": "attr"
-        },
-        {
-          "line": 1019,
-          "text": "или",
-          "type": "html"
-        },
-        {
-          "line": 1019,
           "text": "— закрыть",
           "type": "html"
         },
         {
-          "line": 1019,
-          "text": "Записи о не изученных породах продаёт Хорт",
+          "line": 1011,
+          "text": "Дела Хорта и Торна",
           "type": "html"
         },
         {
-          "line": 1027,
-          "text": "Загрузка игры",
+          "line": 1020,
+          "text": "Зверинец",
           "type": "html"
         },
         {
-          "line": 1028,
+          "line": 1021,
+          "text": "Кто водится в подземелье под скалой",
+          "type": "html"
+        },
+        {
+          "line": 1024,
+          "text": "Изучено 0 из 12",
+          "type": "html"
+        },
+        {
+          "line": 1025,
           "text": "Закрыть",
           "type": "attr"
         },
         {
-          "line": 1031,
+          "line": 1029,
+          "text": "или",
+          "type": "html"
+        },
+        {
+          "line": 1029,
+          "text": "— закрыть",
+          "type": "html"
+        },
+        {
+          "line": 1029,
+          "text": "Записи о не изученных породах продаёт Хорт",
+          "type": "html"
+        },
+        {
+          "line": 1037,
+          "text": "Загрузка игры",
+          "type": "html"
+        },
+        {
+          "line": 1038,
+          "text": "Закрыть",
+          "type": "attr"
+        },
+        {
+          "line": 1041,
           "text": "Автосохранение не затирает ручные слоты.",
           "type": "html"
         }

@@ -327,6 +327,14 @@ const clock = new THREE.Clock();
 let clockAccum = 0;
 let started = false;     // игрок нажал «Начать»
 let photo = false;       // фото-режим
+/**
+ * Момент, когда окно закрыли по Esc.
+ *
+ * Сразу после Esc браузер отпускает захват мыши, и обработчик захвата
+ * открывает паузу. Чтобы после закрытия окна пауза не выскакивала сама,
+ * в первые полсекунды её не открываем.
+ */
+let windowClosedAt = -1e9;
 
 /* ================================================================== *
  *  Системы
@@ -552,6 +560,10 @@ let bestiaryReturn = 'play';
  * Открыть окно настроек (Esc или O).
  */
 function openMenu() {
+  // пауза не открывается поверх другого окна (торговля, диалог, журнал)
+  // и тем более поверх экрана смерти
+  if (ctx.mode !== 'play' && ctx.mode !== 'menu') return;
+  if (death.isDead) return;
   ctx.mode = 'menu';
   ui.openMenu();
   player.acceptInput = false;
@@ -943,6 +955,9 @@ ui.onDeathTitle = () => {
 window.addEventListener('keydown', (e) => {
   if (!started) return;
 
+  // под экраном смерти игра клавиш не принимает: пауза там не нужна
+  if (death.isDead) return;
+
   if (ctx.mode === 'dog') {
     if (e.code === 'Escape' || e.code === 'KeyE') { e.preventDefault(); animals.closeDogMenu(); }
     return;
@@ -962,9 +977,23 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
+  if (ctx.mode === 'trade') {
+    // в торговле Esc закрывает только торговлю; разговор под ней остаётся
+    if (e.code === 'Escape') {
+      e.preventDefault();
+      windowClosedAt = performance.now();
+      if (ctx.systems.trade) ctx.systems.trade.close();
+    }
+    return;
+  }
+
   if (ctx.mode === 'dialog') {
     // в диалоге работает только Esc — закрыть разговор
-    if (e.code === 'Escape') { e.preventDefault(); ctx.systems.dialog.close(); }
+    if (e.code === 'Escape') {
+      e.preventDefault();
+      windowClosedAt = performance.now();
+      ctx.systems.dialog.close();
+    }
     return;
   }
 
@@ -1080,6 +1109,13 @@ document.addEventListener('pointerlockchange', () => {
       player.keys.clear();
       return;
     }
+    // открыто какое-то окно (торговля, диалог, инвентарь) — курсор нужен ему.
+    // Захват мыши отпускаем, но режим не трогаем: иначе окно слетает,
+    // а поверх него открывается пауза.
+    if (ctx.mode !== 'play' && ctx.mode !== 'menu') {
+      document.exitPointerLock();
+      return;
+    }
     ctx.mode = 'play';
     ui.closeMenu();
     player.enabled = true;
@@ -1089,7 +1125,9 @@ document.addEventListener('pointerlockchange', () => {
   }
   player.acceptInput = false;
   player.keys.clear();
-  if (ctx.mode === 'play') openMenu();   // Esc или потеря захвата — окно настроек
+  // Esc или потеря захвата — окно настроек;
+  // но если только что закрыли окно (Esc), пауза не должна выскакивать сама
+  if (ctx.mode === 'play' && performance.now() - windowClosedAt > 700) openMenu();
 });
 
 /* ================================================================== *
@@ -1407,25 +1445,33 @@ function loop() {
   }
 
   if (started && ctx.mode === 'play') {
+    // главная подсказка — действие («Е Подобрать добычу»);
+    // подсказка про факел уходит отдельной строкой ниже, чтобы не спорить с ней
+    let main = '';
+    let sub = '';
     if (fishing.session.state === 'bite') {
-      ui.setPrompt('Подсекайте! Жмите E');
+      main = 'Подсекайте! Жмите E';
     } else if (fishing.session.state === 'wait' || fishing.session.state === 'cast') {
-      ui.setPrompt('Ждите поклёвки…');
+      main = 'Ждите поклёвки…';
     } else {
       const spot = fishing.aimedCastSpot();
+      const it = interactions.nearest();
+      const hint = player.climbHint();
       if (spot) {
-        ui.setPrompt('закинуть удочку');
-      } else if (combat.state.active && combat.prompt()) {
-        ui.setPrompt(combat.prompt());
-      } else {
-        const it = interactions.nearest();
-        const hint = player.climbHint();
-        if (it) ui.setPrompt(it.labelFn ? it.labelFn() : it.label);
-        else if (hint) ui.setPrompt(hint);
-        else if (fishing.nearestCastSpot()) ui.setPrompt('Посмотрите на удочку, чтобы её закинуть');
-        else ui.setPrompt('');
+        main = 'закинуть удочку';
+      } else if (it) {
+        main = it.labelFn ? it.labelFn() : it.label;
+      } else if (hint) {
+        main = hint;
+      } else if (fishing.nearestCastSpot()) {
+        main = 'Посмотрите на удочку, чтобы её закинуть';
+      }
+      if (combat.state.active) {
+        const cp = combat.prompt();
+        if (cp && cp !== main) sub = cp;
       }
     }
+    ui.setPrompt(main, sub);
   } else {
     ui.setPrompt('');
   }

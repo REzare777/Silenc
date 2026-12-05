@@ -392,7 +392,9 @@ export function createQuests(ctx) {
     const before = new Map();
     for (const quest of QUESTS) {
       const st = states.get(quest.id);
-      if (!st || st.state !== 'active') continue;
+      if (!st) continue;
+      // считаем всегда: если зверя убили раньше, чем взяли дело,
+      // прогресс не должен теряться — иначе квест нельзя сдать никогда
       for (const o of quest.objectives) {
         if (o.kind !== 'kill') continue;
         if (!KILL_GROUPS[o.group] || !KILL_GROUPS[o.group].includes(spec.id)) continue;
@@ -406,6 +408,8 @@ export function createQuests(ctx) {
       for (const quest of QUESTS) {
         if (!before.has(quest.id)) continue;
         const st = states.get(quest.id);
+        // подсказку даём только по взятым делам
+        if (st.state !== 'active') continue;
         const o = quest.objectives.find((x) => x.kind === 'kill');
         if (!o) continue;
         const n = st.kills[o.group] || 0;
@@ -608,10 +612,10 @@ export function createQuests(ctx) {
       if (st.state === 'new' && isOffered(quest)) {
         out.push({
           label: `Есть работа: «${quest.title}»`,
-          text: quest.offer,
+          // слова NPC: описание дела живёт в журнале дел, а не затирает реплику
+          text: quest.offer || quest.desc,
           act: () => {
             accept(quest.id);
-            if (ctx.ui) ctx.ui.setDialogText(quest.desc);
           },
         });
         continue;
@@ -621,9 +625,9 @@ export function createQuests(ctx) {
           out.push({
             label: `Сдать дело: «${quest.title}»`,
             text: quest.rewardText || 'Всё сделано. Держи, как договаривались.',
+            // награда говорит голосом NPC: общая фраза её затирала
             act: () => {
               turnIn(quest.id);
-              if (ctx.ui) ctx.ui.setDialogText('Славно сработано. Спасибо.');
             },
           });
         } else {
@@ -669,7 +673,7 @@ export function createQuests(ctx) {
     const feet = p.pos.y + (p.groundY || 0);
     for (const quest of QUESTS) {
       const st = states.get(quest.id);
-      if (!st || st.state !== 'active') continue;
+      if (!st) continue;
       for (const o of quest.objectives) {
         if (o.kind !== 'reach' || st.reached[o.zone]) continue;
         const z = REACH_ZONES[o.zone];
@@ -679,7 +683,10 @@ export function createQuests(ctx) {
         if (z.yMax !== undefined && feet > z.yMax) continue;
         if (z.yMin !== undefined && feet < z.yMin) continue;
         st.reached[o.zone] = true;
-        if (ctx.ui) ctx.ui.toast(`Цель выполнена: ${o.label}. Вернитесь к заказчику.`, 4200);
+        // подсказку даём только по взятым делам
+        if (ctx.ui && st.state === 'active') {
+          ctx.ui.toast(`Цель выполнена: ${o.label}. Вернитесь к заказчику.`, 4200);
+        }
       }
     }
   }
