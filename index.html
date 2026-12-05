@@ -101,10 +101,14 @@
   #hints kbd{font:inherit;font-size:10px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.09);
     border:1px solid rgba(255,255,255,.14);border-bottom-width:2px;border-radius:5px;padding:2px 6px;min-width:20px;text-align:center}
   /* ---------- interaction prompt ---------- */
-  #prompt{position:absolute;left:50%;top:calc(50% + 54px);transform:translateX(-50%);padding:8px 14px;font-size:12px;
-    color:var(--ink);opacity:0;transition:opacity .25s;letter-spacing:.03em;white-space:nowrap}
+  #prompts{position:absolute;left:50%;top:calc(50% + 54px);transform:translateX(-50%);display:flex;flex-direction:column;
+    align-items:center;gap:6px;pointer-events:none}
+  #prompt{padding:8px 14px;font-size:12px;color:var(--ink);opacity:0;transition:opacity .25s;letter-spacing:.03em;white-space:nowrap}
   #prompt.on{opacity:1}
   #prompt kbd{margin-right:7px}
+  /* вторая строка подсказки: подсказка про факел не должна спорить с действием */
+  #promptSub{padding:3px 12px;font-size:11px;color:var(--ink-dim);opacity:0;transition:opacity .25s;letter-spacing:.03em;white-space:nowrap}
+  #promptSub.on{opacity:.92}
   /* ---------- характеристики: жизнь, силы, мана, монеты ---------- */
   #vitals{position:absolute;left:22px;bottom:18px;padding:11px 14px 10px;display:flex;flex-direction:column;gap:7px;
     min-width:212px}
@@ -661,7 +665,7 @@
     #viewCanvas{width:100%;height:180px}
   }
 </style>
-  <script type="module" crossorigin src="./assets/index-C3kYlpsU.js"></script>
+  <script type="module" crossorigin src="./assets/index-C9mDbY6N.js"></script>
 </head>
 <body>
 <script>
@@ -820,7 +824,10 @@
 
   <div id="hotbar"></div>
 
-  <div id="prompt" class="panel"><kbd>E</kbd><span id="promptText"></span></div>
+  <div id="prompts">
+    <div id="prompt" class="panel"><kbd>E</kbd><span id="promptText"></span></div>
+    <div id="promptSub" class="panel"><span id="promptSubText"></span></div>
+  </div>
   <div id="reticle"></div>
   <div id="veil"><i></i><i></i><i></i></div>
   <div id="threat"></div>
