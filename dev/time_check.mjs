@@ -44,14 +44,14 @@ const res = await page.evaluate(async () => {
   out.transitionStarted = env.t < 0.2 && env.target !== env.current;
 
   // 3. таверна: вход доступен всегда, трактирщик есть днём и отсутствует ночью
-  const enterTavern = d.ctx.interactables.find((x) => x.label && x.label.includes('Войти в таверну'));
+  const enterTavern = d.ctx.interactables.find((x) => x.label && x.label.includes('Войти в трактир'));
   out.tavernDoorExists = !!enterTavern;
   const phases = ['morning', 'day', 'golden', 'dusk', 'night'];
   out.tavernAlways = [];
   out.barkeep = [];
   for (const ph of phases) {
     env.setTimeOfDay(ph, true);
-    const it = d.ctx.interactables.find((x) => x.label && x.label.includes('Войти в таверну'));
+    const it = d.ctx.interactables.find((x) => x.label && x.label.includes('Войти в трактир'));
     out.tavernAlways.push(!!it);
   }
   // трактирщик: днём на месте, ночью ушёл
