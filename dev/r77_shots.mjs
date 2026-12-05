@@ -120,12 +120,11 @@ await page.evaluate(() => {
   const D = window.__dbg;
   D.dungeonRun.enter(4);
   D.monsters.setBossLocked(false);
-  const boss = D.monsters.getBoss();
-  if (boss) {
-    D.player.teleport(boss.x + 7, boss.z - 4, 0);
-    for (let i = 0; i < 30; i++) { D.stats.hp = D.stats.maxHp; D.monsters.update(0.1, i * 0.1); }
-    D.player.teleport(boss.x + 7, boss.z - 4, 0);
-  }
+  // смотрим из дальнего конца зала: виден весь зал и самоцвет у Врат
+  D.player.teleport(0, 18, Math.PI);
+  D.player.pitch = 0.05;
+  for (let i = 0; i < 60; i++) D.player.update(0.05);
+  D.monsters.update(0.1, 1);
 });
 await frames(3);
 await shot('r77-зал-врат.png');
