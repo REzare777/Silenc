@@ -177,6 +177,8 @@ await shot('r78-смерть.png');
 /* --- 7. храм: новые подписи --- */
 await page.evaluate(() => {
   const D = window.__dbg;
+  // снимаем экран смерти, иначе он перекрыет храм
+  if (D.death.isDead) D.death.revive();
   D.setLocation('village');
   D.setLocation('church');
 });
