@@ -52,8 +52,50 @@ export function createInteractions(ctx) {
    *
    * @returns {object|null} интеракт или null
    */
+  /** Насколько широким должен быть взгляд, чтобы объект попал в подсказку (рад). */
+  const GAZE_CONE = 0.85;
+
+  /**
+   * На каком расстоянии объект ещё показывается, когда игрок смотрит в сторону.
+   * Всё, что дальше, молчит: подсказка не должна предлагать то, мимо чего
+   * игрок смотрит.
+   */
+  const NEAR_SHOW = 1.0;
+
+  /**
+   * Угол между направлением взгляда и направлением на объект.
+   *
+   * Считается в горизонтали: наклон головы на выбор объекта не влияет.
+   *
+   * @param {object} it интеракт
+   * @returns {number} угол в радианах (0 — прямо по курсу)
+   */
+  function gazeAngle(it) {
+    const p = ctx.player;
+    if (!p) return Math.PI;
+    // камера смотрит по yaw игрока: вперёд — (-sin yaw, -cos yaw)
+    const fx = -Math.sin(p.yaw);
+    const fz = -Math.cos(p.yaw);
+    let dx = it.pos.x - p.pos.x;
+    let dz = it.pos.z - p.pos.z;
+    const dl = Math.hypot(dx, dz);
+    if (dl < 1e-4) return 0;
+    dx /= dl; dz /= dl;
+    const c = fx * dx + fz * dz;
+    return Math.acos(Math.max(-1, Math.min(1, c)));
+  }
+
+  /**
+   * Доступное действие в текущей локации.
+   *
+   * Сначала выбирается то, на что игрок СМОТРИТ: раньше бралось просто
+   * ближайшее, и рядом с псом подсказка всегда была «Дать команду псу»,
+   * даже когда игрок смотрел в другую сторону.
+   *
+   * @returns {object|null} интеракт или null
+   */
   function nearest() {
-    let best = null, bestD = 1e9;
+    const cands = [];
     // высота ног игрока: интеракт наверху (колокол в башне) не должен
     // срабатывать, когда игрок стоит внизу, под ним
     const feet = ctx.player.y + ctx.player.groundY;
@@ -66,9 +108,30 @@ export function createInteractions(ctx) {
       const dx = ctx.player.pos.x - it.pos.x;
       const dz = ctx.player.pos.z - it.pos.z;
       const d = Math.hypot(dx, dz);
-      if (d < it.radius && d < bestD) { best = it; bestD = d; }
+      if (d < it.radius) cands.push({ it, d });
     }
-    return best;
+    if (!cands.length) return null;
+
+    // 1) то, на что игрок смотрит
+    let looked = null, lookedScore = Infinity;
+    for (const c of cands) {
+      const ang = gazeAngle(c.it);
+      if (ang > GAZE_CONE) continue;
+      // ближе к центру взгляда — лучше; совсем близкие объекты чуть важнее
+      const score = ang - Math.min(c.d, 4) * 0.04;
+      if (score < lookedScore) { lookedScore = score; looked = c.it; }
+    }
+    if (looked) return looked;
+
+    // 2) прямо перед собой ничего нет — показываем лишь то, что под самыми
+    //    ногами: иначе рядом с псом подсказка снова была бы «Дать команду псу»,
+    //    даже когда игрок смотрит в другую сторону
+    let near = null, nearD = Infinity;
+    for (const c of cands) {
+      if (c.d > NEAR_SHOW) continue;
+      if (c.d < nearD) { nearD = c.d; near = c.it; }
+    }
+    return near;
   }
 
   /**

@@ -27,8 +27,8 @@ export const COMBAT = {
   lightTime: 1.5,            // разжигание
   litIntensity: 16.0,       // факел в руке — заметный круг света
   litDistance: 26,
-  darkIntensity: 1.6,       // в темноте не чёрно: в кадре всё видно
-  darkDistance: 7,
+  darkIntensity: 3.4,       // в темноте не чёрно: видны силуэты стен и пола
+  darkDistance: 11,
   flashIntensity: 42.0,     // вспышка разом разбрасывает всех вблизи
   flashDistance: 40,
   flashTime: 1.2,
@@ -467,9 +467,13 @@ export function createCombat(ctx) {
       }
     }
 
-    // свет: фонарь игрока в пещере переиспользуется под факел
-    const L = ctx.systems.locations && ctx.systems.locations.dungeonLoc
-      ? ctx.systems.locations.dungeonLoc.lights.lantern : null;
+    // свет: фонарь игрока в пещере переиспользуется под факел.
+    // Он живёт в сцене активного яруса — и в статичном подземелье, и на
+    // процедурных: раньше боёвка правила свет фонаря в старой сцене, и на
+    // процедурных ярусах факел не зажигался вовсе.
+    const loc = ctx.systems.locations;
+    const active = loc ? loc.activeDungeon : null;
+    const L = active && active.lights ? active.lights.lantern : null;
     if (L) {
       if (state.flashTime > 0) {
         L.intensity = COMBAT.flashIntensity;

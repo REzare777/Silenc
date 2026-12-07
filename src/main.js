@@ -92,15 +92,17 @@ import { createTrade } from './game/trade.js';
 import { createLoadout } from './game/loadout.js';
 import { createSpells } from './game/spells.js';
 import { ITEMS, GOODS, MATERIALS, GEAR, SPELLS, itemIcon, itemBadge, itemDesc, sellPrice, buyPrice, getItem } from './game/items.js';
+import { makeStack, BELT_START } from './inventory.js';
 import { WEAPONS, weaponModel, weaponIcon, getWeapon, weaponFloat } from './world/weapons.js';
 import { createInteractions } from './game/interactions.js';
 import { createBag } from './game/bag.js';
 import { PlayerStats } from './game/stats.js';
 import { ViewModel } from './game/viewmodel.js';
-import { bindSettings, loadVolume, loadMusicVolume, loadDifficulty } from './game/settings.js';
+import { bindSettings, loadVolume, loadMusicVolume, loadDifficulty, setQuality, autoQuality } from './game/settings.js';
 import { Music } from './music.js';
 import { createColliderDebug } from './game/debug.js';
 import { initI18n, setLang, getLang, t } from './i18n.js';
+import { DEBUG_HOOKS } from './flags.js';
 
 /* ================================================================== *
  *  Локализация — самым первым, до любого текста на экране
@@ -732,6 +734,14 @@ function newGame() {
     ctx.inventory.held = null;
     ctx.inventory.heldFrom = -1;
     if (ctx.inventory.touch) ctx.inventory.touch();
+    // ...но один факел всё-таки выдаём. Раньше новичок спускался в подземелье
+    // без света: не видно ни стен, ни пола, а подсказка «Взять факел — R»
+    // отсылала к факелу, которого у игрока нет (его надо купить у Торна).
+    const torch = getItem('torch');
+    if (torch) {
+      const r = ctx.inventory.add(makeStack(torch));
+      if (r && r.ok && r.slot < BELT_START) ctx.inventory.quickMove(r.slot);
+    }
   }
   ctx.caught = {};
   ctx.flags = {};
@@ -811,10 +821,16 @@ const bag = ctx.systems.bag;
 const interactions = ctx.systems.interactions;
 const fishing = ctx.systems.fishing;
 const locations = ctx.systems.locations;
-const colliderDebug = createColliderDebug(ctx);
+const colliderDebug = DEBUG_HOOKS ? createColliderDebug(ctx) : { toggle() {} };
 
 bindSettings(ctx);
 loadVolume(ctx);
+
+// качество графики — по возможностям компьютера: на слабом ноутбуке
+// игра сразу идёт без теней и свечения, в полном разрешении экрана
+const quality0 = autoQuality();
+setQuality(ctx, quality0);
+ui.setQuality(quality0);
 
 ui.onResume = () => resumeGame();
 ui.onSave = () => saveGame();
@@ -878,8 +894,28 @@ function enterGame(message) {
   }, 900);
 }
 
+/**
+ * Телефон или планшет без мыши.
+ *
+ * Игре нужны клавиатура и мышь. На устройстве, где есть только касание,
+ * сцена всё равно рисуется, но управлять ею нечем — вместо игры показываем
+ * предупреждение.
+ *
+ * @returns {boolean} true, если это телефон
+ */
+function isTouchOnly() {
+  if (typeof matchMedia !== 'function') return false;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  return coarse && !fine;
+}
+
+const touchOnly = isTouchOnly();
+if (touchOnly) ui.showMobileNote(true);
+
 // «Начать игру» — новая игра с нуля, сохранения не трогаем
 ui.onStart = () => {
+  if (touchOnly) { ui.showMobileNote(true); return; }
   newGame();
   enterGame('Добро пожаловать в долину. Ступайте куда глаза глядят.');
   ui.hideHintsSoon();
@@ -887,6 +923,7 @@ ui.onStart = () => {
 
 // «Продолжить» на титульном экране: грузим последнее сохранение и входим в игру
 ui.onContinue = () => {
+  if (touchOnly) { ui.showMobileNote(true); return; }
   if (!loadGame()) {
     ui.toast('Сохранение не найдено или повреждено.', 3200);
     return;
@@ -903,6 +940,7 @@ ui.onLoadGame = () => {
 
 // Загрузка выбранного слота
 ui.onSlotLoad = (key, index) => {
+  if (touchOnly) { ui.showMobileNote(true); return; }
   if (!loadSlot(key, index)) return;
   enterGame(`Загружено. ${ctx.calendar.label()}.`);
   ui.hideHintsSoon();
@@ -1041,7 +1079,7 @@ window.addEventListener('keydown', (e) => {
   } else if (e.code === 'KeyO') {
     if (ctx.mode === 'menu') resumeGame(); else openMenu();
   } else if (e.code === 'KeyC') {
-    colliderDebug.toggle();
+    if (DEBUG_HOOKS) colliderDebug.toggle();
   } else if (e.code === 'Escape') {
     if (ctx.mode === 'menu') resumeGame(); else openMenu();
   } else if (e.code === 'KeyP') {
@@ -1560,7 +1598,7 @@ function applyHashMode() {
  *  Отладочный доступ (используется автотестами)
  * ================================================================== */
 
-window.__dbg = {
+if (DEBUG_HOOKS) window.__dbg = {
   renderer, scene, camera, composer, bloom, env, player, M, T, THREE,
   ctx,
   EffectComposer, ShaderPass, RenderPass, OutputPass,
@@ -1638,5 +1676,5 @@ window.__dbg = {
  * ================================================================== */
 
 ui.setLoading('долина готова');
-applyHashMode();
+if (DEBUG_HOOKS) applyHashMode();
 loop();

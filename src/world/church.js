@@ -512,6 +512,7 @@ export function buildChurchInterior(M, glowTex) {
     // стена нефа — сплошная, проёма в башню больше нет
     colliders.boxes.push({ cx: 0, cz: nz(D / 2 - T / 2), hx: (W - T * 2) / 2, hz: T / 2, ang: 0 });
     spots.push([new THREE.Vector3(ARK_X + 0.9, 1.4, nz(D / 2 - 1.3)),
+      'Открыть дверь в башню',
       'Дверь в башню на засове. За ней — винтовая лестница наверх, к колоколу.']);
   }
   // свод и нервюры
@@ -569,7 +570,8 @@ export function buildChurchInterior(M, glowTex) {
       B.add(sphere(0.07, 8, 6), 'lampGlass', mat(sx * 0.75, 1.76, az - 0.2));
     }
     colliders.boxes.push({ cx: 0, cz: az, hx: 1.45, hz: 0.8, ang: 0 });
-    spots.push([new THREE.Vector3(0, 1.4, az - 1.6), 'На алтаре — серебряная чаша и свечи. Цветы подвяли, но вода в вазе свежая.']);
+    spots.push([new THREE.Vector3(0, 1.4, az - 1.6), 'Осмотреть алтарь',
+      'На алтаре — серебряная чаша и свечи. Цветы подвяли, но вода в вазе свежая.']);
   }
 
   /* ---------------- курильница у входа ---------------- */
@@ -579,7 +581,8 @@ export function buildChurchInterior(M, glowTex) {
     B.add(cyl(0.26, 0.32, 0.5, 10), 'brass', mat(-2.9, 0.4, cz));
     B.add(torus(0.3, 0.03, 5, 12), 'brass', mat(-2.9, 0.66, cz, 0, Math.PI / 2));
     colliders.boxes.push({ cx: -2.9, cz, hx: 0.35, hz: 0.35, ang: 0 });
-    spots.push([new THREE.Vector3(-2.9, 1.1, cz), 'Курильница дымит ладаном. Дым кольцами поднимается к своду.']);
+    spots.push([new THREE.Vector3(-2.9, 1.1, cz), 'Осмотреть курильницу',
+      'Курильница дымит ладаном. Дым кольцами поднимается к своду.']);
   }
 
   /* ---------------- образы на стенах ----------------

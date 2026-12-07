@@ -579,8 +579,12 @@ export function createLocations(ctx) {
       'Вернуться в неф', () => setLocation('church', 'nave'), 'church');
   }
   churchLoc.spots.forEach((spot, k) => {
+    // Подпись — действие («Осмотреть курильницу»), описание — в тексте осмотра.
+    // Раньше описание стояло в подписи, и игрок вместо действия видел
+    // «Курильница дымит ладаном…».
+    const text = spot.length > 2 ? spot[2] : churchLoc.lines[k % churchLoc.lines.length];
     add(spot[0], 2.3, spot[1], () => {
-      ctx.ui.toast(churchLoc.lines[k % churchLoc.lines.length], 3600);
+      ctx.ui.toast(text, 3600);
     }, 'church');
   });
 
@@ -593,9 +597,11 @@ export function createLocations(ctx) {
 
   // Подъём из зала Врат на четвёртый ярус: тот самый спуск, через который
   // игрок сюда пришёл. Пещера у входа — узкое место, откуда можно вернуться.
-  add(new THREE.Vector3(0, 1.4, -24.4), 2.6, 'Подняться на четвёртый ярус', () => {
+  // В подписи — место назначения: «четвёртый ярус» без названия путал,
+  // в подземелье ярусы считаются с первого, а зал Врат — пятый.
+  add(new THREE.Vector3(0, 1.4, -24.4), 2.6, 'Подняться в склеп големов', () => {
     if (dungeonRun.ascend()) {
-      ctx.ui.toast('Наверх, к склепу големов. Там пахнет железом и сыростью.', 2800);
+      ctx.ui.toast('Наверх, к склепу големов — это четвёртый ярус. Там пахнет железом и сыростью.', 2800);
     }
   }, 'dungeon', BOSS_INDEX);
 
@@ -616,12 +622,12 @@ export function createLocations(ctx) {
       ctx.player.teleport(dungeonLoc.spawnDeep.x, dungeonLoc.spawnDeep.z, dungeonLoc.spawnDeep.yaw);
       ctx.player.y = 0; ctx.player.vy = 0; ctx.player.camY = null;
       ctx.player.keys.clear();
-      ctx.ui.toast('Зал Врат. Здесь холоднее, и из глубины тянет чьим-то дыханием.', 3000);
+      ctx.ui.toast('Зал Врат — пятый, последний ярус. Здесь холоднее, и из глубины тянет чьим-то дыханием.', 3000);
     }, 'dungeon', BOSS_INDEX);
 
   // Подъём обратно: из ниши шахты, со стороны зала Врат.
   add(new THREE.Vector3(dungeonLoc.shaftBottom.x, dungeonLoc.shaftBottom.y + 1.0, dungeonLoc.shaftBottom.z), 2.8,
-    'Подняться на верхний ярус', () => {
+    'Подняться в кристальный зал', () => {
       ctx.player.teleport(dungeonLoc.spawnTop.x, dungeonLoc.spawnTop.z, dungeonLoc.spawnTop.yaw);
       ctx.player.y = 0; ctx.player.vy = 0; ctx.player.camY = null;
       ctx.player.keys.clear();

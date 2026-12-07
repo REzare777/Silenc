@@ -100,6 +100,29 @@ export function createAnimalsSystem(ctx) {
    *  Появление животных
    * ================================================================ */
 
+  /**
+   * Подпись для животного: «Е» — погладить.
+   *
+   * Раньше у кур и овец вовсе не было подписи: подойдёшь к курице — и
+   * ничего. Точка идёт за животным, ведь они бродят.
+   *
+   * @param {object} g модель животного
+   * @param {string} label подпись
+   * @param {number} y высота точки над землёй
+   * @param {number} radius радиус срабатывания
+   * @param {string} text что отвечает зверь
+   * @returns {object} интеракт
+   */
+  function petInteract(g, label, y, radius, text) {
+    const it = {
+      pos: new THREE.Vector3(g.position.x, y, g.position.z),
+      radius, label,
+      act: () => ctx.ui.toast(text, 2400),
+    };
+    ctx.interactables.push(it);
+    return it;
+  }
+
   /** Расставить животных по деревне. */
   function build() {
     const critters = ctx.critters;
@@ -114,7 +137,9 @@ export function createAnimalsSystem(ctx) {
       g.position.set(henArea.x + Math.cos(a) * (0.9 + i * 0.35), 0, henArea.z + Math.sin(a) * (0.9 + i * 0.35));
       g.rotation.y = a + 1.2;
       ctx.scene.add(g);
-      ctx.critters.hens.push({ g, dir: a + 1.2, speed: 0.20 + (i % 3) * 0.04, t: i * 1.9, area: henArea, moving: false });
+      const henIt = petInteract(g, 'Погладить курицу', 0.55, 1.5,
+        'Курица кокнула и важно ушла дальше по загону.');
+      ctx.critters.hens.push({ g, dir: a + 1.2, speed: 0.20 + (i % 3) * 0.04, t: i * 1.9, area: henArea, moving: false, interact: henIt });
       ctx.animalCircles.push({ x: g.position.x, z: g.position.z, r: 0.24, g });
     }
 
@@ -129,9 +154,13 @@ export function createAnimalsSystem(ctx) {
       g.position.set(spot.x + Math.cos(a) * 0.6, 0, spot.z + Math.sin(a) * 0.6);
       g.rotation.y = a;
       ctx.scene.add(g);
+      const sheepIt = petInteract(g, 'Погладить овцу', 0.8, 1.8,
+        i === 1
+          ? 'Баран посмотрел на тебя серьёзно и отвернулся. Шерсть пахнет травой и дождём.'
+          : 'Овца замерла, посмотрела на тебя и пошла жевать дальше.');
       ctx.critters.sheep.push({
         g, dir: a, speed: 0.12 + (i % 2) * 0.03, t: i * 2.7,
-        area: sheepArea, moving: false, rest: pasture.rest,
+        area: sheepArea, moving: false, rest: pasture.rest, interact: sheepIt,
       });
       ctx.animalCircles.push({ x: g.position.x, z: g.position.z, r: 0.42, g });
     }
@@ -258,6 +287,8 @@ export function createAnimalsSystem(ctx) {
       unstick(h.g, 0.3);
       h.g.rotation.y = -h.dir + Math.PI / 2;
       h.g.userData.update(dt, h.t, h.moving);
+      // подпись идёт за курицей
+      if (h.interact) h.interact.pos.set(h.g.position.x, 0.55, h.g.position.z);
     }
 
     // овцы пасутся на выпасе, изредка переступают — и иногда уходят отдыхать
@@ -300,6 +331,8 @@ export function createAnimalsSystem(ctx) {
       s3.resting = !!(s3.wantsRest && rest && dRest <= 1.3);
       unstick(s3.g, 0.42);
       s3.g.userData.update(dt, s3.t, s3.moving, s3.resting);
+      // подпись идёт за овцой
+      if (s3.interact) s3.interact.pos.set(s3.g.position.x, 0.8, s3.g.position.z);
     }
 
     // утки бродят по пруду: плывут к цели, чистят пёрышки и пугаются игрока

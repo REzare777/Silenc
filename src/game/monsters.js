@@ -1034,6 +1034,8 @@ export function createMonsters(ctx) {
       x: m.x, y: m.y + 0.9, z: m.z,
       vx: (dx / d) * speed, vy: kind === 'arrow' ? 0.4 : 0.9, vz: (dz / d) * speed,
       dmg: Math.round(m.dmg * (kind === 'arrow' ? 1 : 0.7)),
+      // кто стрелял: на экране смерти убийцей называют стрелка, а не стрелу
+      shooter: m.spec ? m.spec.name : '',
       life: 4,
     });
     if (ctx.ambience && ctx.ambience.shoot) ctx.ambience.shoot();
@@ -1063,8 +1065,13 @@ export function createMonsters(ctx) {
     playerStun = m.boss ? 0.5 : 0.32;
     const dx = ctx.player.pos.x - m.x, dz = ctx.player.pos.z - m.z;
     const d = Math.hypot(dx, dz) || 1;
-    ctx.player.pos.x += (dx / d) * (m.boss ? 1.2 : 0.7);
-    ctx.player.pos.z += (dz / d) * (m.boss ? 1.2 : 0.7);
+    // толчок — через ту же проверку столкновений, что и ходьба:
+    // иначе зверь мог вытолкнуть игрока сквозь стену зала
+    if (ctx.player.push) ctx.player.push((dx / d) * (m.boss ? 1.2 : 0.7), (dz / d) * (m.boss ? 1.2 : 0.7));
+    else {
+      ctx.player.pos.x += (dx / d) * (m.boss ? 1.2 : 0.7);
+      ctx.player.pos.z += (dz / d) * (m.boss ? 1.2 : 0.7);
+    }
     // удар по игроку должен ощущаться: кадр дёргается
     if (ctx.player && ctx.player.addShake) ctx.player.addShake(m.boss ? 1.0 : 0.45);
     if (ctx.ambience) ctx.ambience.hurt();
@@ -1366,8 +1373,12 @@ export function createMonsters(ctx) {
       // рёв: призывает подмогу и отталкивает
       const dxp = px - m.x, dzp = pz - m.z;
       const d = Math.hypot(dxp, dzp) || 1;
-      ctx.player.pos.x += (dxp / d) * 1.4;
-      ctx.player.pos.z += (dzp / d) * 1.4;
+      // рёв отталкивает игрока — тоже с проверкой столкновений
+      if (ctx.player.push) ctx.player.push((dxp / d) * 1.4, (dzp / d) * 1.4);
+      else {
+        ctx.player.pos.x += (dxp / d) * 1.4;
+        ctx.player.pos.z += (dzp / d) * 1.4;
+      }
       summon(m, 2);
       if (ctx.ui) ctx.ui.toast('Орк ревёт — из темноты лезут гоблины!', 2600);
       return;
@@ -1798,7 +1809,11 @@ export function createMonsters(ctx) {
       // попадание
       const dx = px - p.x, dz = pz - p.z;
       if (Math.hypot(dx, dz) < 0.7 && Math.abs(p.y - (ctx.player.pos.y + ctx.player.groundY + 1.0)) < 1.6) {
-        hitPlayer({ spec: { name: 'Стрела' }, dmg: p.dmg, x: p.x, z: p.z, boss: false }, p.dmg);
+        // убийца — стрелок, а не снаряд: раньше на экране смерти писало
+        // «Стрела — последнее, что вы увидели»
+        hitPlayer({
+          spec: { name: p.shooter || 'Стрела' }, dmg: p.dmg, x: p.x, z: p.z, boss: false,
+        }, p.dmg);
         if (p.kind === 'spore') ctx.player.slow = 2.5;
         p.life = 0;
       }

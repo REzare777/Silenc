@@ -450,6 +450,20 @@ export class UI {
   }
 
   /**
+   * Отметить выбранный уровень качества в меню.
+   *
+   * Нужно, когда уровень выбрала сама игра — по возможностям компьютера.
+   *
+   * @param {string} q уровень: 'low' | 'med' | 'high'
+   */
+  setQuality(q) {
+    if (!this.el.segQ) return;
+    this.el.segQ.querySelectorAll('button').forEach((b) => {
+      b.classList.toggle('on', b.dataset.q === q);
+    });
+  }
+
+  /**
    * Скрыть титульный экран.
    *
    * Класс `gone` гасит прозрачность плавно, но на него одного полагаться
@@ -465,6 +479,17 @@ export class UI {
     this._startTimer = setTimeout(() => {
       if (el.classList.contains('gone')) el.style.display = 'none';
     }, 750);
+  }
+
+  /**
+   * Показать или спрятать предупреждение для телефона.
+   *
+   * @param {boolean} on показывать ли
+   */
+  showMobileNote(on) {
+    const el = document.getElementById('mobileNote');
+    if (!el) return;
+    el.classList.toggle('on', !!on);
   }
 
   /** Показать титульный экран снова. */
@@ -603,6 +628,7 @@ export class UI {
       const b = document.createElement('b');
       b.textContent = m.spec.name + (m.count > 1 ? ` ×${m.count}` : '');
       const sp = document.createElement('span');
+      sp.className = 'tradePrice';
       sp.textContent = `даст ${m.price} зол.`;
       info.appendChild(b);
       info.appendChild(sp);
@@ -628,16 +654,23 @@ export class UI {
       info.className = 'tradeInfo';
       const b = document.createElement('b');
       b.textContent = g.name;
+      // описание и цена — разными строками: длинное описание больше не
+      // отрезает цену многоточием
       const sp = document.createElement('span');
+      sp.className = 'tradeDesc';
       sp.textContent = g.kind === 'codex'
-        ? `запись о породе · ${g.price} зол.`
+        ? 'запись о породе'
         : g.dmg
-          ? `урон ${g.dmg[0]}–${g.dmg[1]} · замах ${g.speed.toFixed(2)} с · ${g.price} зол.`
+          ? `урон ${g.dmg[0]}–${g.dmg[1]} · замах ${g.speed.toFixed(2)} с`
           : g.mana
-            ? `${g.mana} маны за раз · ${g.price} зол.`
-            : `${g.price} зол.`;
+            ? `${g.mana} маны за раз`
+            : '';
+      const pr = document.createElement('span');
+      pr.className = 'tradePrice';
+      pr.textContent = `${g.price} зол.`;
       info.appendChild(b);
-      info.appendChild(sp);
+      if (sp.textContent) info.appendChild(sp);
+      info.appendChild(pr);
       row.appendChild(info);
       const btn = document.createElement('button');
       btn.className = 'tradeBtn';
@@ -814,20 +847,35 @@ export class UI {
       && q.objectives.length > 0
       && q.objectives.every((o) => o.done);
 
-    // --- трекер: первое дело в работе (или готовое к сдаче) ---
-    const track = rows.find(readyOf) || rows.find((q) => q.status === 'active');
+    // --- трекер: сперва готовое к сдаче, потом дело в работе, а когда таких
+    //     нет — следующее доступное дело. Раньше после сдачи трекер просто
+    //     гас, и игрок не видел, что делать дальше.
+    const track = rows.find(readyOf)
+      || rows.find((q) => q.status === 'active')
+      || rows.find((q) => q.status === 'new');
     if (this.el.questTrack) {
       if (!track) {
         this.el.questTrack.classList.remove('on');
+        // старый текст убираем: в спрятанной панели он только путает
+        if (this.el.qtTitle) this.el.qtTitle.textContent = '';
+        if (this.el.qtGoal) this.el.qtGoal.innerHTML = '';
       } else {
         this.el.questTrack.classList.add('on');
         this.el.questTrack.classList.toggle('ready', readyOf(track));
+        this.el.questTrack.classList.toggle('next', track.status === 'new');
         if (this.el.qtTitle) this.el.qtTitle.textContent = track.title;
         if (this.el.qtGoal) {
           const first = track.objectives.find((o) => !o.done) || track.objectives[0];
-          this.el.qtGoal.innerHTML = first
-            ? `${first.label} — <b>${first.text}</b>`
-            : '';
+          if (track.status === 'new') {
+            // дело ещё не взято — показываем, что оно ждёт и у кого
+            this.el.qtGoal.innerHTML = first
+              ? `${track.statusText} — <b>${first.label}</b>`
+              : track.statusText;
+          } else {
+            this.el.qtGoal.innerHTML = first
+              ? `${first.label} — <b>${first.text}</b>`
+              : '';
+          }
         }
       }
     }
@@ -1537,6 +1585,22 @@ export class UI {
   /** Заменить реплику в открытом диалоге. */
   setDialogText(text) {
     this.el.dlgText.textContent = text || '';
+  }
+
+  /**
+   * Подсветить кнопку «Торговать».
+   *
+   * После реплики про товар игрок должен понять, что торговля открывается
+   * кнопкой, а не сама собой.
+   */
+  highlightTrade() {
+    const b = this.el.dlgTrade;
+    if (!b || b.hidden) return;
+    b.classList.remove('hint');
+    void b.offsetWidth;              // перезапуск анимации
+    b.classList.add('hint');
+    clearTimeout(this._tradeHintT);
+    this._tradeHintT = setTimeout(() => b.classList.remove('hint'), 3600);
   }
 
   /** Закрыть диалоговое окно. */

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-05T20:55:19.055Z",
-  "total": 928,
+  "generated": "2026-12-07T02:52:43.089Z",
+  "total": 952,
   "entries": [
     {
       "ru": "Русский",
@@ -255,16 +255,16 @@
       "en": "Sell"
     },
     {
-      "ru": "запись о породе · ${g.price} зол.",
-      "en": "codex entry · ${g.price} gold"
+      "ru": "запись о породе",
+      "en": "codex entry"
     },
     {
-      "ru": "урон ${g.dmg[0]}–${g.dmg[1]} · замах ${g.speed.toFixed(2)} с · ${g.price} зол.",
-      "en": "damage ${g.dmg[0]}–${g.dmg[1]} · swing ${g.speed.toFixed(2)} s · ${g.price} gold"
+      "ru": "урон ${g.dmg[0]}–${g.dmg[1]} · замах ${g.speed.toFixed(2)} с",
+      "en": "damage ${g.dmg[0]}–${g.dmg[1]} · swing ${g.speed.toFixed(2)} s"
     },
     {
-      "ru": "${g.mana} маны за раз · ${g.price} зол.",
-      "en": "${g.mana} mana per cast · ${g.price} gold"
+      "ru": "${g.mana} маны за раз",
+      "en": "${g.mana} mana per cast"
     },
     {
       "ru": "${g.price} зол.",
@@ -455,8 +455,12 @@
       "en": "in your browser. Timber-framed houses, a mill with a spiral stair,"
     },
     {
-      "ru": "таверна с барменом, амбар с сеновалом, колодец, пруд с причалом, ферма, пёс,",
-      "en": "a tavern with a keeper, a barn with a hayloft, a well, a pond with a pier, a farm, a dog,"
+      "ru": "трактир «Уставший вепрь» с трактирщиком Хортом, кузня Торна, амбар с сеновалом,",
+      "en": "the Weary Boar tavern with its keeper Hort, Torn's forge, a barn with a hayloft,"
+    },
+    {
+      "ru": "колодец, пруд с причалом, ферма, пёс,",
+      "en": "a well, a pond with a pier, a farm, a dog,"
     },
     {
       "ru": "котик и мрачное подземелье в скале в ста метрах от деревни.",
@@ -767,8 +771,8 @@
       "en": "“Save” — quick save · “Slots…” — separate slots"
     },
     {
-      "ru": "Esc — это меню · кликните по сцене, чтобы вернуть управление · C — показать границы столкновений",
-      "en": "Esc — this menu · click the scene to return to control · C — show collision bounds"
+      "ru": "Esc — это меню · кликните по сцене, чтобы вернуть управление",
+      "en": "Esc — this menu · click the scene to return to control"
     },
     {
       "ru": "WASD — идти · Space — прыжок · T — время суток · P — фото-режим · M — звук",
@@ -815,8 +819,24 @@
       "en": "preparing the valley…"
     },
     {
-      "ru": "Погиб",
-      "en": "You died"
+      "ru": "Смерть",
+      "en": "Death"
+    },
+    {
+      "ru": "Играйте с компьютера",
+      "en": "Play on a computer"
+    },
+    {
+      "ru": "«Шёпот-Долина» ходит по селу клавишами WASD и смотрит мышью.",
+      "en": "Whispervale walks the village with the WASD keys and looks around with the mouse."
+    },
+    {
+      "ru": "На телефоне сцена не видна, а управление неудобное — откройте игру на компьютере.",
+      "en": "On a phone the scene is not visible and the controls are awkward — open the game on a computer."
+    },
+    {
+      "ru": "WASD — идти · мышь — смотреть · E — взаимодействовать · Esc — меню",
+      "en": "WASD — walk · mouse — look · E — interact · Esc — menu"
     },
     {
       "ru": "Загрузить последнее сохранение",
@@ -2187,6 +2207,14 @@
       "en": "Arrow"
     },
     {
+      "ru": "Ярус ${lvl.num}: зачищен — проём вниз открыт",
+      "en": "Level ${lvl.num}: cleared — the way down is open"
+    },
+    {
+      "ru": "Ярус ${lvl.num}: в зале осталось врагов — ${left}",
+      "en": "Level ${lvl.num}: enemies remain in the hall — ${left}"
+    },
+    {
       "ru": "Печать входа рассыпалась. Проход в кристальный зал открыт —",
       "en": "The entry seal crumbled. The way to the Crystal Hall is open —"
     },
@@ -2279,8 +2307,8 @@
       "en": "Are you here at night?"
     },
     {
-      "ru": "Нет. На закате ухожу домой, на другой конец деревни, — там ждут жена и очень сердитая курица. Ночью в трактире только ты, лютня да ветер в трубе.",
-      "en": "No. At sunset I go home, to the other end of the village — my wife and a very angry hen are waiting there. At night the tavern holds only you, a lute and the wind in the chimney."
+      "ru": "Нет. На закате ухожу домой, на другой конец деревни, — там ждут жена и очень сердитая курица. Ночью трактир закрыт: свечи погашены, наливать нечем. А переночевать — пожалуйста: комнаты наверху пустые, лезь, если нужно.",
+      "en": "No. At sunset I go home, to the other end of the village — my wife and a very angry hen are waiting there. At night the tavern is closed: the candles are out and there is nothing to pour. But do stay the night if you like: the rooms upstairs are empty, climb up if you need to."
     },
     {
       "ru": "Можно у тебя переночевать?",
@@ -2308,7 +2336,7 @@
     },
     {
       "ru": "Торн",
-      "en": "Torn"
+      "en": "Thorn"
     },
     {
       "ru": "кузнец",
@@ -2344,7 +2372,7 @@
     },
     {
       "ru": "А борода не мешает?",
-      "en": "Does the beard not get in the way?"
+      "en": "Is that beard not in the way?"
     },
     {
       "ru": "Мешала бы — сбрил бы. Пока в горн не лезет, пусть растёт. Заказчикам нравится: говорят, с бородой кузнец солиднее.",
@@ -2352,11 +2380,11 @@
     },
     {
       "ru": "Что такое смола и фитиль?",
-      "en": "What are resin and wick?"
+      "en": "What is resin, and what is a wick?"
     },
     {
-      "ru": "Смола — сосновая живица, вываренная до черноты. Фитиль — пенька. Вместе они держат огонь на факеле там, внизу, где огня больше взять негде.",
-      "en": "Resin is pine sap boiled down until it is black. Wick is hemp. Together they hold a flame on a torch down there, where there is no other fire to be had."
+      "ru": "Смола — сосновая живица, вываренная до черноты. Фитиль — пенька. Вместе они держат огонь на факеле там, внизу, где огня больше взять негде. И сам факел у меня тоже есть: без него в подземелье не пройдёшь, там темно, как в могиле.",
+      "en": "Resin is pine sap boiled down until it is black. Wick is hemp. Together they hold a flame on a torch down there, where there is no other fire to be had. And I have torches too: without one you will not get through the dungeon — it is dark as the grave."
     },
     {
       "ru": "Признайся, привираешь ведь, что оружие у тебя лучшее?",
@@ -2365,14 +2393,6 @@
     {
       "ru": "Привираю. Но самую малость. Мои клинки и через десять лет точат, а гвозди пусть другие куют. Спроси у тех, кто в стали понимает.",
       "en": "I do. But only just. My blades stay sharp for ten years, while nails are for others to forge. Ask those who understand steel."
-    },
-    {
-      "ru": "Ярус ${lvl.num}: зачищен — проём вниз открыт",
-      "en": "Level ${lvl.num}: cleared — the way down is open"
-    },
-    {
-      "ru": "Ярус ${lvl.num}: в зале осталось врагов — ${left}",
-      "en": "Level ${lvl.num}: enemies remain in the hall — ${left}"
     },
     {
       "ru": "${lvl.name}: зачищено. Печать спуска упала — проём вниз открыт.",
@@ -2397,6 +2417,10 @@
     {
       "ru": "разбегутся. А я в долгу не останусь: кое-что для тебя припас.",
       "en": "on their own. And I will not be in your debt: I have set something aside for you."
+    },
+    {
+      "ru": "И факел не забудь — внизу темно, хоть глаз выколи.",
+      "en": "And do not forget the torch — it is pitch dark down there."
     },
     {
       "ru": "Убить гоблинов",
@@ -2616,7 +2640,7 @@
     },
     {
       "ru": "Есть работа: «${quest.title}»",
-      "en": "There is work: “${quest.title}”"
+      "en": "Work for you: “${quest.title}”"
     },
     {
       "ru": "Сдать дело: «${quest.title}»",
@@ -2859,14 +2883,6 @@
       "en": "Descend into the dungeon"
     },
     {
-      "ru": "Подняться на четвёртый ярус",
-      "en": "Climb to the fourth level"
-    },
-    {
-      "ru": "Наверх, к склепу големов. Там пахнет железом и сыростью.",
-      "en": "Up, to the golem crypt. It smells of iron and damp there."
-    },
-    {
       "ru": "Спуститься в зал Врат",
       "en": "Descend into the Gate Hall"
     },
@@ -2877,14 +2893,6 @@
     {
       "ru": "Печать шахты слабеет… ещё минута.",
       "en": "The shaft seal is weakening… one more minute."
-    },
-    {
-      "ru": "Зал Врат. Здесь холоднее, и из глубины тянет чьим-то дыханием.",
-      "en": "The Gate Hall. It is colder here, and someone's breathing drifts up from the deep."
-    },
-    {
-      "ru": "Подняться на верхний ярус",
-      "en": "Climb to the upper level"
     },
     {
       "ru": "Кристальный зал. Снова холодный свет и тишина.",
@@ -3323,6 +3331,70 @@
       "en": "signpost"
     },
     {
+      "ru": "Осмотреть навес",
+      "en": "Look at the shelter"
+    },
+    {
+      "ru": "Под навесом сухо и тепло: здесь овцы ждут дождя и ночуют.",
+      "en": "It is dry and warm under the shelter: the sheep wait out the rain here."
+    },
+    {
+      "ru": "Осмотреть курятник",
+      "en": "Look at the henhouse"
+    },
+    {
+      "ru": "В курятнике тепло и темно. Куры вполне довольны жизнью.",
+      "en": "It is warm and dim in the henhouse. The hens are quite content with life."
+    },
+    {
+      "ru": "Осмотреть пень",
+      "en": "Look at the stump"
+    },
+    {
+      "ru": "Свежий спил: смолистый, тёплый на ощупь. Скоро из него выйдет чурбан.",
+      "en": "A fresh cut: resinous and warm to the touch. A log will come out of it soon."
+    },
+    {
+      "ru": "Телега пустая, но дорожники стёрты: по ней возят мешки с мельницы.",
+      "en": "The cart is empty, but the boards are worn: it hauls sacks from the mill."
+    },
+    {
+      "ru": "Осмотреть указатель",
+      "en": "Look at the signpost"
+    },
+    {
+      "ru": "Стрелки на столбе: трактир, храм, мельница, скала. Стрелка к скале стёрта.",
+      "en": "Arrows on the post: tavern, church, mill, cliff. The arrow to the cliff is worn away."
+    },
+    {
+      "ru": "Осмотреть поилку",
+      "en": "Look at the trough"
+    },
+    {
+      "ru": "В поилке чистая вода. Скот пьёт, не привередничает.",
+      "en": "Clean water in the trough. The cattle drink and make no fuss."
+    },
+    {
+      "ru": "Погладить курицу",
+      "en": "Pet the hen"
+    },
+    {
+      "ru": "Курица кокнула и важно ушла дальше по загону.",
+      "en": "The hen clucked and walked off importantly around the yard."
+    },
+    {
+      "ru": "Погладить овцу",
+      "en": "Pet the sheep"
+    },
+    {
+      "ru": "Баран посмотрел на тебя серьёзно и отвернулся. Шерсть пахнет травой и дождём.",
+      "en": "The ram looked at you seriously and turned away. Its wool smells of grass and rain."
+    },
+    {
+      "ru": "Овца замерла, посмотрела на тебя и пошла жевать дальше.",
+      "en": "The sheep froze, looked at you and went back to grazing."
+    },
+    {
       "ru": "Незнакомец",
       "en": "Stranger"
     },
@@ -3511,8 +3583,8 @@
       "en": "The keeper's house"
     },
     {
-      "ru": "Ваш дом у дороги",
-      "en": "Your house by the road"
+      "ru": "Ваш дом у опушки",
+      "en": "Your house at the forest edge"
     },
     {
       "ru": "Дом на отшибе",
@@ -3637,6 +3709,30 @@
     {
       "ru": "Пахнет пылью и старыми вещами. Сюда давно никто не заходил.",
       "en": "It smells of dust and old things. Nobody has been here for years."
+    },
+    {
+      "ru": "Осмотреть алтарь",
+      "en": "Look at the altar"
+    },
+    {
+      "ru": "Осмотреть курильницу",
+      "en": "Look at the censer"
+    },
+    {
+      "ru": "Подняться в склеп големов",
+      "en": "Climb to the Golem Crypt"
+    },
+    {
+      "ru": "Наверх, к склепу големов — это четвёртый ярус. Там пахнет железом и сыростью.",
+      "en": "Up, to the Golem Crypt — the fourth tier. It smells of iron and damp there."
+    },
+    {
+      "ru": "Подняться в кристальный зал",
+      "en": "Climb to the Crystal Hall"
+    },
+    {
+      "ru": "Зал Врат — пятый, последний ярус. Здесь холоднее, и из глубины тянет чьим-то дыханием.",
+      "en": "The Gates Hall — the fifth and last tier. It is colder here, and someone’s breath drifts up from the depths."
     },
     {
       "ru": "Осмотреть печь",

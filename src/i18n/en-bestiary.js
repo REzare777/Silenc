@@ -140,6 +140,8 @@ export const EN_BESTIARY = {
   'Орк-владыка Гримм рухнул. Пещера затихла.': 'Orc overlord Grimm fell. The cave went quiet.',
   'Орк ревёт — из темноты лезут гоблины!': 'The orc roars — goblins crawl out of the dark!',
   'Стрела': 'Arrow',
+  'Ярус ${lvl.num}: зачищен — проём вниз открыт': 'Tier ${lvl.num}: cleared — the way down is open',
+  'Ярус ${lvl.num}: в зале осталось врагов — ${left}': 'Tier ${lvl.num}: ${left} enemies left in the hall',
 
   /* ------------------------------ печати ----------------------------------- */
   'Печать входа рассыпалась. Проход в кристальный зал открыт —': 'The entry seal crumbled. The way to the Crystal Hall is open —',

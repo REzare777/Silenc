@@ -395,6 +395,24 @@ export function onLanguageChange(fn) {
  * ========================================================================== */
 
 /**
+ * Помечен ли элемент «не переводить».
+ *
+ * Так помечаются кнопки переключателя языка: в английском режиме там
+ * должно остаться «Русский», а не «Russian».
+ *
+ * @param {Element|null} el элемент
+ * @returns {boolean} true, если переводить нельзя
+ */
+function skipTranslate(el) {
+  let n = el;
+  while (n && n.nodeType === 1) {
+    if (n.hasAttribute && n.hasAttribute('data-noi18n')) return true;
+    n = n.parentElement;
+  }
+  return false;
+}
+
+/**
  * Перевести один текстовый узел, запомнив исходник.
  *
  * @param {Text} node узел
@@ -402,6 +420,8 @@ export function onLanguageChange(fn) {
  */
 function translateNode(node, record = true) {
   if (!node || node.nodeType !== 3) return;
+  // помеченный «не переводить» элемент пропускаем целиком
+  if (skipTranslate(node.parentElement)) return;
   const raw = node.nodeValue;
   if (raw == null) return;
   let src = nodeSource.get(node);
@@ -425,6 +445,7 @@ function translateTree(el) {
     translateNode(el);
     return;
   }
+  if (skipTranslate(el)) return;
   translateAttrs(el);
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   let n;
@@ -439,6 +460,7 @@ function translateTree(el) {
  */
 function translateAttrs(el) {
   if (!el || el.nodeType !== 1) return;
+  if (skipTranslate(el)) return;
   for (const name of TEXT_ATTRS) {
     if (!el.hasAttribute?.(name)) continue;
     const raw = el.getAttribute(name);

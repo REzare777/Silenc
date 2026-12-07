@@ -700,6 +700,10 @@ export function createVillage(ctx) {
       shelter.rotation.y = Math.PI / 2;
       ctx.scene.add(shelter);
       ctx.colliders.boxes.push(localBox(PASTURE.rest.x + 0.6, PASTURE.rest.z, Math.PI / 2, 0, 0, 1.8, 1.4));
+      addInteract(
+        new THREE.Vector3(PASTURE.rest.x + 0.6, 1.2, PASTURE.rest.z), 2.4, 'Осмотреть навес',
+        () => ctx.ui.toast('Под навесом сухо и тепло: здесь овцы ждут дождя и ночуют.', 3200),
+      );
 
       // поилка у края загона
       ctx.scene.add(trough(ctx.M, { x: -42.4, z: 27.2, ry: 0.2 }));
@@ -726,6 +730,10 @@ export function createVillage(ctx) {
         ctx.scene.add(coop);
         ctx.colliders.boxes.push(localBox(cx, cz, coop.rotation.y, 0, 0, 1.1, 0.8));
         ctx.propSpots.push({ name: 'курятник', x: cx, z: cz, r: 1.2 });
+        addInteract(
+          new THREE.Vector3(cx, 1.0, cz), 2.2, 'Осмотреть курятник',
+          () => ctx.ui.toast('В курятнике тепло и темно. Куры вполне довольны жизнью.', 3000),
+        );
       }
       // солома на земле
       ctx.addTufts(scatterGrass(ctx.M, [{ x: -16, z: 22, r: 3 }], 90));
@@ -770,6 +778,10 @@ export function createVillage(ctx) {
     place(cl, LAYOUT.barn.x, LAYOUT.barn.z);
     // колода у края поляны — видно, откуда взялись брёвна
     ctx.propSpots.push({ name: 'пень', x: LAYOUT.barn.x + 12, z: LAYOUT.barn.z + 3, r: 0.5 });
+    addInteract(
+      new THREE.Vector3(LAYOUT.barn.x + 12, 0.5, LAYOUT.barn.z + 3), 2.0, 'Осмотреть пень',
+      () => ctx.ui.toast('Свежий спил: смолистый, тёплый на ощупь. Скоро из него выйдет чурбан.', 3200),
+    );
 
     // телега у боковой стены: двор без дела выглядит пустым
     {
@@ -778,6 +790,10 @@ export function createVillage(ctx) {
       ctx.scene.add(c);
       ctx.colliders.circles.push({ x: cx, z: cz, r: 1.4 });
       ctx.propSpots.push({ name: 'телега', x: cx, z: cz, r: 1.5 });
+      addInteract(
+        new THREE.Vector3(cx, 1.1, cz), 2.4, 'Осмотреть телегу',
+        () => ctx.ui.toast('Телега пустая, но дорожники стёрты: по ней возят мешки с мельницы.', 3200),
+      );
     }
   }
 
@@ -1030,6 +1046,14 @@ export function createVillage(ctx) {
     ctx.scene.add(signpost(ctx.M, { x: 3.2, z: 13.5, ry: -0.5 }));
     ctx.propSpots.push({ name: 'поилка', x: 16.2, z: 19.4, r: 1.2 });
     ctx.propSpots.push({ name: 'указатель', x: 3.2, z: 13.5, r: 0.3 });
+    addInteract(
+      new THREE.Vector3(3.2, 1.5, 13.5), 2.1, 'Осмотреть указатель',
+      () => ctx.ui.toast('Стрелки на столбе: трактир, храм, мельница, скала. Стрелка к скале стёрта.', 3400),
+    );
+    addInteract(
+      new THREE.Vector3(16.2, 0.7, 19.4), 2.3, 'Осмотреть поилку',
+      () => ctx.ui.toast('В поилке чистая вода. Скот пьёт, не привередничает.', 3000),
+    );
     // поилка — по фактическому размеру
     ctx.colliders.boxes.push(localBox(16.2, 19.4, 0.3, 0, 0, 2.4, 0.9));
     ctx.colliders.circles.push({ x: 3.2, z: 13.5, r: 0.22 });

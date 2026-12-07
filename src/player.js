@@ -39,6 +39,12 @@ export class Player {
     this.dynamicCircles = [];
     this.platforms = [];      // ступени, крыльца, пороги
     this.floors = [];         // уровни пола локации: [{x0,x1,z0,z1,y}]
+    /**
+     * Последнее гарантированно годное место: пол под ногами, над головой
+     * пусто. Если игрока вытолкнули в щель между ярусами — возвращаем его
+     * сюда, а не оставляем в темноте.
+     */
+    this.lastSafe = null;
     this.climbs = [];         // вертикальные лестницы (зоны подъёма)
     this.climb = null;        // активный подъём { zone, feetY, phase, t }
     this.groundY = 0;        // высота поверхности под ногами
@@ -171,6 +177,145 @@ export class Player {
    */
   setFloors(list) {
     this.floors = list || [];
+    // сменился пол — прежнее безопасное место больше не годится
+    this.lastSafe = null;
+  }
+
+  /**
+   * Уровень пола под точкой (null, если под точкой пола нет).
+   *
+   * В отличие от floorAt() на пустоте не подставляется ноль: игрок, которого
+   * вытолкнули за край зала, стоял бы на невидимом полу и остался в темноте.
+   *
+   * @param {number} x мировая X
+   * @param {number} z мировая Z
+   * @returns {number|null} высота пола или null
+   */
+  floorYAt(x, z) {
+    for (const f of this.floors) {
+      if (x >= f.x0 && x <= f.x1 && z >= f.z0 && z <= f.z1) return f.y;
+    }
+    return null;
+  }
+
+  /**
+   * Есть ли над точкой перекрытие ниже уровня головы.
+   *
+   * Между ярусами подземелья — щель: пол верхнего зала нависает над полом
+   * нижнего. Если игрока в эту щель вытолкнули, он стоит в темноте под
+   * чужим полом: удары не достают, выбраться некуда.
+   *
+   * @param {number} x мировая X
+   * @param {number} z мировая Z
+   * @param {number} headY высота головы
+   * @returns {number|null} высота перекрытия или null
+   */
+  ceilingAt(x, z, headY) {
+    for (const f of this.floors) {
+      if (x >= f.x0 && x <= f.x1 && z >= f.z0 && z <= f.z1 && f.y > headY + 0.15) return f.y;
+    }
+    return null;
+  }
+
+  /**
+   * Высота платформы под точкой (null, если платформы под точкой нет).
+   *
+   * Общая часть для groundAt() и для проверки опоры: ступени, настилы,
+   * винтовые и наклонные лестницы.
+   *
+   * @param {number} x мировая X
+   * @param {number} z мировая Z
+   * @param {number} cur опорная высота (ноги)
+   * @param {number} tol насколько поверхность может быть выше ног
+   * @returns {number|null} высота платформы или null
+   */
+  platformYAt(x, z, cur, tol = 0.46) {
+    let best = null;
+    for (const p of this.platforms) {
+      let y = null;
+      if (p.sp) {
+        // винтовая лестница — непрерывная поверхность
+        y = this.spiralHeight(p.sp, x, z, cur);
+        if (y === null || y > cur + tol) continue;
+      } else if (p.ramp) {
+        // наклонная лестница — ровная плоскость между двумя точками
+        const r = p.ramp;
+        const dx = r.x1 - r.x0, dz = r.z1 - r.z0;
+        const L2 = dx * dx + dz * dz;
+        if (L2 < 1e-6) continue;
+        const t = ((x - r.x0) * dx + (z - r.z0) * dz) / L2;
+        if (t < 0 || t > 1) continue;
+        const lat = Math.hypot(x - (r.x0 + dx * t), z - (r.z0 + dz * t));
+        if (lat > r.halfWidth) continue;
+        y = r.y0 + (r.y1 - r.y0) * t;
+        if (y > cur + tol) continue;
+        if (r.only && cur < y - 0.3) continue;
+      } else {
+        // площадка выше головы — это «потолок», а не пол
+        if (p.y > cur + tol) continue;
+        // «только сверху»: настил над лестницей не подбрасывает игрока снизу
+        if (p.only && cur < p.y - 0.3) continue;
+        const c = Math.cos(p.ang || 0), s = Math.sin(p.ang || 0);
+        const dx = x - p.cx, dz = z - p.cz;
+        const lx = c * dx - s * dz, lz = s * dx + c * dz;
+        if (!(lx >= -p.hx && lx <= p.hx && lz >= -p.hz && lz <= p.hz)) continue;
+        y = p.y;
+      }
+      if (y !== null && (best === null || y > best)) best = y;
+    }
+    return best;
+  }
+
+  /**
+   * Опора под точкой (null, если опоры нет).
+   *
+   * @param {number} x мировая X
+   * @param {number} z мировая Z
+   * @param {number} feetY высота ног
+   * @returns {number|null} высота опоры или null
+   */
+  supportAt(x, z, feetY) {
+    const fy = this.floorYAt(x, z);
+    if (fy !== null && Math.abs(fy - feetY) < 1.15) return fy;
+    const py = this.platformYAt(x, z, feetY, 0.46);
+    if (py !== null) return py;
+    return null;
+  }
+
+  /**
+   * Стоит ли точка в нормальном месте: есть опора под ногами и нет
+   * перекрытия над головой.
+   *
+   * @param {number} x мировая X
+   * @param {number} z мировая Z
+   * @param {number} feetY высота ног
+   * @returns {boolean} true, если место годное
+   */
+  standableAt(x, z, feetY) {
+    if (this.supportAt(x, z, feetY) === null) return false;
+    // над головой не должно быть чужого пола
+    return this.ceilingAt(x, z, feetY + 1.75) === null;
+  }
+
+  /**
+   * Сдвинуть игрока (толчок от зверя, отбрасывание) с проверкой столкновений.
+   *
+   * Смещение идёт мелкими шагами через resolve() — ровно как обычная ходьба.
+   * Раньше толчок применялся прямо к координатам, и монстр мог вытолкнуть
+   * игрока сквозь стену зала.
+   *
+   * @param {number} dx смещение по X
+   * @param {number} dz смещение по Z
+   */
+  push(dx, dz) {
+    const len = Math.hypot(dx, dz);
+    if (!(len > 1e-4)) return;
+    const steps = Math.min(10, Math.max(1, Math.ceil(len / 0.16)));
+    for (let i = 0; i < steps; i++) {
+      this.pos.x += dx / steps;
+      this.pos.z += dz / steps;
+      this.resolve();
+    }
   }
 
   /** Базовый уровень земли под точкой. */
@@ -199,39 +344,8 @@ export class Player {
   groundAt(x, z, refY = null, tol = 0.46) {
     let g = this.floorAt(x, z);
     const cur = refY === null ? this.groundY + this.y : refY;
-    for (const p of this.platforms) {
-      // винтовая лестница — непрерывная поверхность
-      if (p.sp) {
-        const y = this.spiralHeight(p.sp, x, z, cur);
-        if (y === null || y > cur + tol) continue;
-        if (y > g) g = y;
-        continue;
-      }
-      // наклонная лестница — ровная плоскость между двумя точками
-      if (p.ramp) {
-        const r = p.ramp;
-        const dx = r.x1 - r.x0, dz = r.z1 - r.z0;
-        const L2 = dx * dx + dz * dz;
-        if (L2 < 1e-6) continue;
-        const t = ((x - r.x0) * dx + (z - r.z0) * dz) / L2;
-        if (t < 0 || t > 1) continue;
-        const lat = Math.hypot(x - (r.x0 + dx * t), z - (r.z0 + dz * t));
-        if (lat > r.halfWidth) continue;
-        const y = r.y0 + (r.y1 - r.y0) * t;
-        if (y > cur + tol) continue;
-        if (r.only && cur < y - 0.3) continue;
-        if (y > g) g = y;
-        continue;
-      }
-      // площадка выше головы — это «потолок», а не пол (например, галерея над входом)
-      if (p.y > cur + tol) continue;
-      // «только сверху»: настил над лестницей не должен подбрасывать игрока снизу
-      if (p.only && cur < p.y - 0.3) continue;
-      const c = Math.cos(p.ang || 0), s = Math.sin(p.ang || 0);
-      const dx = x - p.cx, dz = z - p.cz;
-      const lx = c * dx - s * dz, lz = s * dx + c * dz;
-      if (lx >= -p.hx && lx <= p.hx && lz >= -p.hz && lz <= p.hz && p.y > g) g = p.y;
-    }
+    const py = this.platformYAt(x, z, cur, tol);
+    if (py !== null && py > g) g = py;
     return g;
   }
 
@@ -509,6 +623,25 @@ export class Player {
       const gh = this.groundAt(this.pos.x, this.pos.z, feet, rising ? 0 : 0.46);
       this.groundY = gh;
       this.y = feet - gh;
+    }
+
+    // страховка: игрока вытолкнули туда, где под ногами нет пола (или над
+    // головой навис чужой пол). В темноте удары не проходят, выбраться некуда —
+    // возвращаем на последнее заведомо годное место.
+    if (this.floors.length && this.grounded) {
+      const feetNow = this.groundY + this.y;
+      if (this.standableAt(this.pos.x, this.pos.z, feetNow)) {
+        this.lastSafe = { x: this.pos.x, z: this.pos.z, y: this.groundY };
+      } else if (this.lastSafe) {
+        this.pos.x = this.lastSafe.x;
+        this.pos.z = this.lastSafe.z;
+        this.groundY = this.lastSafe.y;
+        this.y = 0;
+        this.vy = 0;
+        this.grounded = true;
+        this.vel.x = 0;
+        this.vel.z = 0;
+      }
     }
 
     // границы мира

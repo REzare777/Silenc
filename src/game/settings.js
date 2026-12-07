@@ -125,6 +125,23 @@ export function setQuality(ctx, q) {
 }
 
 /**
+ * Уровень качества графики по умолчанию — по возможностям компьютера.
+ *
+ * Слабый ноутбук (мало оперативной памяти или всего четыре ядра) получает
+ * «низкий» уровень сразу: без теней, без свечения, без цветов. На обычной
+ * машине — «средний», как и раньше.
+ *
+ * @returns {'low'|'med'|'high'} уровень качества
+ */
+export function autoQuality() {
+  const mem = Number(navigator.deviceMemory) || 0;      // ГБ, есть не у всех браузеров
+  const cores = Number(navigator.hardwareConcurrency) || 0;
+  if (mem && mem <= 4) return 'low';
+  if (cores && cores <= 4) return 'low';
+  return 'med';
+}
+
+/**
  * Подписать интерфейс на настройки и применить сохранённые значения.
  *
  * @param {object} ctx контекст игры

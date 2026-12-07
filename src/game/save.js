@@ -46,6 +46,14 @@ export const SLOT_COUNT = 3;
 /** Номер формата сохранения. Повышается при несовместимых изменениях. */
 export const SAVE_VERSION = 1;
 
+/**
+ * Версия игры: номер раунда, в котором собрана эта сборка.
+ *
+ * Записывается в каждый сейв. По нему видно, какой версией сохранение
+ * сделано, и — главное — куда его можно перенести, если формат поменяется.
+ */
+export const GAME_VERSION = '1.78';
+
 /** Полный бак факела — столько топлива он вмещает (см. `COMBAT.fuelMax`). */
 const COMBAT_MAX_FUEL = 100;
 
@@ -83,12 +91,28 @@ export function readSave() {
   if (!raw) return null;
   try {
     const data = JSON.parse(raw);
-    if (!data || typeof data !== 'object') return null;
-    if (data.v !== SAVE_VERSION) return null;   // формат изменился — начинаем заново
-    return data;
+    return migrateSave(data);
   } catch (e) {
     return null;
   }
+}
+
+/**
+ * Починить старое сохранение.
+ *
+ * Место для будущих правок: когда набор полей поменяется, здесь будет
+ * написано, что делать со старым сейвом. Сейчас формат менялся один раз,
+ * но при загрузке проверяется и версия игры — по ней понятно, откуда сейв.
+ *
+ * @param {object} data прочитанное сохранение
+ * @returns {object|null} исправленное сохранение или null, если оно не подходит
+ */
+function migrateSave(data) {
+  if (!data || typeof data !== 'object') return null;
+  if (data.v === SAVE_VERSION) return data;
+  // самые старые сейвы номера формата не имели — набор полей тот же, принимаем
+  if (data.v === undefined && data.day !== undefined) return { ...data, v: SAVE_VERSION };
+  return null;   // формат изменился — начинаем заново
 }
 
 /**
@@ -99,7 +123,7 @@ export function readSave() {
  */
 export function writeSave(data) {
   if (!data || typeof data !== 'object') return false;
-  const payload = { ...data, v: SAVE_VERSION, at: Date.now() };
+  const payload = { ...data, v: SAVE_VERSION, ver: GAME_VERSION, at: Date.now() };
   let raw;
   try {
     raw = JSON.stringify(payload);
@@ -187,8 +211,7 @@ export function readSlot(i) {
   if (!raw) return null;
   try {
     const data = JSON.parse(raw);
-    if (!data || typeof data !== 'object' || data.v !== SAVE_VERSION) return null;
-    return data;
+    return migrateSave(data);
   } catch (e) {
     return null;
   }
@@ -204,7 +227,7 @@ export function readSlot(i) {
 export function writeSlot(i, data) {
   if (!Number.isInteger(i) || i < 1 || i > SLOT_COUNT) return false;
   if (!data || typeof data !== 'object') return false;
-  const payload = { ...data, v: SAVE_VERSION, at: Date.now() };
+  const payload = { ...data, v: SAVE_VERSION, ver: GAME_VERSION, at: Date.now() };
   let raw;
   try {
     raw = JSON.stringify(payload);

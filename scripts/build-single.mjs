@@ -22,6 +22,22 @@ if (js.includes('</script>')) {
 
 // вырезаем modulepreload, он больше не нужен
 html = html.replace(/<link\s+rel="modulepreload"[^>]*>/g, '');
+
+// шрифты — в тело файла: однофайловая игра должна работать без интернета
+// и без папки рядом (иначе шрифты просто не найдутся)
+const fontRe = /url\(['"]\.\/fonts\/([\w.-]+\.woff2)['"]\)/g;
+let fontIn = 0;
+html = html.replace(fontRe, (all, file) => {
+  const p = path.join(dist, 'fonts', file);
+  if (!fs.existsSync(p)) {
+    console.error('Нет шрифта: ' + p);
+    process.exit(1);
+  }
+  const b64 = fs.readFileSync(p).toString('base64');
+  fontIn++;
+  return 'url(data:font/woff2;base64,' + b64 + ')';
+});
+if (fontIn) console.log('шрифтов встроено: ' + fontIn);
 // встраиваем бандл
 // обычный script, а не module: module-скрипты Chromium блокирует на file://
 // ВАЖНО: замена через функцию — иначе `$&` и прочие спецсимволы внутри бандла
