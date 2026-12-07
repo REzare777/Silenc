@@ -6,7 +6,7 @@
 src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
 
 Подстановки вида ${имя} — живые значения, их трогать нельзя.
-Всего переводов: 952
+Всего переводов: 962
 
 "Русский"
   → "Russian"
@@ -33,7 +33,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "doors.barnExit (barn exit)"
 
 "Контекст игры не собран: не хватает — ${missing.join(', ')}"
-  → "Game context not assembled: missing — ${missing.join(', ')}"
+  → "Game context not assembled: missing — ${missing.join(", ")}"
 
 "Вы пали."
   → "You fell."
@@ -84,22 +84,22 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Resin and wick: torch refilled (${Math.round(combat.state.fuel)} out of ${100})."
 
 "Здесь заклинания не действуют."
-  → "Spells do not work here."
+  → "Spells won’t work here."
 
 "нужна поддержка WebGL — включите аппаратное ускорение в браузере"
   → "WebGL support is required — turn on hardware acceleration in your browser"
 
 "WebGL не поддерживается"
-  → "WebGL is not supported"
+  → "WebGL isn’t supported"
 
 "День ${data.day}, ${(data.season || 'spring') === 'spring' ? 'весна'⏎      : (data.season === 'summer' ? 'лето' : (data.season === 'autumn' ? 'осень' : 'зима'))}"
-  → "Day ${data.day}, ${(data.season || 'spring') === 'spring' ? 'spring'⏎      : (data.season === 'summer' ? 'summer' : (data.season === 'autumn' ? 'autumn' : 'winter'))}"
+  → "Day ${data.day}, ${(data.season || "spring") === "spring" ? "spring"⏎      : (data.season === "summer" ? "summer" : (data.season === "autumn" ? "autumn" : "winter"))}"
 
 "Игра сохранена."
   → "Game saved."
 
 "Не удалось сохранить игру."
-  → "Could not save the game."
+  → "Couldn’t save the game."
 
 "Сохранение не найдено или повреждено."
   → "Save not found or damaged."
@@ -108,7 +108,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Saved to slot ${index}."
 
 "Не удалось сохранить в слот."
-  → "Could not save to the slot."
+  → "Couldn’t save to the slot."
 
 "Захват мыши недоступен — осматривайтесь, зажав левую кнопку."
   → "Pointer lock unavailable — look around by holding the left mouse button."
@@ -123,7 +123,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Loaded. ${ctx.calendar.label()}."
 
 "Вы вернулись. ${ctx.calendar.label()}."
-  → "You are back. ${ctx.calendar.label()}."
+  → "You’re back. ${ctx.calendar.label()}."
 
 "Убрано в сумку."
   → "Put away in the bag."
@@ -216,7 +216,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "In the purse: ${coins} gold"
 
 "День ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} зол.${s.at ? ' · ' + fmt(s.at) : ''}"
-  → "Day ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} gold${s.at ? ' · ' + fmt(s.at) : ''}."
+  → "Day ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} gold${s.at ? " · " + fmt(s.at) : ""}."
 
 "пусто"
   → "empty"
@@ -240,13 +240,13 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Night"
 
 "· до смены ${m}:${String(sec).padStart(2, '0')}"
-  → "· until change ${m}:${String(sec).padStart(2, '0')}"
+  → "· until change ${m}:${String(sec).padStart(2, "0")}"
 
 "Пока никаких дел. Загляните к Хорту в трактир"
   → "No quests yet. Look in at Hort in the tavern"
 
 "или к Торну в кузню — там всегда найдётся работа."
-  → "or to Torn at the forge — there is always work there."
+  → "or to Torn at the forge — there’s always work there."
 
 "Награда:"
   → "Reward:"
@@ -303,7 +303,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "unknown"
 
 "Характеристики неизвестны: этого зверя вы ещё не встречали."
-  → "Unknown stats: you have not met this creature yet."
+  → "Unknown stats: you haven’t met this creature yet."
 
 "как узнать"
   → "how to learn"
@@ -315,7 +315,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Leave"
 
 "${st.total} ${plural(st.total, 'предмет', 'предмета', 'предметов')} · ${st.kinds} ${plural(st.kinds, 'вид', 'вида', 'видов')}"
-  → "${st.total} ${plural(st.total, 'item', 'items', 'items')} · ${st.kinds} ${plural(st.kinds, 'kind', 'kinds', 'kinds')}"
+  → "${st.total} ${plural(st.total, "item", "items", "items")} · ${st.kinds} ${plural(st.kinds, "kind", "kinds", "kinds")}"
 
 "В стаке: ${s.count} шт."
   → "In the stack: ${s.count}"
@@ -348,7 +348,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "in your browser. Timber-framed houses, a mill with a spiral stair,"
 
 "трактир «Уставший вепрь» с трактирщиком Хортом, кузня Торна, амбар с сеновалом,"
-  → "the Weary Boar tavern with its keeper Hort, Torn's forge, a barn with a hayloft,"
+  → "the Weary Boar tavern with its keeper Hort, Torn’s forge, a barn with a hayloft,"
 
 "колодец, пруд с причалом, ферма, пёс,"
   → "a well, a pond with a pier, a farm, a dog,"
@@ -492,7 +492,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "You may write only once. Whatever you write stays forever."
 
 "Например: не ходите к скале после заката"
-  → "For example: do not go to the cliff after sunset"
+  → "For example: don’t go to the cliff after sunset"
 
 "Отойти"
   → "Cancel"
@@ -630,7 +630,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Whispervale walks the village with the WASD keys and looks around with the mouse."
 
 "На телефоне сцена не видна, а управление неудобное — откройте игру на компьютере."
-  → "On a phone the scene is not visible and the controls are awkward — open the game on a computer."
+  → "On a phone the scene isn’t visible and the controls are awkward — open the game on a computer."
 
 "WASD — идти · мышь — смотреть · E — взаимодействовать · Esc — меню"
   → "WASD — walk · mouse — look · E — interact · Esc — menu"
@@ -669,13 +669,13 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Known 0 of 12"
 
 "Записи о не изученных породах продаёт Хорт"
-  → "Hort sells entries for creatures you have not met"
+  → "Hort sells entries for creatures you haven’t met"
 
 "Загрузка игры"
   → "Loading the game"
 
 "Автосохранение не затирает ручные слоты."
-  → "The autosave does not overwrite manual slots."
+  → "The autosave doesn’t overwrite manual slots."
 
 "Ошибка геометрии: нет материала «${key}»"
   → "Geometry error: no material «${key}»"
@@ -717,7 +717,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Salt"
 
 "Мешочек грубой серой соли. Дороже, чем кажется: без неё мясо до зимы не доживёт."
-  → "A pouch of coarse grey salt. Costlier than it looks: without it, meat will not last till winter."
+  → "A pouch of coarse grey salt. Costlier than it looks: without it, meat won’t last till winter."
 
 "Смола и фитиль"
   → "Resin and wick"
@@ -732,7 +732,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Torch"
 
 "Обожжённая палка, обмотанная просмолённой пенькой. Внизу это единственный круг света вокруг вас."
-  → "A charred stick wrapped in tarred hemp. Down below it is the only circle of light around you."
+  → "A charred stick wrapped in tarred hemp. Down below it’s the only circle of light around you."
 
 "Нажмите цифру слота пояса, где лежит факел, — он окажется в левой руке. F — зажечь или погасить."
   → "Press the belt slot number where the torch lies — it will come to your left hand. F — light or douse it."
@@ -831,7 +831,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Scatters into the air with a shake"
 
 "Серебристый порошок, который не липнет к ладони. Холодный и тихий."
-  → "Silvery powder that will not stick to your palm. Cold and quiet."
+  → "Silvery powder that won’t stick to your palm. Cold and quiet."
 
 "Змеиный яд"
   → "Snake venom"
@@ -858,16 +858,16 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Someone in the village will recognise it"
 
 "Кованый кругляш с грубой насечкой. Чей-то долг, который так и не вернули."
-  → "A forged disc with coarse notches. Someone's debt, never repaid."
+  → "A forged disc with coarse notches. Someone’s debt, never repaid."
 
 "Печать надзирателя"
-  → "Overseer's seal"
+  → "Overseer’s seal"
 
 "Печать мёртвого надзирателя"
   → "The seal of a dead overseer"
 
 "Сургучная печать с чужой подписью. Тот, кто её ставил, наверх больше не поднимется."
-  → "A wax seal with a stranger's signature. Whoever set it will not come back up."
+  → "A wax seal with a stranger’s signature. Whoever set it won’t come back up."
 
 "Клык орка"
   → "Orc tusk"
@@ -876,22 +876,22 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Hunting trophy"
 
 "Огромный клык со сколом. Орки носят такие на шее, чтобы враги не смеялись."
-  → "A huge chipped tusk. Orcs wear these round their necks so enemies do not laugh."
+  → "A huge chipped tusk. Orcs wear these round their necks so enemies can’t laugh."
 
 "Венец Гримма"
-  → "Grimm's crown"
+  → "Grimm’s crown"
 
 "Настоящая реликвия"
   → "A genuine relic"
 
 "Обруч из тёмного металла с семью зубцами. Наденете — поймёте зачем."
-  → "A hoop of dark metal with seven teeth. Wear it and you will understand why."
+  → "A hoop of dark metal with seven teeth. Wear it and you’ll understand why."
 
 "Хвост пещерной крысы"
   → "Cave rat tail"
 
 "Высушить, покрошить — и вот приманка"
-  → "Dry it, crumble it — and there is bait"
+  → "Dry it, crumble it — and there’s bait"
 
 "Жёсткий, как проволока. Его хозяйка жила в темноте и ела что придётся."
   → "Stiff as wire. Its owner lived in the dark and ate whatever came."
@@ -912,7 +912,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "It glows in the dark — until it dries out"
 
 "Гриб с бледно-голубой шляпкой. Светится ещё сутки после того, как его сорвали."
-  → "A mushroom with a pale blue cap. It keeps glowing for a day after it is picked."
+  → "A mushroom with a pale blue cap. It keeps glowing for a day after you pick it."
 
 "Крыло летучей мыши"
   → "Bat wing"
@@ -930,7 +930,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Scatter it in the air and someone will fall asleep"
 
 "Рыжий порошок в мешочке из паучьей нити. В доме не открывать."
-  → "Rusty powder in a pouch of spider silk. Do not open it indoors."
+  → "Rusty powder in a pouch of spider silk. Don’t open it indoors."
 
 "Осколок обсидиана"
   → "Obsidian shard"
@@ -1050,7 +1050,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Two-handed sword"
 
 "Двухметровая полоса стали. Чтобы замахнуться, нужно разбежаться."
-  → "A two-metre bar of steel. To swing it you have to run up."
+  → "A two-metre bar of steel. To swing it you’ve got to run up."
 
 "Самый высокий урон в игре — и самый долгий замах."
   → "The highest damage in the game — and the slowest swing."
@@ -1104,7 +1104,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Roach"
 
 "Самая обычная рыба, но в ухе всегда к месту."
-  → "The most ordinary fish there is, but it always makes good soup."
+  → "The commonest fish around, but it always makes good soup."
 
 "Окунь"
   → "Perch"
@@ -1230,7 +1230,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Your bag is full — you had to let the fish go back into the lake."
 
 "Поймана рыба: ${spec.name} — ${rar ? rar.label : ''}, ${f.fish.weight.toFixed(2)} кг"
-  → "Caught: ${spec.name} — ${rar ? rar.label : ''}, ${f.fish.weight.toFixed(2)} kg"
+  → "Caught: ${spec.name} — ${rar ? rar.label : ""}, ${f.fish.weight.toFixed(2)} kg"
 
 "Вы отошли слишком далеко — удочку утянуло под воду."
   → "You walked too far — the rod was pulled under."
@@ -1239,10 +1239,10 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "The fish slipped off the hook. Patience."
 
 "Эль, хлеб, сыр — цены я назначаю сам, не обессудь. А за улов дам сполна: в деревне рыба нарасхват. Свитки с заклинаниями — разговор особый."
-  → "Ale, bread, cheese — I set the prices myself, don't take offence. For your catch I'll pay in full: fish is in demand in the village. Scrolls with spells are a separate matter."
+  → "Ale, bread, cheese — I set the prices myself, don’t take offence. For your catch I’ll pay in full: fish is in demand in the village. Scrolls with spells are a separate matter."
 
 "Мне нужен металл, тебе — оружие. Сговоримся. Только с двуручником поосторожней: он и правда тяжёлый. Факел тоже найдётся — крепкий, туго обмотанный."
-  → "I need metal, you need a weapon. Let's talk. Just be careful with the two-handed sword: it really is heavy. A torch too, sturdy and tightly wound."
+  → "I need metal, you need a weapon. Let’s talk. Just be careful with the two-handed sword: it really is heavy. A torch too, sturdy and tightly wound."
 
 "Не хватает монет."
   → "Not enough coin."
@@ -1251,7 +1251,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Bought an entry on “${spec.name}” for ${price} gold."
 
 "Теперь она изучена."
-  → "Now it is known."
+  → "Now it’s known."
 
 "Продано: ${spec.name} за ${price} зол. В кошельке теперь ${ctx.stats.coins} зол."
   → "Sold: ${spec.name} for ${price} gold. Your purse now holds ${ctx.stats.coins} gold."
@@ -1299,13 +1299,13 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Living fire: the torch is lit."
 
 "Живой огонь: факела в руках нет, но минуту вокруг вас будет светло."
-  → "Living fire: no torch in your hands, but the way around you will be bright for a minute."
+  → "Living fire: no torch in your hands, but the way around you’ll be bright for a minute."
 
 "«${info.name}» пока не отзывается: ещё ${left.toFixed(0)} с."
-  → "“${info.name}” does not answer yet: ${left.toFixed(0)} s more."
+  → "“${info.name}” won’t answer yet: ${left.toFixed(0)} s more."
 
 "Мана кончилась — слово не звучит."
-  → "Out of mana — the word does not sound."
+  → "Out of mana — the word won’t sound."
 
 "Зал Врат"
   → "Gate Hall"
@@ -1317,7 +1317,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Bestiary entry: ${spec.name}"
 
 "Хорт записал, как берут такую породу: ${spec.desc || ''}"
-  → "Hort wrote down how to take such a beast: ${spec.desc || ''}"
+  → "Hort wrote down how to take such a beast: ${spec.desc || ""}"
 
 "Новая порода в зверинце: ${spec.name}."
   → "New entry in the bestiary: ${spec.name}."
@@ -1350,7 +1350,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Day ${state.day}, ${seasonName().toLowerCase()}"
 
 "В руках нет факела. Возьмите его с пояса — клавиша R."
-  → "You have no torch in hand. Take it from your belt — press R."
+  → "No torch in your hand. Take it from your belt — press R."
 
 "Факел потушен. В темноте тени подбираются ближе."
   → "The torch is out. In the dark the shadows come closer."
@@ -1374,7 +1374,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "The Gate seal holds it. Deal with the guards first."
 
 "Маны не хватило — вспышка не вышла."
-  → "Not enough mana — the flash did not come."
+  → "Not enough mana — the flash never came."
 
 "Топлива в факеле не хватило."
   → "Not enough fuel in the torch."
@@ -1388,9 +1388,6 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
 "Взять факел — R"
   → "Take torch — R"
 
-"Зажечь факел — F"
-  → "Light torch — F"
-
 "Факел пуст — нужен огонь"
   → "Torch is empty — fire is needed"
 
@@ -1399,6 +1396,27 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
 
 "Ударить факелом — ЛКМ"
   → "Strike with torch — LMB"
+
+"Зажечь факел — F · звери держатся в 3 м"
+  → "Light torch — F · beasts keep at 3 m"
+
+"Ударить факелом — ЛКМ · оружия нет"
+  → "Strike with torch — LMB · no weapon"
+
+"Внизу звери."
+  → "Beasts below."
+
+"Зажгите факел (F): с горящим факелом звери держатся в трёх метрах."
+  → "Light the torch (F): with it burning, the beasts keep three metres off."
+
+"А бить — клинком: у Торна есть кинжал за 25 зол."
+  → "And to fight — take a blade: Torn has a dagger for 25 gold."
+
+"Факел гасит стойкость, но здоровья не снимает. Нужен клинок: у Торна есть кинжал за 25 зол."
+  → "A torch takes the fight out of them, but it won’t draw blood. You need a blade: Torn has a dagger for 25 gold."
+
+"Факел погас. Теперь звери подойдут вплотную: залейте смолу или найдите огонь."
+  → "Your torch is out. Now the beasts will come right up to you: top up the resin or find a fire."
 
 "Легко"
   → "Easy"
@@ -1494,7 +1512,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "The blow itself is weak, but it leaves an acidic puddle behind: it drains"
 
 "здоровье, пока вы в ней стоите. Не стойте в луже и не зажимайте"
-  → "your health while you stand in it. Do not stand in the puddle and do not corner"
+  → "your health while you stand in it. Don’t stand in the puddle and don’t corner"
 
 "зверя в углу."
   → "the beast."
@@ -1527,7 +1545,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "The lowest breed: knee-high. The bite is short and vicious, but"
 
 "до того, кто ходит быстро, ей не дотянуться."
-  → "it cannot reach anyone who moves fast."
+  → "it can’t reach anyone who moves fast."
 
 "Синий слизень"
   → "Blue slime"
@@ -1539,10 +1557,10 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "twice as hard as the green slime and leaves an acidic puddle behind."
 
 "Это уже не мелочь: двух-трёх ударов мало. Держите круг и не"
-  → "This is no longer a critter: two or three blows will not do. Keep circling it and do not"
+  → "No longer a critter: two or three blows won’t do. Keep circling it and don’t"
 
 "давайте ему отступить — он медленный, и это его слабость."
-  → "let it retreat — it is slow, and that is its weakness."
+  → "let it retreat — it’s slow, and that’s its weakness."
 
 "Красный слизень"
   → "Red slime"
@@ -1557,7 +1575,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Tough and poisonous — brandy takes a long time to douse it. Take it down first and"
 
 "не стойте в луже: после двух ударов он оставляет её даже в углу."
-  → "do not stand in the puddle: after two blows it leaves one even in a corner."
+  → "don’t stand in the puddle: after two blows it leaves one even in a corner."
 
 "Каменный голем"
   → "Stone golem"
@@ -1572,7 +1590,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "heavily, and its resilience is like armour."
 
 "Медленный — успеете отойти и ударить в спину. Броня съедает пятую"
-  → "Slow — you have time to step away and strike its back. Armour eats a fifth of"
+  → "Slow — you’ve time to step away and strike its back. Armour eats a fifth of"
 
 "часть урона, поэтому бейте длинным или двуручным мечом, а не"
   → "the damage, so use a longsword or a two-handed sword, not a"
@@ -1587,13 +1605,13 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "A tall dark shape in a hood, and beneath it mist instead of legs."
 
 "Идёт сквозь камни, и факел его не удерживает: он идёт прямо на свет."
-  → "It walks through stone, and a torch does not hold it back: it walks straight at the light."
+  → "It walks through stone, and no torch holds it back: it walks straight at the light."
 
 "Теперь он живучий, как каменный голем, и самый быстрый из обычных."
-  → "Now it is as tough as a stone golem, and the fastest of the common breeds."
+  → "Now it’s as tough as a stone golem, and the fastest of the common breeds."
 
 "Факел не поможет — бейте тяжелее и сразу отходите: сквозь камни он достанет где угодно."
-  → "A torch will not help — strike harder and step away at once: through stone it will reach you anywhere."
+  → "A torch won’t help — strike harder and step away at once: through stone it’ll reach you anywhere."
 
 "Гоблин-страж"
   → "Goblin guard"
@@ -1602,7 +1620,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "In chainmail, with a short sword and a broad shield. It stands"
 
 "у Врат и держит строй: пока в зале живы звери, печать не рухнет."
-  → "at the Gates and holds the line: while beasts live in the hall, the seal will not fall."
+  → "at the Gates and holds the line: while beasts live in the hall, the seal won’t fall."
 
 "Щит отбивает треть ударов, броня съедает ещё пятую часть. Бейте"
   → "The shield turns aside every third blow and the armour eats a fifth more. Strike"
@@ -1626,7 +1644,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "the roar calls goblins and pushes you back. Knock him off his feet and strike"
 
 "спину: за два круга он не прикончит, но доведёт."
-  → "his back: in two rounds he will not finish you, but he will wear you down."
+  → "his back: in two rounds he won’t finish you, but he will wear you down."
 
 "Входной зал"
   → "Entry Hall"
@@ -1644,10 +1662,10 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Pick up loot (${left.length})"
 
 "Добыча: ${names.join(', ')}. Осталось в мешке: ${left.length}."
-  → "Loot: ${names.join(', ')}. Left in the bag: ${left.length}."
+  → "Loot: ${names.join(", ")}. Left in the bag: ${left.length}."
 
 "Добыча: ${names.join(', ')}."
-  → "Loot: ${names.join(', ')}."
+  → "Loot: ${names.join(", ")}."
 
 "${m.spec.name} — последнее, что вы увидели. Тьма сомкнулась."
   → "${m.spec.name} — the last thing you saw. Darkness closed in."
@@ -1674,7 +1692,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "a stench drifts from there, and you can hear something stirring."
 
 "Печать шахты лопнула. Вниз, по каменной лестнице, — там"
-  → "The shaft seal burst. Down the stone stair — it is"
+  → "The shaft seal burst. Down the stone stair — it’s"
 
 "холоднее, и слышно чьё-то дыхание."
   → "colder down there, and you can hear someone breathing."
@@ -1692,7 +1710,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "The seal holds the way: {n}"
 
 "Печать не спадёт, пока в зале остаются враги: ${left}."
-  → "The seal will not fade while enemies remain in the hall: ${left}."
+  → "The seal won’t fade while enemies remain in the hall: ${left}."
 
 "Печать слабеет…"
   → "The seal is weakening…"
@@ -1707,7 +1725,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Trade"
 
 "Заходи, гость, грейся. Эль в кружке, огонь в очаге, а на цены лучше не смотри — крепче спать будешь. С чем пожаловал?"
-  → "Come in, guest, warm yourself. Ale in a mug, fire in the hearth — and don't look at the prices, you'll sleep all the better. What brings you?"
+  → "Come in, guest, warm yourself. Ale in a mug, fire in the hearth — and don’t look at the prices, you’ll sleep all the better. What brings you?"
 
 "Чем угощаешь?"
   → "What do you serve?"
@@ -1719,7 +1737,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "What is your name?"
 
 "Хорт. Третий год за этой стойкой. Раньше ковал, да надоело глотать дым у горна. Тут теплее, и народу побольше."
-  → "Hort. Third year behind this counter. I used to forge, but I got tired of swallowing forge smoke. It is warmer here, and there are more people."
+  → "Hort. Third year behind this counter. I used to forge, but I got tired of swallowing forge smoke. It’s warmer here, and more people come by."
 
 "Кто сюда заходит?"
   → "Who comes here?"
@@ -1731,13 +1749,13 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Why is it so dark in here?"
 
 "Окна завешены, свечи берегу. Столу свет ни к чему, а тем, кто бродит за стенами, незачем знать, что тут кто-то есть."
-  → "The windows are curtained and I save my candles. The table needs no light, and those who wander beyond the walls need not know that anyone is here."
+  → "The windows are curtained and I save my candles. The table needs no light, and those who wander beyond the walls needn’t know that anyone is here."
 
 "А ночью ты здесь?"
   → "Are you here at night?"
 
 "Нет. На закате ухожу домой, на другой конец деревни, — там ждут жена и очень сердитая курица. Ночью трактир закрыт: свечи погашены, наливать нечем. А переночевать — пожалуйста: комнаты наверху пустые, лезь, если нужно."
-  → "No. At sunset I go home, to the other end of the village — my wife and a very angry hen are waiting there. At night the tavern is closed: the candles are out and there is nothing to pour. But do stay the night if you like: the rooms upstairs are empty, climb up if you need to."
+  → "No. At sunset I go home, to the other end of the village — my wife and a very angry hen are waiting there. At night the tavern is closed: the candles are out, nothing to pour. But stay the night if you like: the rooms upstairs are empty, climb up if you need to."
 
 "Можно у тебя переночевать?"
   → "Can I stay the night?"
@@ -1749,7 +1767,13 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Who plays the lute?"
 
 "Я, когда пусто. Играю скверно, но слушатели не жалуются — их попросту нет."
-  → "Me, when it is empty. I play badly, but no listener complains — there simply are none."
+  → "Me, when it’s empty. I play badly, but no listener complains — there simply aren’t any."
+
+"Как спуститься в подземелье?"
+  → "How do I get down into the dungeon?"
+
+"Спускайся с клинком. Факел — дело другое: он зверей только отпугивает, стойкость гасит, а крови не проливает. У Торна за 25 зол. есть кинжал — дешёвый, но звери от него не живущие. И внизу не торопись: первые секунды тебя никто не видит."
+  → "Go down with a blade. The torch is another matter: it only frightens the beasts, takes the fight out of them, and spills no blood. Torn has a dagger for 25 gold — cheap, but the beasts don’t last against it. And don’t hurry down there: for the first seconds, nobody sees you."
 
 "Покажи товар"
   → "Show me your wares"
@@ -1764,13 +1788,13 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "blacksmith"
 
 "Ну? Опять с пустыми руками? У меня сталь, у тебя пустая сумка. Чего надо?"
-  → "Well? Empty-handed again? I have steel, you have an empty bag. What do you need?"
+  → "Well? Empty-handed again? I’ve steel, you’ve an empty bag. What do you need?"
 
 "Что продаёшь?"
   → "What do you sell?"
 
 "Клинки, топоры, луки, жезлы. На каждом моё клеймо — клинок поперёк горизонта. Задорого не продаю, но и задёшево не отдам: сталь не из дерева."
-  → "Blades, axes, bows, staves. Each carries my mark — a blade across the horizon. I do not sell dear, but I do not sell cheap either: steel is not made of wood."
+  → "Blades, axes, bows, staves. Each carries my mark — a blade across the horizon. I won’t sell dear, but I won’t sell cheap either: steel isn’t made of wood."
 
 "Кто ты такой?"
   → "Who are you?"
@@ -1785,19 +1809,25 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Hard, but you get used to it. Your hands remember while your head rests. And once the hammer starts to sing you forget both bread and weather."
 
 "А борода не мешает?"
-  → "Is that beard not in the way?"
+  → "Does that beard ever get in the way?"
 
 "Мешала бы — сбрил бы. Пока в горн не лезет, пусть растёт. Заказчикам нравится: говорят, с бородой кузнец солиднее."
-  → "If it did, I would shave it. While it does not get near the forge, let it grow. Customers like it — they say a blacksmith with a beard looks sturdier."
+  → "It would — I’d shave it. It never gets near the forge, so let it grow. Customers like it: they say a bearded blacksmith looks sturdier."
 
 "Что такое смола и фитиль?"
   → "What is resin, and what is a wick?"
 
 "Смола — сосновая живица, вываренная до черноты. Фитиль — пенька. Вместе они держат огонь на факеле там, внизу, где огня больше взять негде. И сам факел у меня тоже есть: без него в подземелье не пройдёшь, там темно, как в могиле."
-  → "Resin is pine sap boiled down until it is black. Wick is hemp. Together they hold a flame on a torch down there, where there is no other fire to be had. And I have torches too: without one you will not get through the dungeon — it is dark as the grave."
+  → "Resin is pine sap boiled down until it’s black. Wick is hemp. Together they hold a flame on a torch down there, where no other fire can be had. And I have torches too: without one you won’t get through the dungeon — it’s dark as the grave."
+
+"Что взять в подземелье?"
+  → "What should I take into the dungeon?"
+
+"Кинжал за двадцать пять зол. и факел. Клинок рубит, факел отпугивает: без клинка внизу не воюют, только пятишься. И держи дистанцию — зверь ближе метра не подходит, зато дотягивается через два шага."
+  → "A dagger for twenty-five gold and a torch. The blade cuts, the torch frightens: without a blade you won’t fight down there, you’ll only back away. And keep your distance — a beast won’t come within a metre, but it reaches two strides."
 
 "Признайся, привираешь ведь, что оружие у тебя лучшее?"
-  → "Admit it — you brag that your weapons are the best?"
+  → "Admit it — you brag your weapons are the best?"
 
 "Привираю. Но самую малость. Мои клинки и через десять лет точат, а гвозди пусть другие куют. Спроси у тех, кто в стали понимает."
   → "I do. But only just. My blades stay sharp for ten years, while nails are for others to forge. Ask those who understand steel."
@@ -1812,16 +1842,16 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Goblins are coming up from below: they drag stores out of the cellar and gnaw at the loaves."
 
 "Пока их не перебьёте, в трактире никто спокойно не уснёт."
-  → "Until they are killed off, nobody will sleep easy in the tavern."
+  → "Until they’re killed off, nobody will sleep easy in the tavern."
 
 "Слышишь? Опять снизу скребутся. Уложи шестерых — остальные сами"
   → "Hear that? Scratching again from below. Put down six of them and the rest will scatter"
 
 "разбегутся. А я в долгу не останусь: кое-что для тебя припас."
-  → "on their own. And I will not be in your debt: I have set something aside for you."
+  → "on their own. And I won’t be in your debt: I’ve set something aside for you."
 
-"И факел не забудь — внизу темно, хоть глаз выколи."
-  → "And do not forget the torch — it is pitch dark down there."
+"И факел не забудь — внизу темно, хоть глаз выколи. А клинок возьми: у Торна есть кинжал за 25 зол."
+  → "And don’t forget the torch — it’s pitch dark down there. And take a blade: Torn has a dagger for 25 gold."
 
 "Убить гоблинов"
   → "Kill the goblins"
@@ -1866,13 +1896,13 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Hort has heard: in the deepest part of the cave, behind the Gates, something is knocking."
 
 "Нужно дойти до зала Врат и увидеть всё своими глазами."
-  → "You have to reach the Gate Hall and see it for yourself."
+  → "You’ve got to reach the Gate Hall and see it for yourself."
 
 "Уже третью ночь мне снится стук. Ты ведь вглубь собираешься? Дойди до"
-  → "For three nights now I dream of knocking. You are going deeper, are you not? Get to the"
+  → "For three nights now I dream of knocking. You’re going deeper, aren’t you? Get to the"
 
 "Врат, где самоцвет, и вернись живым. А я научу тебя слову, которым"
-  → "Gates, where the gemstone lies, and come back alive. And I will teach you the word with which"
+  → "Gates, where the gemstone lies, and come back alive. And I’ll teach you the word with which"
 
 "травницы раны затягивают."
   → "herbalists close wounds."
@@ -1884,19 +1914,19 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Hort listens to your story and nods slowly:"
 
 "«Значит, не почудилось». Лечебное слово теперь ваше."
-  → "“So it was not your imagination.” The healing word is yours now."
+  → "“So it wasn’t your imagination.” The healing word is yours now."
 
 "Голем держится на камне в груди. Торн вковывает такие камни"
   → "A golem is held together by the stone in its chest. Torn forges such stones"
 
 "в клинки — оттого они и звенят, и не тупятся."
-  → "into blades — that is why they ring and do not dull."
+  → "into blades — that’s why they ring and never dull."
 
 "Принеси ядро каменного голема. Одно. Не два — одно. Из таких"
   → "Bring me the core of a stone golem. One. Not two — one. From a stone like"
 
 "камней я кую сердце клинка, и клинок поёт. Заплачу честно, а то, что выкую,"
-  → "this I forge the heart of a blade, and the blade sings. I will pay honestly, and what you forge"
+  → "this I forge the heart of a blade, and the blade sings. I’ll pay honestly, and what you forge"
 
 "тебе всю жизнь прослужит."
   → "will serve you all your life."
@@ -1911,19 +1941,19 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "forge. An hour later he lays an axe on the table: “Here. Keep the edge.”"
 
 "Голова вожака"
-  → "The Leader's Head"
+  → "The Leader’s Head"
 
 "Торну нужен самый прочный клинок, а такой куют только из"
-  → "Torn needs the toughest blade there is, and such a blade is forged only from"
+  → "Torn needs the toughest blade going, and such a blade is forged only from"
 
 "стали орка-владыки. Придётся спуститься к Гримму — и вернуться живым."
-  → "an orc overlord's steel. You will have to go down to Grimm — and come back alive."
+  → "an orc overlord’s steel. You’ll have to go down to Grimm — and come back alive."
 
 "Ты уже знаешь, кто там внизу. Орк-владыка. Из его стали я"
   → "You already know who is down there. An orc overlord. From his steel I"
 
 "выкую двуручник — да только сталь эту он добром не отдаст."
-  → "will forge a two-handed sword — though he will not give up that steel for nothing."
+  → "’ll forge a two-handed sword — though he won’t give up that steel for nothing."
 
 "Убей его — и двуручник твой."
   → "Kill him and the two-handed sword is yours."
@@ -1935,7 +1965,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Torn silently roars up the forge, and an hour later lays a two-handed sword on the table:"
 
 "«Держи. И не махай впустую»."
-  → "“Here. And do not swing at nothing.”"
+  → "“Here. And don’t swing at nothing.”"
 
 "${n} из ${obj.count}"
   → "${n} of ${obj.count}"
@@ -1944,10 +1974,10 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "New quest: “${quest.title}”."
 
 "Дело ещё не закончено."
-  → "The quest is not finished yet."
+  → "The quest isn’t finished yet."
 
 "Сумка полна — награда не помещается: ${spec.name}."
-  → "Your bag is full — the reward does not fit: ${spec.name}."
+  → "Your bag is full — the reward won’t fit: ${spec.name}."
 
 "${r.coins} зол."
   → "${r.coins} gold"
@@ -1956,7 +1986,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Quest handed in: “${quest.title}”."
 
 "Награда: ${gain.join(' и ')}."
-  → "Reward: ${gain.join(' and ')}."
+  → "Reward: ${gain.join(" and ")}."
 
 "Цель выполнена: ${o.label}. Вернитесь к заказчику."
   → "Goal complete: ${o.label}. Return to the giver."
@@ -1998,10 +2028,16 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "About the quest: “${quest.title}”"
 
 "${lines}. Как управишься — приходи, я подожду."
-  → "${lines}. When you have sorted it, come by — I will wait."
+  → "${lines}. When you’ve sorted it, come by — I’ll wait."
 
-"Пятый ярус — зал Врат. Здесь холоднее, и из глубины тянет чьим-то дыханием."
-  → "The fifth level — the Gate Hall. It is colder here, and someone's breathing drifts up from the deep."
+"Пятый ярус — зал Врат. Здесь холоднее, и из глубины тянет чьим-то дыханием. Позади портал вверх, на четвёртый ярус."
+  → "The fifth level — the Gate Hall. It’s colder here, and someone’s breathing drifts up from the deep. Behind you a portal leads up, to the fourth level."
+
+"Подняться на четвёртый ярус"
+  → "Climb to the fourth level"
+
+"Наверх, на четвёртый ярус — склеп големов. Там пахнет железом и сыростью."
+  → "Up, to the fourth level — the Golem Crypt. It smells of iron and damp there."
 
 "Подземелье. Холодный свет кристаллов и мёртвая тишина. Вглубь ведёт лестница в шахте."
   → "The dungeon. Cold crystal light and dead silence. A stair in the shaft leads deeper."
@@ -2016,7 +2052,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "The barn. It smells of hay and grain."
 
 "Вы вернулись в деревню."
-  → "You are back in the village."
+  → "You’re back in the village."
 
 "Подземелье."
   → "The dungeon."
@@ -2088,7 +2124,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Look at the hay"
 
 "Сено сухое, душистое. Зимой коровы голодать не будут."
-  → "The hay is dry and fragrant. The cows will not go hungry this winter."
+  → "The hay is dry and fragrant. The cows won’t go hungry this winter."
 
 "Осмотреть верстак"
   → "Look at the workbench"
@@ -2136,7 +2172,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Go outside"
 
 "Вы выходите на задний двор трактира. За забором — тропа к мельнице."
-  → "You step into the tavern's back yard. Beyond the fence — a path to the mill."
+  → "You step into the tavern’s back yard. Beyond the fence — a path to the mill."
 
 "Выйти из дома"
   → "Leave the house"
@@ -2181,7 +2217,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "The Crystal Hall. Cold light and silence once more."
 
 "Кристаллы растут прямо из камня, ладонь от них стынет. В долине таких не сыщешь."
-  → "Crystals grow straight out of the rock; your palm goes numb near them. You will not find such in the valley."
+  → "Crystals grow straight out of the rock; your palm goes numb near them. You won’t find such in the valley."
 
 "Врата в глубине: огромный синий самоцвет, внутри которого будто клубится туман."
   → "The Gates in the deep: a huge blue gemstone with mist seeming to swirl inside."
@@ -2193,7 +2229,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "A blue-grey mist creeps along the floor. Sounds die here, as if the cave were listening."
 
 "Знаки на стене светятся синим. Их не высекли — нарисовали чем-то жидким."
-  → "Signs on the wall glow blue. They were not carved — they were painted with something liquid."
+  → "Signs on the wall glow blue. They weren’t carved — they were painted with something liquid."
 
 "Самоцвет лежит в пыли, будто его положили только что. Рядом никого."
   → "The gemstone lies in the dust as if just placed there. No one is near it."
@@ -2277,7 +2313,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Click the ground — the dog will go there."
 
 "Пёс сел и не сводит с вас глаз."
-  → "The dog sat and did not take its eyes off you."
+  → "The dog sat and never took its eyes off you."
 
 "Пёс трусцой бежит следом."
   → "The dog trots after you."
@@ -2319,7 +2355,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "House by the far pond: you can hear the water sloshing."
 
 "Ваш дом у опушки: пока пустой — ни мебели, ни постели, переночевать придётся в трактире. Слева тропа уходит к скале — там, под камнем, что-то дышит."
-  → "Your house at the forest edge: still empty — no furniture, no bed, you will have to spend the night in the tavern. To the left a path leads to the cliff — under the stone there, something breathes."
+  → "Your house at the forest edge: still empty — no furniture, no bed, you’ll have to spend the night in the tavern. To the left a path leads to the cliff — under the stone there, something breathes."
 
 "Дом у мельницы: слышно, как скрипят жернова."
   → "House by the mill: you can hear the millstones grinding."
@@ -2412,7 +2448,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Enter the house"
 
 "Заперто. Хозяева гостей не жалуют."
-  → "Locked. The owners are not fond of visitors."
+  → "Locked. The owners aren’t fond of visitors."
 
 "Заперто: хозяева спят. Приходите утром или днём."
   → "Locked: the owners are asleep. Come in the morning or daytime."
@@ -2508,13 +2544,13 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Look at the shelter"
 
 "Под навесом сухо и тепло: здесь овцы ждут дождя и ночуют."
-  → "It is dry and warm under the shelter: the sheep wait out the rain here."
+  → "It’s dry and warm under the shelter: the sheep wait out the rain here."
 
 "Осмотреть курятник"
   → "Look at the henhouse"
 
 "В курятнике тепло и темно. Куры вполне довольны жизнью."
-  → "It is warm and dim in the henhouse. The hens are quite content with life."
+  → "It’s warm and dim in the henhouse. The hens are quite content with life."
 
 "Осмотреть пень"
   → "Look at the stump"
@@ -2618,26 +2654,26 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
 "Входная падь"
   → "Entry Chasm"
 
-"Первый ярус. Тесная каменная падь: гоблины с тесаком и пауки в потолке."
-  → "The first level. A narrow stone chasm: goblins with cleavers and spiders in the ceiling."
+"Первый ярус — входная падь. Тесная каменная падь: гоблины с тесаком и пауки в потолке. Лестница у входа ведёт на поверхность."
+  → "The first level — the entry chasm. A narrow stone chasm: goblins with cleavers and spiders in the ceiling. The stair by the entrance leads to the surface."
 
 "Костяной зал"
   → "Bone Hall"
 
-"Второй ярус. По стенам — старые кости: гоблины-лучники держат проход, из-под камня ползут змеи."
-  → "The second level. Old bones line the walls: goblin archers hold the passage, snakes crawl out from under the stones."
+"Второй ярус — костяной зал. По стенам — старые кости: гоблины-лучники держат проход, из-под камня ползут змеи. Наверху лестница на первый ярус."
+  → "The second level — the bone hall. Old bones line the walls: goblin archers hold the passage, snakes crawl out from under the stones. The stair above leads to the first level."
 
 "Слизевой зал"
   → "Slime Hall"
 
-"Третий ярус. Пол вязкий от слизи: синие и красные слизни ползут от стен к стенам."
-  → "The third level. The floor is sticky with slime: blue and red slimes crawl from wall to wall."
+"Третий ярус — слизевой зал. Пол вязкий от слизи: синие и красные слизни ползут от стен к стенам. Наверху лестница на второй ярус."
+  → "The third level — the slime hall. The floor is sticky with slime: blue and red slimes crawl from wall to wall. The stair above leads to the second level."
 
 "Склеп големов"
   → "Golem Crypt"
 
-"Четвёртый ярус. Каменные големи и призраки: факел их не удерживает."
-  → "The fourth level. Stone golems and ghosts: a torch will not hold them back."
+"Четвёртый ярус — склеп големов. Каменные големи и призраки: факел их не удерживает. Наверху лестница на третий ярус."
+  → "The fourth level — the golem crypt. Stone golems and ghosts: no torch holds them back. The stair above leads to the third level."
 
 "Печать спуска (ярус ${def.num})"
   → "Descent seal (level ${def.num})"
@@ -2664,34 +2700,34 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "A dark circle stains the floor: blood, or perhaps resin."
 
 "Дом трактирщика Хорта"
-  → "Hort the tavern keeper's house"
+  → "Hort the tavern keeper’s house"
 
 "Дом вдовы Марты"
-  → "Widow Marta's house"
+  → "Widow Marta’s house"
 
 "Дом красильщика"
-  → "The dyer's house"
+  → "The dyer’s house"
 
 "Дом старого Якова"
-  → "Old Yakov's house"
+  → "Old Yakov’s house"
 
 "Дом малышки Ани"
-  → "Little Anya's house"
+  → "Little Anya’s house"
 
 "Дом братьев-охотников"
-  → "The hunter brothers' house"
+  → "The hunter brothers’ house"
 
 "Дом прачки Веры"
-  → "Vera the washerwoman's house"
+  → "Vera the washerwoman’s house"
 
 "Дом старосты"
-  → "The elder's house"
+  → "The elder’s house"
 
 "Дом писаря Олега"
-  → "Oleg the scribe's house"
+  → "Oleg the scribe’s house"
 
 "Дом хранительницы"
-  → "The keeper's house"
+  → "The keeper’s house"
 
 "Ваш дом у опушки"
   → "Your house at the forest edge"
@@ -2718,7 +2754,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "On the wall — chisels, saws and drill bits, each in its place."
 
 "Мешки с зерном, бочки, а в углу — снопы прошлогодней ржи."
-  → "Sacks of grain, barrels, and in the corner — sheaves of last year's rye."
+  → "Sacks of grain, barrels, and in the corner — sheaves of last year’s rye."
 
 "Сухие травы висят под потолком пучками. Пахнет сеном и жареным луком."
   → "Dry herbs hang in bunches under the ceiling. It smells of hay and fried onions."
@@ -2760,7 +2796,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Quiet. It smells of wax and dried herbs."
 
 "Дом пустой: только кровать у стены и пыль на полу. Жильё придётся обустроить самому."
-  → "The house is empty: only a bed against the wall and dust on the floor. You will have to furnish it yourself."
+  → "The house is empty: only a bed against the wall and dust on the floor. You’ll have to furnish it yourself."
 
 "Кровать грубо сколочена, но спать на ней можно. Одеяло пахнет пылью."
   → "The bed is roughly boarded, but you can sleep on it. The blanket smells of dust."
@@ -2769,7 +2805,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "In the chest — dried herbs, cord, a scrap of a letter and half a candle."
 
 "Сундук не заперт: ценного в нём нет, только хозяйские запасы."
-  → "The chest is not locked: there is nothing valuable in it, only household stores."
+  → "The chest isn’t locked: nothing valuable in it, only household stores."
 
 "Ткацкий станок остался от прежней хозяйки. Нити до сих пор натянуты — те самые, что она оставила."
   → "The loom remains from the former mistress. The threads are still strung — the very ones she left."
@@ -2787,7 +2823,7 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
   → "Right under the roof — old chests, cobwebs and a broken spinning wheel."
 
 "Пахнет пылью и старыми вещами. Сюда давно никто не заходил."
-  → "It smells of dust and old things. Nobody has been here for years."
+  → "It smells of dust and old things. Nobody’s been here for years."
 
 "Осмотреть алтарь"
   → "Look at the altar"
@@ -2795,17 +2831,11 @@ src/i18n/en-ui.js, en-items.js, en-bestiary.js, en-story.js.
 "Осмотреть курильницу"
   → "Look at the censer"
 
-"Подняться в склеп големов"
-  → "Climb to the Golem Crypt"
-
-"Наверх, к склепу големов — это четвёртый ярус. Там пахнет железом и сыростью."
-  → "Up, to the Golem Crypt — the fourth tier. It smells of iron and damp there."
-
 "Подняться в кристальный зал"
   → "Climb to the Crystal Hall"
 
 "Зал Врат — пятый, последний ярус. Здесь холоднее, и из глубины тянет чьим-то дыханием."
-  → "The Gates Hall — the fifth and last tier. It is colder here, and someone’s breath drifts up from the depths."
+  → "The Gates Hall — the fifth and last tier. It’s colder here, and someone’s breath drifts up from the depths."
 
 "Осмотреть печь"
   → "Look at the stove"

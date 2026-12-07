@@ -68,6 +68,9 @@ export function createCombat(ctx) {
     inLight: 0,           // 0..1 — насколько близко игрок к огню
     threat: 0,            // 0..1 — близость тени (для слоя угрозы)
     hits: 0,
+    /** Говорили ли уже, что без оружия факел зверей не убивает. */
+    advisedWeapon: false,
+    advisedStrike: false,
   };
 
   /** Бранд в руках. */
@@ -167,6 +170,19 @@ export function createCombat(ctx) {
         brand.setLit(false);
       }
       if (ctx.systems.monsters) ctx.systems.monsters.spawn();
+      // подсказка новичку: сначала огонь, потом клинок
+      const loadout = ctx.systems.loadout;
+      if (!state.advisedWeapon && loadout) {
+        const needFire = loadout.ownsTorch() && !state.lit;
+        const needBlade = !loadout.armed;
+        if (needFire || needBlade) {
+          state.advisedWeapon = true;
+          const parts = [];
+          if (needFire) parts.push('Зажгите факел (F): с горящим факелом звери держатся в трёх метрах.');
+          if (needBlade) parts.push('А бить — клинком: у Торна есть кинжал за 25 зол.');
+          if (ctx.ui) ctx.ui.toast('Внизу звери. ' + parts.join(' '), 6000);
+        }
+      }
     } else {
       state.threat = 0;
     }
@@ -219,7 +235,17 @@ export function createCombat(ctx) {
       if (hit) ctx.ambience.hitBrand();
       else ctx.ambience.hitStone();
     }
-    if (hit) state.hits++;
+    if (hit) {
+      state.hits++;
+      // бранд гасит стойкость, но не отнимает здоровья: об этом надо сказать
+      const loadout = ctx.systems.loadout;
+      if (loadout && !loadout.armed && !state.advisedStrike) {
+        state.advisedStrike = true;
+        if (ctx.ui) {
+          ctx.ui.toast('Факел гасит стойкость, но здоровья не снимает. Нужен клинок: у Торна есть кинжал за 25 зол.', 4600);
+        }
+      }
+    }
     return hit;
   }
 
@@ -450,7 +476,7 @@ export function createCombat(ctx) {
         state.lit = false;
         brand.setLit(false);
         if (ctx.ambience) ctx.ambience.torchOut();
-        if (ctx.ui) ctx.ui.toast('Факел погас. Нужен огонь.', 2400);
+        if (ctx.ui) ctx.ui.toast('Факел погас. Теперь звери подойдут вплотную: залейте смолу или найдите огонь.', 3200);
       }
     }
 
@@ -530,10 +556,12 @@ export function createCombat(ctx) {
     if (!state.torchEquipped) return 'Взять факел — R';
     if (state.lighting > 0) return 'Факел разгорается…';
     if (!state.lit) {
-      return state.fuel > 0 ? 'Зажечь факел — F' : 'Факел пуст — нужен огонь';
+      return state.fuel > 0 ? 'Зажечь факел — F · звери держатся в 3 м' : 'Факел пуст — нужен огонь';
     }
     const pct = Math.round(state.fuel / COMBAT.fuelMax * 100);
     if (pct < 15) return `Горит: ${pct} % — топливо на исходе`;
+    const loadout = ctx.systems.loadout;
+    if (loadout && !loadout.armed) return 'Ударить факелом — ЛКМ · оружия нет';
     return 'Ударить факелом — ЛКМ';
   }
 

@@ -37,6 +37,14 @@ export class Player {
     this.boxes = [];
     this.circles = [];
     this.dynamicCircles = [];
+    /**
+     * Звери: круги, от которых игрока отталкивает.
+     *
+     * Раньше монстр не был препятствием для игрока: можно было вплотную
+     * войти в зверя (оставалось 0,1–0,2 м), и укус доставал уже изнутри.
+     * Теперь зверь — твёрдое препятствие: игрок держится от него на метр.
+     */
+    this.keepOff = [];
     this.platforms = [];      // ступени, крыльца, пороги
     this.floors = [];         // уровни пола локации: [{x0,x1,z0,z1,y}]
     /**
@@ -747,6 +755,21 @@ export class Player {
           this.pos.x += (dx / d) * push;
           this.pos.z += (dz / d) * push;
         }
+      }
+    }
+    // звери: игрок не залезает к ним вплотную
+    if (this.keepOff) {
+      for (const c of this.keepOff) {
+        if (!Number.isFinite(c.x) || !Number.isFinite(c.z) || !Number.isFinite(c.r)) continue;
+        const dx = this.pos.x - c.x, dz = this.pos.z - c.z;
+        const d2 = dx * dx + dz * dz;
+        if (d2 >= c.r * c.r || d2 <= 1e-6) continue;
+        const d = Math.sqrt(d2);
+        // толчок небольшой: за шаг игрок идёт не больше 0,22 м, столько же
+        // и отталкивает зверь — иначе вытолкнуло бы сквозь стену
+        const push = Math.min(c.r - d, 0.15);
+        this.pos.x += (dx / d) * push;
+        this.pos.z += (dz / d) * push;
       }
     }
     // прямоугольные препятствия (повёрнутые — стены под любым углом)

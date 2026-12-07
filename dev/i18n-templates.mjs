@@ -46,7 +46,7 @@ const CASES = [
   { ru: 'Печать держит путь: 5', want: 'The seal holds the way: 5' },
   { ru: 'Печать спуска (ярус 3)', want: 'Descent seal (level 3)' },
   { ru: 'Ярус 3: зачищен — проём вниз открыт', want: 'Level 3: cleared — the way down is open' },
-  { ru: 'Печать не спадёт, пока в зале остаются враги: 2.', want: 'The seal will not fade while enemies remain in the hall: 2.' },
+  { ru: 'Печать не спадёт, пока в зале остаются враги: 2.', want: 'The seal won’t fade while enemies remain in the hall: 2.' },
   { ru: 'Печать спуска не пускает дальше: в зале осталось врагов — 1.', want: 'The descent seal bars the way: enemies remain in the hall — 1.' },
   { ru: 'Печать шахты не пускает дальше: в кристальном зале осталось врагов — 2.', want: 'The shaft seal bars the way: enemies remain in the Crystal Hall — 2.' },
   { ru: 'Печать слабеет…', want: 'The seal is weakening…' },

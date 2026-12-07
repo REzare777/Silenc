@@ -371,29 +371,64 @@ export function createMonsters(ctx) {
    */
   let grace = 0;
   /** Сколько секунд длится передышка при входе в ярус. */
-  const GRACE_TIME = 4.5;
+  const GRACE_TIME = 8;
+  /**
+   * Ниша у входа: радиус вокруг точки появления, где звери не напирают.
+   *
+   * Передышка по часам кончается, а ниша — нет: пока игрок в ней, звери
+   * не подходят и не бьют. Так можно спокойно взять факел, выбрать оружие
+   * на поясе и оглядеться. Из ниши придётся выйти: ярус не зачистить,
+   * стоя в углу.
+   */
+  const ALCOVE_R = 3.4;
+  /**
+   * Разброс пробуждения: звери выходят на охоту не все сразу.
+   *
+   * Раньше передышка кончалась — и вся комната просыпалась разом: игрока
+   * окружали за пять секунд. Теперь звери просыпаются с разбросом в
+   * несколько секунд: заходят по одному, а не всей толпой.
+   */
+  const NOTICE_SPREAD = 5.0;
   /**
    * Насколько близко зверь может подойти к игроку.
    *
    * Без этого ограничения звери залезали прямо в камеру. Призраки
    * проходят сквозь стены и расстояние не соблюдают.
    */
-  const KEEP_OFF = 1.25;
+  const KEEP_OFF = 1.0;
+  /** Призрак идёт сквозь стены, но в камеру тоже не лезет. */
+  const GHOST_KEEP_OFF = 1.1;
   /**
    * На каком расстоянии зверь может остановиться.
    *
    * Звери не должны влезать в камеру, но им нужно оставаться на расстоянии
    * удара — иначе зверь подойдёт вплотную и не достанет игрока. Поэтому
-   * дистанция считается от размера породы и от длины её хвата.
+   * дистанция считается от длины хвата: и до клинка игрока должно хватать
+   * с запасом (дальность кинжала — 1,3 м).
    *
    * @param {object} spec порода зверя
    * @returns {number} расстояние, ближе которого зверь не подходит
    */
   function keepOffFor(spec) {
-    const radius = spec.radius || 0.5;
-    const bySize = KEEP_OFF + radius * 0.5;
-    const byReach = Math.max(0.6, (spec.reach || 1.5) * 0.85);
-    return Math.min(bySize, byReach);
+    const reach = spec.reach || 1.5;
+    const byReach = Math.max(0.95, Math.min(1.25, reach * 0.66));
+    return spec.ghost ? Math.max(byReach, GHOST_KEEP_OFF) : byReach;
+  }
+
+  /**
+   * Передышка: сейчас звери не нападают.
+   *
+   * Два случая: ещё идёт таймер входа (первые секунды на ярусе) или игрок
+   * стоит в нише у входа. В обоих случаях звери не подходят и не бьют.
+   *
+   * @param {number} px координата X игрока
+   * @param {number} pz координата Z игрока
+   * @returns {boolean} идёт ли передышка
+   */
+  function truce(px, pz) {
+    if (grace > 0) return true;
+    if (!safeSpot) return false;
+    return Math.hypot(px - safeSpot.x, pz - safeSpot.z) < ALCOVE_R;
   }
   let playerInvuln = 0;
   let playerStun = 0;
@@ -583,6 +618,8 @@ export function createMonsters(ctx) {
       vx: 0, vz: 0,
       dying: 0,
       dyingT: 0,
+      /** Через сколько секунд зверь заметит игрока (разброс — волнами). */
+      notice: Math.random() * NOTICE_SPREAD,
       isGuard: spec.id === 'goblin_guard',
       boss: !!spec.boss,
       slow: 0,
@@ -839,6 +876,8 @@ export function createMonsters(ctx) {
       if (p.mesh && p.mesh.parent) p.mesh.parent.remove(p.mesh);
     }
     puddles.length = 0;
+    // звери убраны — игроку больше не нужно держаться от них на расстоянии
+    if (ctx.player && ctx.player.keepOff) ctx.player.keepOff.length = 0;
     boss = null;
     if (ctx.ui && ctx.ui.setBoss) ctx.ui.setBoss(null, 0);
   }
@@ -1051,6 +1090,8 @@ export function createMonsters(ctx) {
    */
   function hitPlayer(m, dmg) {
     if (playerInvuln > 0) return false;
+    // в нише у входа звери не достают: передышка, а не ловушка
+    if (truce(ctx.player.pos.x, ctx.player.pos.z)) return false;
     const amount = dmg ?? m.dmg;
     const stats = ctx.stats;
     stats.damage(amount);
@@ -1465,6 +1506,8 @@ export function createMonsters(ctx) {
     const dx = px - m.x, dz = pz - m.z;
     const dist = Math.hypot(dx, dz);
     const wounded = ctx.stats.hp <= 25;
+    // передышка: звери не напирают, пока игрок в нише у входа
+    const hold = truce(px, pz);
 
     m.hitFlash = Math.max(0, m.hitFlash - dt * 3.2);
     m.slow = Math.max(0, m.slow - dt);
@@ -1525,8 +1568,11 @@ export function createMonsters(ctx) {
         m.stateT = 0;
       }
     } else if (m.state === 'sleep') {
-      // во время передышки на входе звери игрока не замечают
-      if (grace <= 0 && dist < aggro && !(m.boss && bossLocked)) {
+      // во время передышки на входе звери игрока не замечают;
+      // счётчик пробуждения тикает только после передышки, иначе все
+      // проснулись бы разом — а так звери заходят по одному
+      if (grace <= 0) m.notice = Math.max(0, (m.notice || 0) - dt);
+      if (!hold && m.notice <= 0 && dist < aggro && !(m.boss && bossLocked)) {
         m.state = 'stalk';
         m.stateT = 0;
       } else {
@@ -1561,7 +1607,7 @@ export function createMonsters(ctx) {
       const standoff = (lit && !spec.ghost && spec.attack !== 'ranged' && spec.attack !== 'spore')
         ? 3.0 : 0;
       // и без горящего факела зверь не лезет в камеру
-      const keepoff = spec.ghost ? 0 : KEEP_OFF;
+      const keepoff = keepOffFor(spec);
 
       if (spec.attack === 'ranged' || spec.attack === 'spore') {
         // держать дистанцию
@@ -1569,12 +1615,12 @@ export function createMonsters(ctx) {
           // отступать
           const ang = Math.atan2(m.z - pz, m.x - px);
           moveToward(m, m.x + Math.cos(ang) * 3, m.z + Math.sin(ang) * 3, sp * dt);
-        } else if (dist > wantRange * 1.15 && grace <= 0) {
+        } else if (dist > wantRange * 1.15 && !hold) {
           moveToward(m, px, pz, sp * dt);
         } else {
           m.moveSpeed = 0;
         }
-      } else if (dist > wantRange && dist > standoff && dist > keepoff && grace <= 0) {
+      } else if (dist > wantRange && dist > standoff && dist > keepoff && !hold) {
         moveToward(m, px, pz, sp * dt);
       } else {
         m.moveSpeed = 0;
@@ -1586,7 +1632,7 @@ export function createMonsters(ctx) {
       // с какого расстояния зверь решается атаковать. У босса это больше:
       // его «наскок» и «рёв» бьют издалека
       const engage = spec.engage || (reach + 0.6);
-      if (m.cd <= 0 && dist <= engage && dist > 0.3) {
+      if (m.cd <= 0 && dist <= engage && dist > 0.3 && !hold) {
         beginAttack(m);
       } else if (m.cd <= 0 && (spec.attack === 'ranged' || spec.attack === 'spore')
         && dist > reach + 0.6 && dist < reach * 1.5) {
@@ -1762,6 +1808,15 @@ export function createMonsters(ctx) {
    */
   function update(dt, t) {
     if (paused) return;
+    // игрок не должен влезать в зверя вплотную: список кругов на каждый кадр
+    const keep = ctx.player && ctx.player.keepOff ? ctx.player.keepOff : null;
+    if (keep) {
+      keep.length = 0;
+      for (const m of list) {
+        if (m.dying > 0 || m.hp <= 0) continue;
+        keep.push({ x: m.x, z: m.z, r: keepOffFor(m.spec) });
+      }
+    }
     if (!list.length && !projectiles.length) return;
     playerInvuln = Math.max(0, playerInvuln - dt);
     playerStun = Math.max(0, playerStun - dt);
@@ -1786,6 +1841,33 @@ export function createMonsters(ctx) {
           ctx.ambience.whisper(0.7 + (1 - d / 9) * 0.5);
         }
       }
+    }
+
+    // звери не стоят вплотную к игроку: если подошли ближе отведённого,
+    // отодвигаем их на это расстояние. Раньше ограничение держалось только
+    // на собственном движении зверя, и игрок, шагнувший к нему, оказывался
+    // внутри зверя вплотную (0,1–0,2 м)
+    for (const m of list) {
+      if (m.dying > 0 || m.hp <= 0) continue;
+      const ddx = m.x - px, ddz = m.z - pz;
+      const dd = Math.hypot(ddx, ddz);
+      const min = keepOffFor(m.spec);
+      if (dd >= min || dd < 1e-4) continue;
+      const ux = ddx / dd, uz = ddz / dd;
+      const nx = px + ux * min, nz = pz + uz * min;
+      // призрак идёт сквозь стены — ему стены не помеха
+      if (m.spec.ghost || freeSpot(nx, nz, m.spec.radius, m.y, beastHeight(m))) {
+        m.x = nx;
+        m.z = nz;
+      } else {
+        // не в стену — сдвигаем по касательной
+        const tx = px - uz * min, tz = pz + ux * min;
+        if (freeSpot(tx, tz, m.spec.radius, m.y, beastHeight(m))) {
+          m.x = tx;
+          m.z = tz;
+        }
+      }
+      m.group.position.set(m.x, m.y + (m.footLift || 0), m.z);
     }
 
     // полоса босса: только пока босс жив и проснулся (спойлером она тоже не должна быть)

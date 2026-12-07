@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07T02:52:43.089Z",
-  "total": 952,
+  "generated": "2026-12-07T22:28:47.036Z",
+  "total": 962,
   "entries": [
     {
       "ru": "Русский",
@@ -36,7 +36,7 @@
     },
     {
       "ru": "Контекст игры не собран: не хватает — ${missing.join(', ')}",
-      "en": "Game context not assembled: missing — ${missing.join(', ')}"
+      "en": "Game context not assembled: missing — ${missing.join(\", \")}"
     },
     {
       "ru": "Вы пали.",
@@ -104,7 +104,7 @@
     },
     {
       "ru": "Здесь заклинания не действуют.",
-      "en": "Spells do not work here."
+      "en": "Spells won’t work here."
     },
     {
       "ru": "нужна поддержка WebGL — включите аппаратное ускорение в браузере",
@@ -112,11 +112,11 @@
     },
     {
       "ru": "WebGL не поддерживается",
-      "en": "WebGL is not supported"
+      "en": "WebGL isn’t supported"
     },
     {
       "ru": "День ${data.day}, ${(data.season || 'spring') === 'spring' ? 'весна'\n      : (data.season === 'summer' ? 'лето' : (data.season === 'autumn' ? 'осень' : 'зима'))}",
-      "en": "Day ${data.day}, ${(data.season || 'spring') === 'spring' ? 'spring'\n      : (data.season === 'summer' ? 'summer' : (data.season === 'autumn' ? 'autumn' : 'winter'))}"
+      "en": "Day ${data.day}, ${(data.season || \"spring\") === \"spring\" ? \"spring\"\n      : (data.season === \"summer\" ? \"summer\" : (data.season === \"autumn\" ? \"autumn\" : \"winter\"))}"
     },
     {
       "ru": "Игра сохранена.",
@@ -124,7 +124,7 @@
     },
     {
       "ru": "Не удалось сохранить игру.",
-      "en": "Could not save the game."
+      "en": "Couldn’t save the game."
     },
     {
       "ru": "Сохранение не найдено или повреждено.",
@@ -136,7 +136,7 @@
     },
     {
       "ru": "Не удалось сохранить в слот.",
-      "en": "Could not save to the slot."
+      "en": "Couldn’t save to the slot."
     },
     {
       "ru": "Захват мыши недоступен — осматривайтесь, зажав левую кнопку.",
@@ -156,7 +156,7 @@
     },
     {
       "ru": "Вы вернулись. ${ctx.calendar.label()}.",
-      "en": "You are back. ${ctx.calendar.label()}."
+      "en": "You’re back. ${ctx.calendar.label()}."
     },
     {
       "ru": "Убрано в сумку.",
@@ -280,7 +280,7 @@
     },
     {
       "ru": "День ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} зол.${s.at ? ' · ' + fmt(s.at) : ''}",
-      "en": "Day ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} gold${s.at ? ' · ' + fmt(s.at) : ''}."
+      "en": "Day ${s.day}, ${seasonName[s.season] || s.season} · ${s.coins} gold${s.at ? \" · \" + fmt(s.at) : \"\"}."
     },
     {
       "ru": "пусто",
@@ -312,7 +312,7 @@
     },
     {
       "ru": "· до смены ${m}:${String(sec).padStart(2, '0')}",
-      "en": "· until change ${m}:${String(sec).padStart(2, '0')}"
+      "en": "· until change ${m}:${String(sec).padStart(2, \"0\")}"
     },
     {
       "ru": "Пока никаких дел. Загляните к Хорту в трактир",
@@ -320,7 +320,7 @@
     },
     {
       "ru": "или к Торну в кузню — там всегда найдётся работа.",
-      "en": "or to Torn at the forge — there is always work there."
+      "en": "or to Torn at the forge — there’s always work there."
     },
     {
       "ru": "Награда:",
@@ -396,7 +396,7 @@
     },
     {
       "ru": "Характеристики неизвестны: этого зверя вы ещё не встречали.",
-      "en": "Unknown stats: you have not met this creature yet."
+      "en": "Unknown stats: you haven’t met this creature yet."
     },
     {
       "ru": "как узнать",
@@ -412,7 +412,7 @@
     },
     {
       "ru": "${st.total} ${plural(st.total, 'предмет', 'предмета', 'предметов')} · ${st.kinds} ${plural(st.kinds, 'вид', 'вида', 'видов')}",
-      "en": "${st.total} ${plural(st.total, 'item', 'items', 'items')} · ${st.kinds} ${plural(st.kinds, 'kind', 'kinds', 'kinds')}"
+      "en": "${st.total} ${plural(st.total, \"item\", \"items\", \"items\")} · ${st.kinds} ${plural(st.kinds, \"kind\", \"kinds\", \"kinds\")}"
     },
     {
       "ru": "В стаке: ${s.count} шт.",
@@ -456,7 +456,7 @@
     },
     {
       "ru": "трактир «Уставший вепрь» с трактирщиком Хортом, кузня Торна, амбар с сеновалом,",
-      "en": "the Weary Boar tavern with its keeper Hort, Torn's forge, a barn with a hayloft,"
+      "en": "the Weary Boar tavern with its keeper Hort, Torn’s forge, a barn with a hayloft,"
     },
     {
       "ru": "колодец, пруд с причалом, ферма, пёс,",
@@ -648,7 +648,7 @@
     },
     {
       "ru": "Например: не ходите к скале после заката",
-      "en": "For example: do not go to the cliff after sunset"
+      "en": "For example: don’t go to the cliff after sunset"
     },
     {
       "ru": "Отойти",
@@ -832,7 +832,7 @@
     },
     {
       "ru": "На телефоне сцена не видна, а управление неудобное — откройте игру на компьютере.",
-      "en": "On a phone the scene is not visible and the controls are awkward — open the game on a computer."
+      "en": "On a phone the scene isn’t visible and the controls are awkward — open the game on a computer."
     },
     {
       "ru": "WASD — идти · мышь — смотреть · E — взаимодействовать · Esc — меню",
@@ -884,7 +884,7 @@
     },
     {
       "ru": "Записи о не изученных породах продаёт Хорт",
-      "en": "Hort sells entries for creatures you have not met"
+      "en": "Hort sells entries for creatures you haven’t met"
     },
     {
       "ru": "Загрузка игры",
@@ -892,7 +892,7 @@
     },
     {
       "ru": "Автосохранение не затирает ручные слоты.",
-      "en": "The autosave does not overwrite manual slots."
+      "en": "The autosave doesn’t overwrite manual slots."
     },
     {
       "ru": "Ошибка геометрии: нет материала «${key}»",
@@ -948,7 +948,7 @@
     },
     {
       "ru": "Мешочек грубой серой соли. Дороже, чем кажется: без неё мясо до зимы не доживёт.",
-      "en": "A pouch of coarse grey salt. Costlier than it looks: without it, meat will not last till winter."
+      "en": "A pouch of coarse grey salt. Costlier than it looks: without it, meat won’t last till winter."
     },
     {
       "ru": "Смола и фитиль",
@@ -968,7 +968,7 @@
     },
     {
       "ru": "Обожжённая палка, обмотанная просмолённой пенькой. Внизу это единственный круг света вокруг вас.",
-      "en": "A charred stick wrapped in tarred hemp. Down below it is the only circle of light around you."
+      "en": "A charred stick wrapped in tarred hemp. Down below it’s the only circle of light around you."
     },
     {
       "ru": "Нажмите цифру слота пояса, где лежит факел, — он окажется в левой руке. F — зажечь или погасить.",
@@ -1100,7 +1100,7 @@
     },
     {
       "ru": "Серебристый порошок, который не липнет к ладони. Холодный и тихий.",
-      "en": "Silvery powder that will not stick to your palm. Cold and quiet."
+      "en": "Silvery powder that won’t stick to your palm. Cold and quiet."
     },
     {
       "ru": "Змеиный яд",
@@ -1136,11 +1136,11 @@
     },
     {
       "ru": "Кованый кругляш с грубой насечкой. Чей-то долг, который так и не вернули.",
-      "en": "A forged disc with coarse notches. Someone's debt, never repaid."
+      "en": "A forged disc with coarse notches. Someone’s debt, never repaid."
     },
     {
       "ru": "Печать надзирателя",
-      "en": "Overseer's seal"
+      "en": "Overseer’s seal"
     },
     {
       "ru": "Печать мёртвого надзирателя",
@@ -1148,7 +1148,7 @@
     },
     {
       "ru": "Сургучная печать с чужой подписью. Тот, кто её ставил, наверх больше не поднимется.",
-      "en": "A wax seal with a stranger's signature. Whoever set it will not come back up."
+      "en": "A wax seal with a stranger’s signature. Whoever set it won’t come back up."
     },
     {
       "ru": "Клык орка",
@@ -1160,11 +1160,11 @@
     },
     {
       "ru": "Огромный клык со сколом. Орки носят такие на шее, чтобы враги не смеялись.",
-      "en": "A huge chipped tusk. Orcs wear these round their necks so enemies do not laugh."
+      "en": "A huge chipped tusk. Orcs wear these round their necks so enemies can’t laugh."
     },
     {
       "ru": "Венец Гримма",
-      "en": "Grimm's crown"
+      "en": "Grimm’s crown"
     },
     {
       "ru": "Настоящая реликвия",
@@ -1172,7 +1172,7 @@
     },
     {
       "ru": "Обруч из тёмного металла с семью зубцами. Наденете — поймёте зачем.",
-      "en": "A hoop of dark metal with seven teeth. Wear it and you will understand why."
+      "en": "A hoop of dark metal with seven teeth. Wear it and you’ll understand why."
     },
     {
       "ru": "Хвост пещерной крысы",
@@ -1180,7 +1180,7 @@
     },
     {
       "ru": "Высушить, покрошить — и вот приманка",
-      "en": "Dry it, crumble it — and there is bait"
+      "en": "Dry it, crumble it — and there’s bait"
     },
     {
       "ru": "Жёсткий, как проволока. Его хозяйка жила в темноте и ела что придётся.",
@@ -1208,7 +1208,7 @@
     },
     {
       "ru": "Гриб с бледно-голубой шляпкой. Светится ещё сутки после того, как его сорвали.",
-      "en": "A mushroom with a pale blue cap. It keeps glowing for a day after it is picked."
+      "en": "A mushroom with a pale blue cap. It keeps glowing for a day after you pick it."
     },
     {
       "ru": "Крыло летучей мыши",
@@ -1232,7 +1232,7 @@
     },
     {
       "ru": "Рыжий порошок в мешочке из паучьей нити. В доме не открывать.",
-      "en": "Rusty powder in a pouch of spider silk. Do not open it indoors."
+      "en": "Rusty powder in a pouch of spider silk. Don’t open it indoors."
     },
     {
       "ru": "Осколок обсидиана",
@@ -1392,7 +1392,7 @@
     },
     {
       "ru": "Двухметровая полоса стали. Чтобы замахнуться, нужно разбежаться.",
-      "en": "A two-metre bar of steel. To swing it you have to run up."
+      "en": "A two-metre bar of steel. To swing it you’ve got to run up."
     },
     {
       "ru": "Самый высокий урон в игре — и самый долгий замах.",
@@ -1464,7 +1464,7 @@
     },
     {
       "ru": "Самая обычная рыба, но в ухе всегда к месту.",
-      "en": "The most ordinary fish there is, but it always makes good soup."
+      "en": "The commonest fish around, but it always makes good soup."
     },
     {
       "ru": "Окунь",
@@ -1632,7 +1632,7 @@
     },
     {
       "ru": "Поймана рыба: ${spec.name} — ${rar ? rar.label : ''}, ${f.fish.weight.toFixed(2)} кг",
-      "en": "Caught: ${spec.name} — ${rar ? rar.label : ''}, ${f.fish.weight.toFixed(2)} kg"
+      "en": "Caught: ${spec.name} — ${rar ? rar.label : \"\"}, ${f.fish.weight.toFixed(2)} kg"
     },
     {
       "ru": "Вы отошли слишком далеко — удочку утянуло под воду.",
@@ -1644,11 +1644,11 @@
     },
     {
       "ru": "Эль, хлеб, сыр — цены я назначаю сам, не обессудь. А за улов дам сполна: в деревне рыба нарасхват. Свитки с заклинаниями — разговор особый.",
-      "en": "Ale, bread, cheese — I set the prices myself, don't take offence. For your catch I'll pay in full: fish is in demand in the village. Scrolls with spells are a separate matter."
+      "en": "Ale, bread, cheese — I set the prices myself, don’t take offence. For your catch I’ll pay in full: fish is in demand in the village. Scrolls with spells are a separate matter."
     },
     {
       "ru": "Мне нужен металл, тебе — оружие. Сговоримся. Только с двуручником поосторожней: он и правда тяжёлый. Факел тоже найдётся — крепкий, туго обмотанный.",
-      "en": "I need metal, you need a weapon. Let's talk. Just be careful with the two-handed sword: it really is heavy. A torch too, sturdy and tightly wound."
+      "en": "I need metal, you need a weapon. Let’s talk. Just be careful with the two-handed sword: it really is heavy. A torch too, sturdy and tightly wound."
     },
     {
       "ru": "Не хватает монет.",
@@ -1660,7 +1660,7 @@
     },
     {
       "ru": "Теперь она изучена.",
-      "en": "Now it is known."
+      "en": "Now it’s known."
     },
     {
       "ru": "Продано: ${spec.name} за ${price} зол. В кошельке теперь ${ctx.stats.coins} зол.",
@@ -1724,15 +1724,15 @@
     },
     {
       "ru": "Живой огонь: факела в руках нет, но минуту вокруг вас будет светло.",
-      "en": "Living fire: no torch in your hands, but the way around you will be bright for a minute."
+      "en": "Living fire: no torch in your hands, but the way around you’ll be bright for a minute."
     },
     {
       "ru": "«${info.name}» пока не отзывается: ещё ${left.toFixed(0)} с.",
-      "en": "“${info.name}” does not answer yet: ${left.toFixed(0)} s more."
+      "en": "“${info.name}” won’t answer yet: ${left.toFixed(0)} s more."
     },
     {
       "ru": "Мана кончилась — слово не звучит.",
-      "en": "Out of mana — the word does not sound."
+      "en": "Out of mana — the word won’t sound."
     },
     {
       "ru": "Зал Врат",
@@ -1748,7 +1748,7 @@
     },
     {
       "ru": "Хорт записал, как берут такую породу: ${spec.desc || ''}",
-      "en": "Hort wrote down how to take such a beast: ${spec.desc || ''}"
+      "en": "Hort wrote down how to take such a beast: ${spec.desc || \"\"}"
     },
     {
       "ru": "Новая порода в зверинце: ${spec.name}.",
@@ -1792,7 +1792,7 @@
     },
     {
       "ru": "В руках нет факела. Возьмите его с пояса — клавиша R.",
-      "en": "You have no torch in hand. Take it from your belt — press R."
+      "en": "No torch in your hand. Take it from your belt — press R."
     },
     {
       "ru": "Факел потушен. В темноте тени подбираются ближе.",
@@ -1824,7 +1824,7 @@
     },
     {
       "ru": "Маны не хватило — вспышка не вышла.",
-      "en": "Not enough mana — the flash did not come."
+      "en": "Not enough mana — the flash never came."
     },
     {
       "ru": "Топлива в факеле не хватило.",
@@ -1843,10 +1843,6 @@
       "en": "Take torch — R"
     },
     {
-      "ru": "Зажечь факел — F",
-      "en": "Light torch — F"
-    },
-    {
       "ru": "Факел пуст — нужен огонь",
       "en": "Torch is empty — fire is needed"
     },
@@ -1857,6 +1853,34 @@
     {
       "ru": "Ударить факелом — ЛКМ",
       "en": "Strike with torch — LMB"
+    },
+    {
+      "ru": "Зажечь факел — F · звери держатся в 3 м",
+      "en": "Light torch — F · beasts keep at 3 m"
+    },
+    {
+      "ru": "Ударить факелом — ЛКМ · оружия нет",
+      "en": "Strike with torch — LMB · no weapon"
+    },
+    {
+      "ru": "Внизу звери.",
+      "en": "Beasts below."
+    },
+    {
+      "ru": "Зажгите факел (F): с горящим факелом звери держатся в трёх метрах.",
+      "en": "Light the torch (F): with it burning, the beasts keep three metres off."
+    },
+    {
+      "ru": "А бить — клинком: у Торна есть кинжал за 25 зол.",
+      "en": "And to fight — take a blade: Torn has a dagger for 25 gold."
+    },
+    {
+      "ru": "Факел гасит стойкость, но здоровья не снимает. Нужен клинок: у Торна есть кинжал за 25 зол.",
+      "en": "A torch takes the fight out of them, but it won’t draw blood. You need a blade: Torn has a dagger for 25 gold."
+    },
+    {
+      "ru": "Факел погас. Теперь звери подойдут вплотную: залейте смолу или найдите огонь.",
+      "en": "Your torch is out. Now the beasts will come right up to you: top up the resin or find a fire."
     },
     {
       "ru": "Легко",
@@ -1984,7 +2008,7 @@
     },
     {
       "ru": "здоровье, пока вы в ней стоите. Не стойте в луже и не зажимайте",
-      "en": "your health while you stand in it. Do not stand in the puddle and do not corner"
+      "en": "your health while you stand in it. Don’t stand in the puddle and don’t corner"
     },
     {
       "ru": "зверя в углу.",
@@ -2028,7 +2052,7 @@
     },
     {
       "ru": "до того, кто ходит быстро, ей не дотянуться.",
-      "en": "it cannot reach anyone who moves fast."
+      "en": "it can’t reach anyone who moves fast."
     },
     {
       "ru": "Синий слизень",
@@ -2044,11 +2068,11 @@
     },
     {
       "ru": "Это уже не мелочь: двух-трёх ударов мало. Держите круг и не",
-      "en": "This is no longer a critter: two or three blows will not do. Keep circling it and do not"
+      "en": "No longer a critter: two or three blows won’t do. Keep circling it and don’t"
     },
     {
       "ru": "давайте ему отступить — он медленный, и это его слабость.",
-      "en": "let it retreat — it is slow, and that is its weakness."
+      "en": "let it retreat — it’s slow, and that’s its weakness."
     },
     {
       "ru": "Красный слизень",
@@ -2068,7 +2092,7 @@
     },
     {
       "ru": "не стойте в луже: после двух ударов он оставляет её даже в углу.",
-      "en": "do not stand in the puddle: after two blows it leaves one even in a corner."
+      "en": "don’t stand in the puddle: after two blows it leaves one even in a corner."
     },
     {
       "ru": "Каменный голем",
@@ -2088,7 +2112,7 @@
     },
     {
       "ru": "Медленный — успеете отойти и ударить в спину. Броня съедает пятую",
-      "en": "Slow — you have time to step away and strike its back. Armour eats a fifth of"
+      "en": "Slow — you’ve time to step away and strike its back. Armour eats a fifth of"
     },
     {
       "ru": "часть урона, поэтому бейте длинным или двуручным мечом, а не",
@@ -2108,15 +2132,15 @@
     },
     {
       "ru": "Идёт сквозь камни, и факел его не удерживает: он идёт прямо на свет.",
-      "en": "It walks through stone, and a torch does not hold it back: it walks straight at the light."
+      "en": "It walks through stone, and no torch holds it back: it walks straight at the light."
     },
     {
       "ru": "Теперь он живучий, как каменный голем, и самый быстрый из обычных.",
-      "en": "Now it is as tough as a stone golem, and the fastest of the common breeds."
+      "en": "Now it’s as tough as a stone golem, and the fastest of the common breeds."
     },
     {
       "ru": "Факел не поможет — бейте тяжелее и сразу отходите: сквозь камни он достанет где угодно.",
-      "en": "A torch will not help — strike harder and step away at once: through stone it will reach you anywhere."
+      "en": "A torch won’t help — strike harder and step away at once: through stone it’ll reach you anywhere."
     },
     {
       "ru": "Гоблин-страж",
@@ -2128,7 +2152,7 @@
     },
     {
       "ru": "у Врат и держит строй: пока в зале живы звери, печать не рухнет.",
-      "en": "at the Gates and holds the line: while beasts live in the hall, the seal will not fall."
+      "en": "at the Gates and holds the line: while beasts live in the hall, the seal won’t fall."
     },
     {
       "ru": "Щит отбивает треть ударов, броня съедает ещё пятую часть. Бейте",
@@ -2160,7 +2184,7 @@
     },
     {
       "ru": "спину: за два круга он не прикончит, но доведёт.",
-      "en": "his back: in two rounds he will not finish you, but he will wear you down."
+      "en": "his back: in two rounds he won’t finish you, but he will wear you down."
     },
     {
       "ru": "Входной зал",
@@ -2184,11 +2208,11 @@
     },
     {
       "ru": "Добыча: ${names.join(', ')}. Осталось в мешке: ${left.length}.",
-      "en": "Loot: ${names.join(', ')}. Left in the bag: ${left.length}."
+      "en": "Loot: ${names.join(\", \")}. Left in the bag: ${left.length}."
     },
     {
       "ru": "Добыча: ${names.join(', ')}.",
-      "en": "Loot: ${names.join(', ')}."
+      "en": "Loot: ${names.join(\", \")}."
     },
     {
       "ru": "${m.spec.name} — последнее, что вы увидели. Тьма сомкнулась.",
@@ -2224,7 +2248,7 @@
     },
     {
       "ru": "Печать шахты лопнула. Вниз, по каменной лестнице, — там",
-      "en": "The shaft seal burst. Down the stone stair — it is"
+      "en": "The shaft seal burst. Down the stone stair — it’s"
     },
     {
       "ru": "холоднее, и слышно чьё-то дыхание.",
@@ -2248,7 +2272,7 @@
     },
     {
       "ru": "Печать не спадёт, пока в зале остаются враги: ${left}.",
-      "en": "The seal will not fade while enemies remain in the hall: ${left}."
+      "en": "The seal won’t fade while enemies remain in the hall: ${left}."
     },
     {
       "ru": "Печать слабеет…",
@@ -2268,7 +2292,7 @@
     },
     {
       "ru": "Заходи, гость, грейся. Эль в кружке, огонь в очаге, а на цены лучше не смотри — крепче спать будешь. С чем пожаловал?",
-      "en": "Come in, guest, warm yourself. Ale in a mug, fire in the hearth — and don't look at the prices, you'll sleep all the better. What brings you?"
+      "en": "Come in, guest, warm yourself. Ale in a mug, fire in the hearth — and don’t look at the prices, you’ll sleep all the better. What brings you?"
     },
     {
       "ru": "Чем угощаешь?",
@@ -2284,7 +2308,7 @@
     },
     {
       "ru": "Хорт. Третий год за этой стойкой. Раньше ковал, да надоело глотать дым у горна. Тут теплее, и народу побольше.",
-      "en": "Hort. Third year behind this counter. I used to forge, but I got tired of swallowing forge smoke. It is warmer here, and there are more people."
+      "en": "Hort. Third year behind this counter. I used to forge, but I got tired of swallowing forge smoke. It’s warmer here, and more people come by."
     },
     {
       "ru": "Кто сюда заходит?",
@@ -2300,7 +2324,7 @@
     },
     {
       "ru": "Окна завешены, свечи берегу. Столу свет ни к чему, а тем, кто бродит за стенами, незачем знать, что тут кто-то есть.",
-      "en": "The windows are curtained and I save my candles. The table needs no light, and those who wander beyond the walls need not know that anyone is here."
+      "en": "The windows are curtained and I save my candles. The table needs no light, and those who wander beyond the walls needn’t know that anyone is here."
     },
     {
       "ru": "А ночью ты здесь?",
@@ -2308,7 +2332,7 @@
     },
     {
       "ru": "Нет. На закате ухожу домой, на другой конец деревни, — там ждут жена и очень сердитая курица. Ночью трактир закрыт: свечи погашены, наливать нечем. А переночевать — пожалуйста: комнаты наверху пустые, лезь, если нужно.",
-      "en": "No. At sunset I go home, to the other end of the village — my wife and a very angry hen are waiting there. At night the tavern is closed: the candles are out and there is nothing to pour. But do stay the night if you like: the rooms upstairs are empty, climb up if you need to."
+      "en": "No. At sunset I go home, to the other end of the village — my wife and a very angry hen are waiting there. At night the tavern is closed: the candles are out, nothing to pour. But stay the night if you like: the rooms upstairs are empty, climb up if you need to."
     },
     {
       "ru": "Можно у тебя переночевать?",
@@ -2324,7 +2348,15 @@
     },
     {
       "ru": "Я, когда пусто. Играю скверно, но слушатели не жалуются — их попросту нет.",
-      "en": "Me, when it is empty. I play badly, but no listener complains — there simply are none."
+      "en": "Me, when it’s empty. I play badly, but no listener complains — there simply aren’t any."
+    },
+    {
+      "ru": "Как спуститься в подземелье?",
+      "en": "How do I get down into the dungeon?"
+    },
+    {
+      "ru": "Спускайся с клинком. Факел — дело другое: он зверей только отпугивает, стойкость гасит, а крови не проливает. У Торна за 25 зол. есть кинжал — дешёвый, но звери от него не живущие. И внизу не торопись: первые секунды тебя никто не видит.",
+      "en": "Go down with a blade. The torch is another matter: it only frightens the beasts, takes the fight out of them, and spills no blood. Torn has a dagger for 25 gold — cheap, but the beasts don’t last against it. And don’t hurry down there: for the first seconds, nobody sees you."
     },
     {
       "ru": "Покажи товар",
@@ -2344,7 +2376,7 @@
     },
     {
       "ru": "Ну? Опять с пустыми руками? У меня сталь, у тебя пустая сумка. Чего надо?",
-      "en": "Well? Empty-handed again? I have steel, you have an empty bag. What do you need?"
+      "en": "Well? Empty-handed again? I’ve steel, you’ve an empty bag. What do you need?"
     },
     {
       "ru": "Что продаёшь?",
@@ -2352,7 +2384,7 @@
     },
     {
       "ru": "Клинки, топоры, луки, жезлы. На каждом моё клеймо — клинок поперёк горизонта. Задорого не продаю, но и задёшево не отдам: сталь не из дерева.",
-      "en": "Blades, axes, bows, staves. Each carries my mark — a blade across the horizon. I do not sell dear, but I do not sell cheap either: steel is not made of wood."
+      "en": "Blades, axes, bows, staves. Each carries my mark — a blade across the horizon. I won’t sell dear, but I won’t sell cheap either: steel isn’t made of wood."
     },
     {
       "ru": "Кто ты такой?",
@@ -2372,11 +2404,11 @@
     },
     {
       "ru": "А борода не мешает?",
-      "en": "Is that beard not in the way?"
+      "en": "Does that beard ever get in the way?"
     },
     {
       "ru": "Мешала бы — сбрил бы. Пока в горн не лезет, пусть растёт. Заказчикам нравится: говорят, с бородой кузнец солиднее.",
-      "en": "If it did, I would shave it. While it does not get near the forge, let it grow. Customers like it — they say a blacksmith with a beard looks sturdier."
+      "en": "It would — I’d shave it. It never gets near the forge, so let it grow. Customers like it: they say a bearded blacksmith looks sturdier."
     },
     {
       "ru": "Что такое смола и фитиль?",
@@ -2384,11 +2416,19 @@
     },
     {
       "ru": "Смола — сосновая живица, вываренная до черноты. Фитиль — пенька. Вместе они держат огонь на факеле там, внизу, где огня больше взять негде. И сам факел у меня тоже есть: без него в подземелье не пройдёшь, там темно, как в могиле.",
-      "en": "Resin is pine sap boiled down until it is black. Wick is hemp. Together they hold a flame on a torch down there, where there is no other fire to be had. And I have torches too: without one you will not get through the dungeon — it is dark as the grave."
+      "en": "Resin is pine sap boiled down until it’s black. Wick is hemp. Together they hold a flame on a torch down there, where no other fire can be had. And I have torches too: without one you won’t get through the dungeon — it’s dark as the grave."
+    },
+    {
+      "ru": "Что взять в подземелье?",
+      "en": "What should I take into the dungeon?"
+    },
+    {
+      "ru": "Кинжал за двадцать пять зол. и факел. Клинок рубит, факел отпугивает: без клинка внизу не воюют, только пятишься. И держи дистанцию — зверь ближе метра не подходит, зато дотягивается через два шага.",
+      "en": "A dagger for twenty-five gold and a torch. The blade cuts, the torch frightens: without a blade you won’t fight down there, you’ll only back away. And keep your distance — a beast won’t come within a metre, but it reaches two strides."
     },
     {
       "ru": "Признайся, привираешь ведь, что оружие у тебя лучшее?",
-      "en": "Admit it — you brag that your weapons are the best?"
+      "en": "Admit it — you brag your weapons are the best?"
     },
     {
       "ru": "Привираю. Но самую малость. Мои клинки и через десять лет точат, а гвозди пусть другие куют. Спроси у тех, кто в стали понимает.",
@@ -2408,7 +2448,7 @@
     },
     {
       "ru": "Пока их не перебьёте, в трактире никто спокойно не уснёт.",
-      "en": "Until they are killed off, nobody will sleep easy in the tavern."
+      "en": "Until they’re killed off, nobody will sleep easy in the tavern."
     },
     {
       "ru": "Слышишь? Опять снизу скребутся. Уложи шестерых — остальные сами",
@@ -2416,11 +2456,11 @@
     },
     {
       "ru": "разбегутся. А я в долгу не останусь: кое-что для тебя припас.",
-      "en": "on their own. And I will not be in your debt: I have set something aside for you."
+      "en": "on their own. And I won’t be in your debt: I’ve set something aside for you."
     },
     {
-      "ru": "И факел не забудь — внизу темно, хоть глаз выколи.",
-      "en": "And do not forget the torch — it is pitch dark down there."
+      "ru": "И факел не забудь — внизу темно, хоть глаз выколи. А клинок возьми: у Торна есть кинжал за 25 зол.",
+      "en": "And don’t forget the torch — it’s pitch dark down there. And take a blade: Torn has a dagger for 25 gold."
     },
     {
       "ru": "Убить гоблинов",
@@ -2480,15 +2520,15 @@
     },
     {
       "ru": "Нужно дойти до зала Врат и увидеть всё своими глазами.",
-      "en": "You have to reach the Gate Hall and see it for yourself."
+      "en": "You’ve got to reach the Gate Hall and see it for yourself."
     },
     {
       "ru": "Уже третью ночь мне снится стук. Ты ведь вглубь собираешься? Дойди до",
-      "en": "For three nights now I dream of knocking. You are going deeper, are you not? Get to the"
+      "en": "For three nights now I dream of knocking. You’re going deeper, aren’t you? Get to the"
     },
     {
       "ru": "Врат, где самоцвет, и вернись живым. А я научу тебя слову, которым",
-      "en": "Gates, where the gemstone lies, and come back alive. And I will teach you the word with which"
+      "en": "Gates, where the gemstone lies, and come back alive. And I’ll teach you the word with which"
     },
     {
       "ru": "травницы раны затягивают.",
@@ -2504,7 +2544,7 @@
     },
     {
       "ru": "«Значит, не почудилось». Лечебное слово теперь ваше.",
-      "en": "“So it was not your imagination.” The healing word is yours now."
+      "en": "“So it wasn’t your imagination.” The healing word is yours now."
     },
     {
       "ru": "Голем держится на камне в груди. Торн вковывает такие камни",
@@ -2512,7 +2552,7 @@
     },
     {
       "ru": "в клинки — оттого они и звенят, и не тупятся.",
-      "en": "into blades — that is why they ring and do not dull."
+      "en": "into blades — that’s why they ring and never dull."
     },
     {
       "ru": "Принеси ядро каменного голема. Одно. Не два — одно. Из таких",
@@ -2520,7 +2560,7 @@
     },
     {
       "ru": "камней я кую сердце клинка, и клинок поёт. Заплачу честно, а то, что выкую,",
-      "en": "this I forge the heart of a blade, and the blade sings. I will pay honestly, and what you forge"
+      "en": "this I forge the heart of a blade, and the blade sings. I’ll pay honestly, and what you forge"
     },
     {
       "ru": "тебе всю жизнь прослужит.",
@@ -2540,15 +2580,15 @@
     },
     {
       "ru": "Голова вожака",
-      "en": "The Leader's Head"
+      "en": "The Leader’s Head"
     },
     {
       "ru": "Торну нужен самый прочный клинок, а такой куют только из",
-      "en": "Torn needs the toughest blade there is, and such a blade is forged only from"
+      "en": "Torn needs the toughest blade going, and such a blade is forged only from"
     },
     {
       "ru": "стали орка-владыки. Придётся спуститься к Гримму — и вернуться живым.",
-      "en": "an orc overlord's steel. You will have to go down to Grimm — and come back alive."
+      "en": "an orc overlord’s steel. You’ll have to go down to Grimm — and come back alive."
     },
     {
       "ru": "Ты уже знаешь, кто там внизу. Орк-владыка. Из его стали я",
@@ -2556,7 +2596,7 @@
     },
     {
       "ru": "выкую двуручник — да только сталь эту он добром не отдаст.",
-      "en": "will forge a two-handed sword — though he will not give up that steel for nothing."
+      "en": "’ll forge a two-handed sword — though he won’t give up that steel for nothing."
     },
     {
       "ru": "Убей его — и двуручник твой.",
@@ -2572,7 +2612,7 @@
     },
     {
       "ru": "«Держи. И не махай впустую».",
-      "en": "“Here. And do not swing at nothing.”"
+      "en": "“Here. And don’t swing at nothing.”"
     },
     {
       "ru": "${n} из ${obj.count}",
@@ -2584,11 +2624,11 @@
     },
     {
       "ru": "Дело ещё не закончено.",
-      "en": "The quest is not finished yet."
+      "en": "The quest isn’t finished yet."
     },
     {
       "ru": "Сумка полна — награда не помещается: ${spec.name}.",
-      "en": "Your bag is full — the reward does not fit: ${spec.name}."
+      "en": "Your bag is full — the reward won’t fit: ${spec.name}."
     },
     {
       "ru": "${r.coins} зол.",
@@ -2600,7 +2640,7 @@
     },
     {
       "ru": "Награда: ${gain.join(' и ')}.",
-      "en": "Reward: ${gain.join(' and ')}."
+      "en": "Reward: ${gain.join(\" and \")}."
     },
     {
       "ru": "Цель выполнена: ${o.label}. Вернитесь к заказчику.",
@@ -2656,11 +2696,19 @@
     },
     {
       "ru": "${lines}. Как управишься — приходи, я подожду.",
-      "en": "${lines}. When you have sorted it, come by — I will wait."
+      "en": "${lines}. When you’ve sorted it, come by — I’ll wait."
     },
     {
-      "ru": "Пятый ярус — зал Врат. Здесь холоднее, и из глубины тянет чьим-то дыханием.",
-      "en": "The fifth level — the Gate Hall. It is colder here, and someone's breathing drifts up from the deep."
+      "ru": "Пятый ярус — зал Врат. Здесь холоднее, и из глубины тянет чьим-то дыханием. Позади портал вверх, на четвёртый ярус.",
+      "en": "The fifth level — the Gate Hall. It’s colder here, and someone’s breathing drifts up from the deep. Behind you a portal leads up, to the fourth level."
+    },
+    {
+      "ru": "Подняться на четвёртый ярус",
+      "en": "Climb to the fourth level"
+    },
+    {
+      "ru": "Наверх, на четвёртый ярус — склеп големов. Там пахнет железом и сыростью.",
+      "en": "Up, to the fourth level — the Golem Crypt. It smells of iron and damp there."
     },
     {
       "ru": "Подземелье. Холодный свет кристаллов и мёртвая тишина. Вглубь ведёт лестница в шахте.",
@@ -2680,7 +2728,7 @@
     },
     {
       "ru": "Вы вернулись в деревню.",
-      "en": "You are back in the village."
+      "en": "You’re back in the village."
     },
     {
       "ru": "Подземелье.",
@@ -2776,7 +2824,7 @@
     },
     {
       "ru": "Сено сухое, душистое. Зимой коровы голодать не будут.",
-      "en": "The hay is dry and fragrant. The cows will not go hungry this winter."
+      "en": "The hay is dry and fragrant. The cows won’t go hungry this winter."
     },
     {
       "ru": "Осмотреть верстак",
@@ -2840,7 +2888,7 @@
     },
     {
       "ru": "Вы выходите на задний двор трактира. За забором — тропа к мельнице.",
-      "en": "You step into the tavern's back yard. Beyond the fence — a path to the mill."
+      "en": "You step into the tavern’s back yard. Beyond the fence — a path to the mill."
     },
     {
       "ru": "Выйти из дома",
@@ -2900,7 +2948,7 @@
     },
     {
       "ru": "Кристаллы растут прямо из камня, ладонь от них стынет. В долине таких не сыщешь.",
-      "en": "Crystals grow straight out of the rock; your palm goes numb near them. You will not find such in the valley."
+      "en": "Crystals grow straight out of the rock; your palm goes numb near them. You won’t find such in the valley."
     },
     {
       "ru": "Врата в глубине: огромный синий самоцвет, внутри которого будто клубится туман.",
@@ -2916,7 +2964,7 @@
     },
     {
       "ru": "Знаки на стене светятся синим. Их не высекли — нарисовали чем-то жидким.",
-      "en": "Signs on the wall glow blue. They were not carved — they were painted with something liquid."
+      "en": "Signs on the wall glow blue. They weren’t carved — they were painted with something liquid."
     },
     {
       "ru": "Самоцвет лежит в пыли, будто его положили только что. Рядом никого.",
@@ -3028,7 +3076,7 @@
     },
     {
       "ru": "Пёс сел и не сводит с вас глаз.",
-      "en": "The dog sat and did not take its eyes off you."
+      "en": "The dog sat and never took its eyes off you."
     },
     {
       "ru": "Пёс трусцой бежит следом.",
@@ -3084,7 +3132,7 @@
     },
     {
       "ru": "Ваш дом у опушки: пока пустой — ни мебели, ни постели, переночевать придётся в трактире. Слева тропа уходит к скале — там, под камнем, что-то дышит.",
-      "en": "Your house at the forest edge: still empty — no furniture, no bed, you will have to spend the night in the tavern. To the left a path leads to the cliff — under the stone there, something breathes."
+      "en": "Your house at the forest edge: still empty — no furniture, no bed, you’ll have to spend the night in the tavern. To the left a path leads to the cliff — under the stone there, something breathes."
     },
     {
       "ru": "Дом у мельницы: слышно, как скрипят жернова.",
@@ -3208,7 +3256,7 @@
     },
     {
       "ru": "Заперто. Хозяева гостей не жалуют.",
-      "en": "Locked. The owners are not fond of visitors."
+      "en": "Locked. The owners aren’t fond of visitors."
     },
     {
       "ru": "Заперто: хозяева спят. Приходите утром или днём.",
@@ -3336,7 +3384,7 @@
     },
     {
       "ru": "Под навесом сухо и тепло: здесь овцы ждут дождя и ночуют.",
-      "en": "It is dry and warm under the shelter: the sheep wait out the rain here."
+      "en": "It’s dry and warm under the shelter: the sheep wait out the rain here."
     },
     {
       "ru": "Осмотреть курятник",
@@ -3344,7 +3392,7 @@
     },
     {
       "ru": "В курятнике тепло и темно. Куры вполне довольны жизнью.",
-      "en": "It is warm and dim in the henhouse. The hens are quite content with life."
+      "en": "It’s warm and dim in the henhouse. The hens are quite content with life."
     },
     {
       "ru": "Осмотреть пень",
@@ -3483,32 +3531,32 @@
       "en": "Entry Chasm"
     },
     {
-      "ru": "Первый ярус. Тесная каменная падь: гоблины с тесаком и пауки в потолке.",
-      "en": "The first level. A narrow stone chasm: goblins with cleavers and spiders in the ceiling."
+      "ru": "Первый ярус — входная падь. Тесная каменная падь: гоблины с тесаком и пауки в потолке. Лестница у входа ведёт на поверхность.",
+      "en": "The first level — the entry chasm. A narrow stone chasm: goblins with cleavers and spiders in the ceiling. The stair by the entrance leads to the surface."
     },
     {
       "ru": "Костяной зал",
       "en": "Bone Hall"
     },
     {
-      "ru": "Второй ярус. По стенам — старые кости: гоблины-лучники держат проход, из-под камня ползут змеи.",
-      "en": "The second level. Old bones line the walls: goblin archers hold the passage, snakes crawl out from under the stones."
+      "ru": "Второй ярус — костяной зал. По стенам — старые кости: гоблины-лучники держат проход, из-под камня ползут змеи. Наверху лестница на первый ярус.",
+      "en": "The second level — the bone hall. Old bones line the walls: goblin archers hold the passage, snakes crawl out from under the stones. The stair above leads to the first level."
     },
     {
       "ru": "Слизевой зал",
       "en": "Slime Hall"
     },
     {
-      "ru": "Третий ярус. Пол вязкий от слизи: синие и красные слизни ползут от стен к стенам.",
-      "en": "The third level. The floor is sticky with slime: blue and red slimes crawl from wall to wall."
+      "ru": "Третий ярус — слизевой зал. Пол вязкий от слизи: синие и красные слизни ползут от стен к стенам. Наверху лестница на второй ярус.",
+      "en": "The third level — the slime hall. The floor is sticky with slime: blue and red slimes crawl from wall to wall. The stair above leads to the second level."
     },
     {
       "ru": "Склеп големов",
       "en": "Golem Crypt"
     },
     {
-      "ru": "Четвёртый ярус. Каменные големи и призраки: факел их не удерживает.",
-      "en": "The fourth level. Stone golems and ghosts: a torch will not hold them back."
+      "ru": "Четвёртый ярус — склеп големов. Каменные големи и призраки: факел их не удерживает. Наверху лестница на третий ярус.",
+      "en": "The fourth level — the golem crypt. Stone golems and ghosts: no torch holds them back. The stair above leads to the third level."
     },
     {
       "ru": "Печать спуска (ярус ${def.num})",
@@ -3544,43 +3592,43 @@
     },
     {
       "ru": "Дом трактирщика Хорта",
-      "en": "Hort the tavern keeper's house"
+      "en": "Hort the tavern keeper’s house"
     },
     {
       "ru": "Дом вдовы Марты",
-      "en": "Widow Marta's house"
+      "en": "Widow Marta’s house"
     },
     {
       "ru": "Дом красильщика",
-      "en": "The dyer's house"
+      "en": "The dyer’s house"
     },
     {
       "ru": "Дом старого Якова",
-      "en": "Old Yakov's house"
+      "en": "Old Yakov’s house"
     },
     {
       "ru": "Дом малышки Ани",
-      "en": "Little Anya's house"
+      "en": "Little Anya’s house"
     },
     {
       "ru": "Дом братьев-охотников",
-      "en": "The hunter brothers' house"
+      "en": "The hunter brothers’ house"
     },
     {
       "ru": "Дом прачки Веры",
-      "en": "Vera the washerwoman's house"
+      "en": "Vera the washerwoman’s house"
     },
     {
       "ru": "Дом старосты",
-      "en": "The elder's house"
+      "en": "The elder’s house"
     },
     {
       "ru": "Дом писаря Олега",
-      "en": "Oleg the scribe's house"
+      "en": "Oleg the scribe’s house"
     },
     {
       "ru": "Дом хранительницы",
-      "en": "The keeper's house"
+      "en": "The keeper’s house"
     },
     {
       "ru": "Ваш дом у опушки",
@@ -3616,7 +3664,7 @@
     },
     {
       "ru": "Мешки с зерном, бочки, а в углу — снопы прошлогодней ржи.",
-      "en": "Sacks of grain, barrels, and in the corner — sheaves of last year's rye."
+      "en": "Sacks of grain, barrels, and in the corner — sheaves of last year’s rye."
     },
     {
       "ru": "Сухие травы висят под потолком пучками. Пахнет сеном и жареным луком.",
@@ -3672,7 +3720,7 @@
     },
     {
       "ru": "Дом пустой: только кровать у стены и пыль на полу. Жильё придётся обустроить самому.",
-      "en": "The house is empty: only a bed against the wall and dust on the floor. You will have to furnish it yourself."
+      "en": "The house is empty: only a bed against the wall and dust on the floor. You’ll have to furnish it yourself."
     },
     {
       "ru": "Кровать грубо сколочена, но спать на ней можно. Одеяло пахнет пылью.",
@@ -3684,7 +3732,7 @@
     },
     {
       "ru": "Сундук не заперт: ценного в нём нет, только хозяйские запасы.",
-      "en": "The chest is not locked: there is nothing valuable in it, only household stores."
+      "en": "The chest isn’t locked: nothing valuable in it, only household stores."
     },
     {
       "ru": "Ткацкий станок остался от прежней хозяйки. Нити до сих пор натянуты — те самые, что она оставила.",
@@ -3708,7 +3756,7 @@
     },
     {
       "ru": "Пахнет пылью и старыми вещами. Сюда давно никто не заходил.",
-      "en": "It smells of dust and old things. Nobody has been here for years."
+      "en": "It smells of dust and old things. Nobody’s been here for years."
     },
     {
       "ru": "Осмотреть алтарь",
@@ -3719,20 +3767,12 @@
       "en": "Look at the censer"
     },
     {
-      "ru": "Подняться в склеп големов",
-      "en": "Climb to the Golem Crypt"
-    },
-    {
-      "ru": "Наверх, к склепу големов — это четвёртый ярус. Там пахнет железом и сыростью.",
-      "en": "Up, to the Golem Crypt — the fourth tier. It smells of iron and damp there."
-    },
-    {
       "ru": "Подняться в кристальный зал",
       "en": "Climb to the Crystal Hall"
     },
     {
       "ru": "Зал Врат — пятый, последний ярус. Здесь холоднее, и из глубины тянет чьим-то дыханием.",
-      "en": "The Gates Hall — the fifth and last tier. It is colder here, and someone’s breath drifts up from the depths."
+      "en": "The Gates Hall — the fifth and last tier. It’s colder here, and someone’s breath drifts up from the depths."
     },
     {
       "ru": "Осмотреть печь",

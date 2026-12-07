@@ -52,7 +52,7 @@ export const SAVE_VERSION = 1;
  * Записывается в каждый сейв. По нему видно, какой версией сохранение
  * сделано, и — главное — куда его можно перенести, если формат поменяется.
  */
-export const GAME_VERSION = '1.78';
+export const GAME_VERSION = '1.79';
 
 /** Полный бак факела — столько топлива он вмещает (см. `COMBAT.fuelMax`). */
 const COMBAT_MAX_FUEL = 100;
