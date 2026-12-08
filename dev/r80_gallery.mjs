@@ -36,7 +36,6 @@ const out = async (k, pitch, name) => {
   await shot(name);
 };
 
-await out(7.5, -0.12, 'r80-дом-фасад.png');
 await out(4.6, -0.22, 'r80-дом-крыльцо.png');
 await out(3.3, -0.8, 'r80-дом-настил.png');
 
