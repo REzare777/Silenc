@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { TEX_SCALE } from './textures.js';
 
 /* ------------------------------------------------------------------ *
  *  Геометрические помощники
@@ -153,7 +154,7 @@ export function gableEnds(w, d, h, scale = 1, roofD = null) {
 export function roofShell(w, d, h, opts = {}) {
   const overhang = opts.overhang ?? 0.4;
   const th = opts.thickness ?? 0.24;
-  const scale = opts.scale ?? 1.7;
+  const scale = opts.scale ?? TEX_SCALE.thatch;
   const W = w + overhang * 2, D = d + overhang * 2;
   const hw = W / 2, hd = D / 2;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -279,9 +280,15 @@ export class Builder {
     return this;
   }
 
-  /** box(w,h,d) с центром в (x,y,z) */
-  put(matKey, w, h, d, x, y, z, scale = 1, rot = null) {
-    const g = box(w, h, d, scale);
+  /**
+   * box(w,h,d) с центром в (x,y,z).
+   *
+   * Масштаб текстуры по умолчанию берётся из общей таблицы TEX_SCALE:
+   * один материал — один масштаб во всей деревне. Число можно задать
+   * явно, а 0 оставить «без масштабирования UV».
+   */
+  put(matKey, w, h, d, x, y, z, scale = null, rot = null) {
+    const g = box(w, h, d, scale ?? TEX_SCALE[matKey] ?? 1);
     const m = new THREE.Matrix4();
     if (rot) m.makeRotationFromEuler(new THREE.Euler(rot[0] || 0, rot[1] || 0, rot[2] || 0));
     m.setPosition(x, y, z);

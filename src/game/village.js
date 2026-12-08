@@ -34,6 +34,7 @@ import { felledClearing } from '../world/clearing.js';
 import { ribbonGeometry, smoothPolyline, resample } from './roadmesh.js';
 import { Embers } from '../world/particles.js';
 import { Builder, box, cyl, sphere, cone, mat } from '../world/geo.js';
+import { TEX_SCALE } from '../world/textures.js';
 import {
   LAYOUT, ryToFace, facadePos, tavernDoor, dungeonGate, dungeonTrail, distToDungeonTrail,
   PLAYER_HOME,
@@ -1294,7 +1295,7 @@ export function createVillage(ctx) {
     }
     // ступени, уходящие вниз в темноту
     for (let i = 0; i < 4; i++) {
-      B.put('stone', 2.6, 0.26, 0.7, 0, 0.13 - i * 0.26, 1.2 + i * 0.62, 1.2);
+      B.put('stone', 2.6, 0.26, 0.7, 0, 0.13 - i * 0.26, 1.2 + i * 0.62, TEX_SCALE.stone);
     }
 
     /* ================================================================
@@ -1309,9 +1310,9 @@ export function createVillage(ctx) {
     for (let i = 0; i < STEPS; i++) {
       const y = STEP_Y * (i + 1);
       const lz = -5.0 + i * STEP_Z;
-      B.put('stone', 3.2, y + 0.16, STEP_Z + 0.14, 0, (y + 0.16) / 2 - 0.08, lz, 1.2);
+      B.put('stone', 3.2, y + 0.16, STEP_Z + 0.14, 0, (y + 0.16) / 2 - 0.08, lz, TEX_SCALE.stone);
       // подступенок — ступенька видна сбоку
-      B.put('stoneDark', 3.2, 0.16, 0.22, 0, 0.08, lz + STEP_Z / 2, 1.2);
+      B.put('stoneDark', 3.2, 0.16, 0.22, 0, 0.08, lz + STEP_Z / 2, TEX_SCALE.stone);
       const w = facadePos(gate.x, gate.z, gate.ry, 0, lz, y);
       ctx.platforms.push({ cx: w.x, cz: w.z, hx: 1.6, hz: STEP_Z / 2 + 0.14, ang: gate.ry, y });
     }
@@ -1320,7 +1321,7 @@ export function createVillage(ctx) {
       for (let i = 0; i < STEPS; i++) {
         const y = STEP_Y * (i + 1);
         const lz = -5.0 + i * STEP_Z;
-        B.put('stoneDark', 0.34, 0.9, STEP_Z + 0.1, sx * 1.72, y + 0.45, lz, 1.2);
+        B.put('stoneDark', 0.34, 0.9, STEP_Z + 0.1, sx * 1.72, y + 0.45, lz, TEX_SCALE.stone);
         const w = facadePos(gate.x, gate.z, gate.ry, sx * 1.72, lz, y + 0.45);
         ctx.colliders.boxes.push({
           cx: w.x, cz: w.z, hx: 0.17, hz: STEP_Z / 2 + 0.05,
@@ -1331,11 +1332,11 @@ export function createVillage(ctx) {
     // площадка перед проёмом
     {
       const lz = -0.35;
-      B.put('stoneDark', 3.6, 0.4, 1.8, 0, 1.4, lz, 1.2);
+      B.put('stoneDark', 3.6, 0.4, 1.8, 0, 1.4, lz, TEX_SCALE.stone);
       const w = facadePos(gate.x, gate.z, gate.ry, 0, lz, 1.6);
       ctx.platforms.push({ cx: w.x, cz: w.z, hx: 1.8, hz: 0.9, ang: gate.ry, y: 1.6 });
       for (const sx of [-1, 1]) {
-        B.put('stone', 0.3, 1.0, 1.8, sx * 1.75, 2.1, lz, 1.2);
+        B.put('stone', 0.3, 1.0, 1.8, sx * 1.75, 2.1, lz, TEX_SCALE.stone);
         const r = facadePos(gate.x, gate.z, gate.ry, sx * 1.75, lz, 2.1);
         ctx.colliders.boxes.push({
           cx: r.x, cz: r.z, hx: 0.15, hz: 0.9, ang: gate.ry, y0: 1.6, y1: 2.6,
@@ -1353,17 +1354,17 @@ export function createVillage(ctx) {
     }
     // косяки проёма
     for (const sx of [-1, 1]) {
-      B.put('timber', 0.34, PROEM_H + 0.2, 0.5, sx * (PROEM_HW + 0.1), (PROEM_H + 0.2) / 2, 0.1, 1.2);
+      B.put('timber', 0.34, PROEM_H + 0.2, 0.5, sx * (PROEM_HW + 0.1), (PROEM_H + 0.2) / 2, 0.1, TEX_SCALE.timber);
     }
-    B.put('timber', PROEM_HW * 2 + 0.9, 0.36, 0.5, 0, PROEM_H + 0.2, 0.1, 1.2);
+    B.put('timber', PROEM_HW * 2 + 0.9, 0.36, 0.5, 0, PROEM_H + 0.2, 0.1, TEX_SCALE.timber);
 
     /* ================================================================
      *  ЩИТ С ПРЕДУПРЕЖДЕНИЕМ У ПОДНОЖИЯ
      *
      *  На доске — костяная эмблема: оленьей череп с рогами.
      * ================================================================ */
-    B.put('timber', 0.2, 1.7, 0.2, -2.9, 0.85, -4.9, 1.2);
-    B.put('plank', 1.7, 1.0, 0.12, -2.9, 1.5, -4.9, 1.2);
+    B.put('timber', 0.2, 1.7, 0.2, -2.9, 0.85, -4.9, TEX_SCALE.timber);
+    B.put('plank', 1.7, 1.0, 0.12, -2.9, 1.5, -4.9, TEX_SCALE.plank);
     B.put('iron', 0.6, 0.13, 0.07, -2.9, 1.74, -4.97, 1.2);
     B.put('iron', 1.35, 0.08, 0.07, -2.9, 1.3, -4.97, 1.2);
     // рога

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Builder, box, cyl, sphere, cone, torus, mat } from './geo.js';
 import { makeGlow, signMesh } from './props.js';
 import { TAVERN_WINDOWS } from './tavernPlan.js';
+import { TEX_SCALE } from './textures.js';
 
 /* ------------------------------------------------------------------
  *  «Уставший вепрь» — таверна: отдельная локация (интерьер)
@@ -82,12 +83,12 @@ export function buildTavernInterior(M, glowTex) {
   /* ================================================================
    *  ПОЛ
    * ================================================================ */
-  B.put('plank', W, 0.18, D, 0, -0.09, 0, 1.8);
+  B.put('plank', W, 0.18, D, 0, -0.09, 0, TEX_SCALE.plank);
   // каменная вытяжка перед очагом
   // каменная площадка перед очагом утоплена в пол: её нижняя грань
   // не должна лежать в сантиметре от плоскости пола
   B.put('cobble', 3.0, 0.1, 3.6, -5.9, 0.03, FIRE_Z, 1.6);
-  B.put('stone', 3.2, 0.14, 3.8, -5.9, 0.04, FIRE_Z, 1.6);
+  B.put('stone', 3.2, 0.14, 3.8, -5.9, 0.04, FIRE_Z, TEX_SCALE.stone);
 
   /* ================================================================
    *  СТЕНЫ: каменный цоколь, штукатурка, фахверк
@@ -323,15 +324,15 @@ export function buildTavernInterior(M, glowTex) {
     runZ(-hd + WALL, FIRE_Z - FIRE_OW, xW, 1);
     runZ(FIRE_Z + FIRE_OW, hd - WALL, xW, 1);
     // плинтус по всему периметру
-    B.put('timber', W - WALL, 0.15, 0.16, 0, 0.075, zS + 0.05, 1.2);
-    B.put('timber', W - WALL, 0.15, 0.16, 0, 0.075, zN - 0.05, 1.2);
-    B.put('timber', 0.16, 0.15, D - WALL, xE - 0.05, 0.075, 0, 1.2);
-    B.put('timber', 0.16, 0.15, D - WALL, xW + 0.05, 0.075, 0, 1.2);
+    B.put('timber', W - WALL, 0.15, 0.16, 0, 0.075, zS + 0.05, TEX_SCALE.timber);
+    B.put('timber', W - WALL, 0.15, 0.16, 0, 0.075, zN - 0.05, TEX_SCALE.timber);
+    B.put('timber', 0.16, 0.15, D - WALL, xE - 0.05, 0.075, 0, TEX_SCALE.timber);
+    B.put('timber', 0.16, 0.15, D - WALL, xW + 0.05, 0.075, 0, TEX_SCALE.timber);
     // верхняя обвязка обшивки
-    B.put('timber', W - WALL, 0.08, 0.12, 0, SK + 0.04, zS + 0.03, 1.2);
-    B.put('timber', W - WALL, 0.08, 0.12, 0, SK + 0.04, zN - 0.03, 1.2);
-    B.put('timber', 0.12, 0.08, D - WALL, xE - 0.03, SK + 0.04, 0, 1.2);
-    B.put('timber', 0.12, 0.08, D - WALL, xW + 0.03, SK + 0.04, 0, 1.2);
+    B.put('timber', W - WALL, 0.08, 0.12, 0, SK + 0.04, zS + 0.03, TEX_SCALE.timber);
+    B.put('timber', W - WALL, 0.08, 0.12, 0, SK + 0.04, zN - 0.03, TEX_SCALE.timber);
+    B.put('timber', 0.12, 0.08, D - WALL, xE - 0.03, SK + 0.04, 0, TEX_SCALE.timber);
+    B.put('timber', 0.12, 0.08, D - WALL, xW + 0.03, SK + 0.04, 0, TEX_SCALE.timber);
 
     // накладки на стойки с заклёпками — стойка читается как настоящая балка
     const faces = [];
@@ -347,7 +348,7 @@ export function buildTavernInterior(M, glowTex) {
       if (axis === 'z') {
         // накладка лежит на поверхности стойки, а не внутри неё
         const out = pz < 0 ? 1 : -1;
-        B.put('timber', post + 0.1, TOP - 0.1, 0.06, px, TOP / 2, pz + out * (post / 2 + 0.03), 1.2);
+        B.put('timber', post + 0.1, TOP - 0.1, 0.06, px, TOP / 2, pz + out * (post / 2 + 0.03), TEX_SCALE.timber);
         for (let y = 0.5; y < TOP - 0.3; y += 1.6) {
           B.add(cyl(0.032, 0.032, 0.05, 6), 'iron',
             mat(px, y, pz + out * (post / 2 + 0.06), Math.PI / 2, 0, 0));
@@ -356,7 +357,7 @@ export function buildTavernInterior(M, glowTex) {
         }
       } else {
         const out = px < 0 ? 1 : -1;
-        B.put('timber', 0.06, TOP - 0.1, post + 0.1, px + out * (post / 2 + 0.03), TOP / 2, pz, 1.2);
+        B.put('timber', 0.06, TOP - 0.1, post + 0.1, px + out * (post / 2 + 0.03), TOP / 2, pz, TEX_SCALE.timber);
         for (let y = 0.5; y < TOP - 0.3; y += 1.6) {
           B.add(cyl(0.032, 0.032, 0.05, 6), 'iron',
             mat(px + out * (post / 2 + 0.06), y, pz, 0, 0, Math.PI / 2));
@@ -370,7 +371,7 @@ export function buildTavernInterior(M, glowTex) {
   /* ================================================================
    *  ПОТОЛОК И БАЛКИ
    * ================================================================ */
-  B.put('plank', W, 0.16, D, 0, TOP + 0.08, 0, 1.8);
+  B.put('plank', W, 0.16, D, 0, TOP + 0.08, 0, TEX_SCALE.plank);
   for (let z = -hd + 1.1; z < hd - 0.6; z += 1.9) {
     B.put(frameKey, W - WALL, 0.34, 0.26, 0, TOP - 0.17, z, 1.2);
   }
@@ -387,11 +388,11 @@ export function buildTavernInterior(M, glowTex) {
     const OW = FIRE_OW, OH = FIRE_OH;
     const NX = FIRE_X - 0.28;                 // глубина ниши: здесь горит огонь
 
-    B.put('stoneDark', 0.12, OH + OW, 2.1, FIRE_X - 0.54, (OH + OW) / 2, FIRE_Z, 1.4);
+    B.put('stoneDark', 0.12, OH + OW, 2.1, FIRE_X - 0.54, (OH + OW) / 2, FIRE_Z, TEX_SCALE.stone);
     for (const s of [-1, 1]) {
-      B.put('stone', 0.9, OH + OW, 0.28, FIRE_X - 0.2, (OH + OW) / 2, FIRE_Z + s * (OW + 0.14), 1.4);
+      B.put('stone', 0.9, OH + OW, 0.28, FIRE_X - 0.2, (OH + OW) / 2, FIRE_Z + s * (OW + 0.14), TEX_SCALE.stone);
     }
-    B.put('stone', 1.0, 0.3, 2.6, FIRE_X - 0.25, OH + OW + 0.15, FIRE_Z, 1.4);
+    B.put('stone', 1.0, 0.3, 2.6, FIRE_X - 0.25, OH + OW + 0.15, FIRE_Z, TEX_SCALE.stone);
     // каминная доска (мантел)
     B.put(frameKey, 1.3, 0.16, 2.9, FIRE_X - 0.1, OH + OW + 0.38, FIRE_Z, 1.2);
     for (const s of [-1, 1]) {
@@ -482,18 +483,18 @@ export function buildTavernInterior(M, glowTex) {
       B.put(frameKey, 0.07, 0.1, pw - 0.1, fx - 0.03, 0.64 + 0.28, pz, 1.2);
       B.put(frameKey, 0.07, 0.1, pw - 0.1, fx - 0.03, 0.64 - 0.28, pz, 1.2);
       // сама филёнка — чуть глубже рамы
-      B.put('timber', 0.05, 0.52, pw - 0.2, fx + 0.01, 0.64, pz, 1.2);
+      B.put('timber', 0.05, 0.52, pw - 0.2, fx + 0.01, 0.64, pz, TEX_SCALE.timber);
     }
     // ---- фигурные торцы: рама, филёнка и «башмак» ----
     for (const tz of [z0 + 0.09, z1 - 0.09]) {
       const sgn = tz < cz ? -1 : 1;
       B.put(frameKey, bodyW - 0.16, 0.62, 0.08, CX, 0.62, tz + sgn * 0.05, 1.2);
-      B.put('timber', bodyW - 0.28, 0.48, 0.05, CX, 0.62, tz + sgn * 0.02, 1.2);
+      B.put('timber', bodyW - 0.28, 0.48, 0.05, CX, 0.62, tz + sgn * 0.02, TEX_SCALE.timber);
       B.put('oakDoor', bodyW + 0.1, 0.12, 0.16, CX, 0.2, tz, 1.4);
     }
     // ---- карниз под столешницей + столешница с выступом ----
     B.put(frameKey, bodyW + 0.16, 0.12, len + 0.12, CX, topY - 0.16, cz, 1.2);
-    B.put('plank', bodyW + 0.34, 0.13, len + 0.22, CX - 0.08, topY - 0.05, cz, 1.6);
+    B.put('plank', bodyW + 0.34, 0.13, len + 0.22, CX - 0.08, topY - 0.05, cz, TEX_SCALE.plank);
     // медная кайма по краю столешницы
     B.add(cyl(0.022, 0.022, len + 0.2, 8), 'brass', mat(CX - 0.25, topY + 0.01, cz, 0, Math.PI / 2));
     // ---- медный подножник (foot rail) для ног ----
@@ -505,7 +506,7 @@ export function buildTavernInterior(M, glowTex) {
 
     // ---- полки за стойкой ----
     for (const sy of [1.55, 2.05, 2.55]) {
-      B.put('plank', 0.55, 0.08, len + 0.6, hw - 0.55, sy, cz, 1.6);
+      B.put('plank', 0.55, 0.08, len + 0.6, hw - 0.55, sy, cz, TEX_SCALE.plank);
       for (const pz of [z0 + 0.4, cz, z1 - 0.4]) {
         B.put(frameKey, 0.12, 0.5, 0.12, hw - 0.55, sy - 0.28, pz, 1.2);
       }
@@ -597,13 +598,13 @@ export function buildTavernInterior(M, glowTex) {
     for (const s2 of [-1, 1]) {
       B.put('oakDoor', 0.56, 1.75, 0.08, VX, 0.88, VZ + s2 * 0.63, 1.4); // боковины
     }
-    B.put('plank', 0.66, 0.09, 1.4, VX, 1.81, VZ, 1.6);                  // верхняя плита
-    B.put('timber', 0.6, 0.1, 1.32, VX, 0.07, VZ, 1.2);                 // цоколь
+    B.put('plank', 0.66, 0.09, 1.4, VX, 1.81, VZ, TEX_SCALE.plank);                  // верхняя плита
+    B.put('timber', 0.6, 0.1, 1.32, VX, 0.07, VZ, TEX_SCALE.timber);                 // цоколь
     // средник с дверцей в левой части
-    B.put('timber', 0.52, 0.06, 1.2, VX, 0.92, VZ, 1.2);
+    B.put('timber', 0.52, 0.06, 1.2, VX, 0.92, VZ, TEX_SCALE.timber);
     // полки с бутылками — у переднего края, чтобы их было видно
     for (const sy of [0.48, 1.0, 1.5]) {
-      B.put('plank', 0.5, 0.05, 1.16, VX - 0.02, sy, VZ, 1.5);
+      B.put('plank', 0.5, 0.05, 1.16, VX - 0.02, sy, VZ, TEX_SCALE.plank);
       for (let i = 0; i < 4; i++) {
         const bz = VZ - 0.45 + i * 0.3;
         const h = 0.24 + (i % 2) * 0.06;
@@ -612,7 +613,7 @@ export function buildTavernInterior(M, glowTex) {
       }
     }
     // дверца, прислонённая сбоку, с медной ручкой
-    B.put('timber', 0.05, 1.3, 0.46, VX - 0.33, 0.72, VZ - 0.42, 1.2);
+    B.put('timber', 0.05, 1.3, 0.46, VX - 0.33, 0.72, VZ - 0.42, TEX_SCALE.timber);
     B.add(sphere(0.045, 8, 6), 'brass', mat(VX - 0.37, 0.78, VZ - 0.22));
     colliders.boxes.push({ cx: VX, cz: VZ, hx: 0.36, hz: 0.7, ang: 0, y0: 0, y1: 1.85 });
 
@@ -633,7 +634,7 @@ export function buildTavernInterior(M, glowTex) {
     {
       const cx2 = VX - 0.7, cz2 = VZ - 0.95;
       B.put('oakDoor', 0.5, 0.44, 0.62, cx2, 0.22, cz2, 1.4);
-      B.put('timber', 0.54, 0.07, 0.66, cx2, 0.45, cz2, 1.2);
+      B.put('timber', 0.54, 0.07, 0.66, cx2, 0.45, cz2, TEX_SCALE.timber);
       B.put('iron', 0.06, 0.42, 0.64, cx2, 0.22, cz2, 1);
       B.add(box(0.18, 0.12, 0.2), 'cloth', mat(cx2 - 0.04, 0.55, cz2 - 0.1));
       B.add(box(0.16, 0.1, 0.18), 'fabric2', mat(cx2 + 0.06, 0.53, cz2 + 0.12));
@@ -649,9 +650,9 @@ export function buildTavernInterior(M, glowTex) {
       // проём-наличники и перемычка
       for (const s2 of [-1, 1]) {
         B.put('timber', 0.22, BACK_DOOR_H + 0.3, 0.2, dx - 0.02,
-          (BACK_DOOR_H + 0.3) / 2, DOOR_Z + s2 * (BACK_DOOR_W / 2 + 0.1), 1.2);
+          (BACK_DOOR_H + 0.3) / 2, DOOR_Z + s2 * (BACK_DOOR_W / 2 + 0.1), TEX_SCALE.timber);
       }
-      B.put('timber', 0.22, 0.22, BACK_DOOR_W + 0.4, dx - 0.02, BACK_DOOR_H + 0.11, DOOR_Z, 1.2);
+      B.put('timber', 0.22, 0.22, BACK_DOOR_W + 0.4, dx - 0.02, BACK_DOOR_H + 0.11, DOOR_Z, TEX_SCALE.timber);
       // дубовая щеколда на косяке
       B.put('iron', 0.16, 0.13, 0.46, dx - 0.14, 1.02, DOOR_Z + BACK_DOOR_W / 2 + 0.04, 1);
       // кольцо на створке
@@ -711,26 +712,26 @@ export function buildTavernInterior(M, glowTex) {
       const sz0 = DOOR_Z - 1.9, sz1 = DOOR_Z + 1.7;
       const scx = hw + SEN_W / 2, scz = (sz0 + sz1) / 2;
       // пол и низкий навес
-      B.put('stone', SEN_W, 0.16, sz1 - sz0, scx, -0.08, scz, 1.6);
-      B.put('plank', SEN_W, 0.14, sz1 - sz0, scx, 2.32, scz, 1.2);
+      B.put('stone', SEN_W, 0.16, sz1 - sz0, scx, -0.08, scz, TEX_SCALE.stone);
+      B.put('plank', SEN_W, 0.14, sz1 - sz0, scx, 2.32, scz, TEX_SCALE.plank);
       // южная и северная стенки сеней
-      B.put('stone', SEN_W, 2.4, 0.3, scx, 1.2, sz0 - 0.15, 1.6);
-      B.put('stone', SEN_W, 2.4, 0.3, scx, 1.2, sz1 + 0.15, 1.6);
+      B.put('stone', SEN_W, 2.4, 0.3, scx, 1.2, sz0 - 0.15, TEX_SCALE.stone);
+      B.put('stone', SEN_W, 2.4, 0.3, scx, 1.2, sz1 + 0.15, TEX_SCALE.stone);
       // восточная стена сеней — с проёмом наружу
       const ox = hw + SEN_W + 0.15;
       const oz0 = DOOR_Z - 0.6, oz1 = DOOR_Z + 0.6;
-      B.put('stone', 0.3, 2.4, oz0 - sz0, ox, 1.2, (sz0 + oz0) / 2, 1.6);
-      B.put('stone', 0.3, 2.4, sz1 - oz1, ox, 1.2, (oz1 + sz1) / 2, 1.6);
-      B.put('stone', 0.3, 2.4 - 2.05, oz1 - oz0, ox, 2.05 + (2.4 - 2.05) / 2, DOOR_Z, 1.6);
+      B.put('stone', 0.3, 2.4, oz0 - sz0, ox, 1.2, (sz0 + oz0) / 2, TEX_SCALE.stone);
+      B.put('stone', 0.3, 2.4, sz1 - oz1, ox, 1.2, (oz1 + sz1) / 2, TEX_SCALE.stone);
+      B.put('stone', 0.3, 2.4 - 2.05, oz1 - oz0, ox, 2.05 + (2.4 - 2.05) / 2, DOOR_Z, TEX_SCALE.stone);
       // косяки и створка наружу
       for (const s2 of [-1, 1]) {
-        B.put('timber', 0.26, 2.2, 0.18, ox, 1.05, DOOR_Z + s2 * 0.66, 1.2);
+        B.put('timber', 0.26, 2.2, 0.18, ox, 1.05, DOOR_Z + s2 * 0.66, TEX_SCALE.timber);
       }
-      B.put('timber', 0.26, 0.18, 1.5, ox, 2.16, DOOR_Z, 1.2);
-      B.put('plank', 0.08, 2.0, 1.06, ox + 0.14, 1.0, DOOR_Z, 1.3);
+      B.put('timber', 0.26, 0.18, 1.5, ox, 2.16, DOOR_Z, TEX_SCALE.timber);
+      B.put('plank', 0.08, 2.0, 1.06, ox + 0.14, 1.0, DOOR_Z, TEX_SCALE.plank);
       B.add(torus(0.08, 0.022, 5, 10), 'iron', mat(ox + 0.2, 1.0, DOOR_Z + 0.38, 0, Math.PI / 2));
       // ступень наружу
-      B.put('stone', 0.7, 0.18, 1.6, ox + 0.45, 0.09, DOOR_Z, 1.2);
+      B.put('stone', 0.7, 0.18, 1.6, ox + 0.45, 0.09, DOOR_Z, TEX_SCALE.stone);
       // бочки, дрова и полка в сенях
       B.add(cyl(0.36, 0.4, 0.78, 12), 'plank', mat(hw + 0.75, 0.39, sz0 + 0.7));
       B.add(torus(0.37, 0.035, 5, 14), 'iron', mat(hw + 0.75, 0.5, sz0 + 0.7, 0, Math.PI / 2));
@@ -739,7 +740,7 @@ export function buildTavernInterior(M, glowTex) {
         B.add(cyl(0.09, 0.09, 0.7, 6), 'timber',
           mat(hw + 0.55 + (i % 2) * 0.2, 0.14 + Math.floor(i / 2) * 0.18, sz1 - 0.7, 0, 0, Math.PI / 2));
       }
-      B.put('plank', 0.34, 0.08, 1.4, hw + 0.25, 1.55, scz, 1.2);
+      B.put('plank', 0.34, 0.08, 1.4, hw + 0.25, 1.55, scz, TEX_SCALE.plank);
       for (let i = 0; i < 3; i++) {
         B.add(cyl(0.09, 0.1, 0.24, 8), 'greenCloth',
           mat(hw + 0.25, 1.71, scz - 0.45 + i * 0.45));
@@ -814,7 +815,7 @@ export function buildTavernInterior(M, glowTex) {
     ];
     for (const [x0, x1, z0, z1] of segs) {
       const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-      B.put('plank', x1 - x0, 0.16, z1 - z0, cx, H1 - 0.08, cz, 1.7);
+      B.put('plank', x1 - x0, 0.16, z1 - z0, cx, H1 - 0.08, cz, TEX_SCALE.plank);
       platforms.push({ cx, cz, hx: (x1 - x0) / 2, hz: (z1 - z0) / 2, ang: 0, y: H1, only: true });
     }
     // балки под настилом
@@ -1001,7 +1002,7 @@ export function buildTavernInterior(M, glowTex) {
         const lz = cz + 0.34;
         B.put('oakDoor', 0.07, leafH, leafW, hx, H1 + leafH / 2, lz, 1.1);
         for (const t of [-0.26, 0.26]) {
-          B.put('timber', 0.09, leafH - 0.12, 0.08, hx, H1 + leafH / 2, lz + t * leafW * 0.9, 1.1);
+          B.put('timber', 0.09, leafH - 0.12, 0.08, hx, H1 + leafH / 2, lz + t * leafW * 0.9, TEX_SCALE.timber);
         }
         for (const hy of [0.45, leafH - 0.45]) {
           B.put('iron', 0.1, 0.1, 0.16, hx, H1 + hy, cz + 0.14, 1);
@@ -1138,20 +1139,20 @@ export function buildTavernInterior(M, glowTex) {
       {
         // ---- каркас: четыре борта и четыре ножки ----
         for (const sx of [-1, 1]) {
-          B.put('timber', 0.08, 0.18, KW, bx + sx * (KL / 2 - 0.04), H1 + 0.31, bz, 1.2);
+          B.put('timber', 0.08, 0.18, KW, bx + sx * (KL / 2 - 0.04), H1 + 0.31, bz, TEX_SCALE.timber);
         }
         for (const sz of [-1, 1]) {
-          B.put('timber', KL - 0.08, 0.18, 0.08, bx, H1 + 0.31, bz + sz * (KW / 2 - 0.04), 1.2);
+          B.put('timber', KL - 0.08, 0.18, 0.08, bx, H1 + 0.31, bz + sz * (KW / 2 - 0.04), TEX_SCALE.timber);
         }
         for (const sx of [-1, 1]) {
           for (const sz of [-1, 1]) {
             B.put('timber', 0.14, 0.55, 0.14,
-              bx + sx * (KL / 2 - 0.09), H1 + 0.27, bz + sz * (KW / 2 - 0.07), 1.2);
+              bx + sx * (KL / 2 - 0.09), H1 + 0.27, bz + sz * (KW / 2 - 0.07), TEX_SCALE.timber);
           }
         }
         // ---- изголовье у западной перегородки: доска и карниз сверху ----
         B.put('oakDoor', 0.12, 0.9, KW + 0.06, bx - KL / 2 + 0.06, H1 + 0.72, bz, 1.2);
-        B.put('timber', 0.16, 0.1, KW + 0.12, bx - KL / 2 + 0.06, H1 + 1.22, bz, 1.2);
+        B.put('timber', 0.16, 0.1, KW + 0.12, bx - KL / 2 + 0.06, H1 + 1.22, bz, TEX_SCALE.timber);
         // ---- матрас ----
         B.put('cloth', KL - 0.24, 0.18, KW - 0.16, bx, H1 + 0.49, bz, 1.4);
         // ---- простыня: верхняя половина, натянута на матрас ----
@@ -1173,10 +1174,10 @@ export function buildTavernInterior(M, glowTex) {
       // остаётся свободным.
       const tx = part.x1 - 0.36, tz = RZ0 + 0.55;
       {
-        B.put('plank', 0.5, 0.07, 0.42, tx, H1 + 0.62, tz, 1.4);
+        B.put('plank', 0.5, 0.07, 0.42, tx, H1 + 0.62, tz, TEX_SCALE.plank);
         for (const s of [-1, 1]) {
-          B.put('timber', 0.07, 0.6, 0.07, tx + s * 0.18, H1 + 0.31, tz, 1.2);
-          B.put('timber', 0.07, 0.6, 0.07, tx, H1 + 0.31, tz + s * 0.15, 1.2);
+          B.put('timber', 0.07, 0.6, 0.07, tx + s * 0.18, H1 + 0.31, tz, TEX_SCALE.timber);
+          B.put('timber', 0.07, 0.6, 0.07, tx, H1 + 0.31, tz + s * 0.15, TEX_SCALE.timber);
         }
         B.add(cyl(0.045, 0.05, 0.18, 8), 'cloth', mat(tx - 0.12, H1 + 0.74, tz));
         B.add(cyl(0.085, 0.1, 0.045, 10), 'brass', mat(tx - 0.12, H1 + 0.65, tz));
@@ -1201,7 +1202,7 @@ export function buildTavernInterior(M, glowTex) {
         // сундук в западном углу у входа — проём не перекрывает
         const chx = part.x0 + 0.55, chz = RZ0 + 0.42;
         B.put('oakDoor', 0.8, 0.42, 0.52, chx, H1 + 0.21, chz, 1.4);
-        B.put('timber', 0.84, 0.07, 0.56, chx, H1 + 0.45, chz, 1.2);
+        B.put('timber', 0.84, 0.07, 0.56, chx, H1 + 0.45, chz, TEX_SCALE.timber);
         B.put('iron', 0.1, 0.42, 0.56, chx, H1 + 0.21, chz, 1);
         colliders.boxes.push({ cx: chx, cz: chz, hx: 0.4, hz: 0.26, ang: 0, y0: H1, y1: H1 + 0.5 });
       }
@@ -1215,7 +1216,7 @@ export function buildTavernInterior(M, glowTex) {
       // ---- ночник на стойке у кровати ----
       {
         const nx = bx + 0.3, nz = bz - KW / 2 - 0.28;
-        B.put('timber', 0.1, 1.25, 0.1, nx, H1 + 0.62, nz, 1.2);
+        B.put('timber', 0.1, 1.25, 0.1, nx, H1 + 0.62, nz, TEX_SCALE.timber);
         B.put('iron', 0.16, 0.06, 0.16, nx, H1 + 1.28, nz, 1);
         B.add(cyl(0.035, 0.04, 0.14, 7), 'cloth', mat(nx, H1 + 1.38, nz));
         B.add(cyl(0.018, 0.022, 0.07, 6), 'lampGlass', mat(nx, H1 + 1.5, nz));
@@ -1245,7 +1246,7 @@ export function buildTavernInterior(M, glowTex) {
       // сундуки у стены ниш, в промежутках между дверями
       for (const [cx, cz] of [[0.0, 5.32], [3.4, 5.32]]) {
         B.put('oakDoor', 0.86, 0.44, 0.52, cx, H1 + 0.22, cz, 1.4);
-        B.put('timber', 0.9, 0.07, 0.56, cx, H1 + 0.47, cz, 1.2);
+        B.put('timber', 0.9, 0.07, 0.56, cx, H1 + 0.47, cz, TEX_SCALE.timber);
         B.put('iron', 0.1, 0.44, 0.56, cx, H1 + 0.22, cz, 1);
         B.add(cyl(0.09, 0.1, 0.14, 9), 'cloth', mat(cx + 0.2, H1 + 0.55, cz - 0.05));
         B.add(cyl(0.05, 0.055, 0.13, 8), 'bottle1', mat(cx - 0.18, H1 + 0.55, cz + 0.06));
@@ -1263,7 +1264,7 @@ export function buildTavernInterior(M, glowTex) {
       { x: 5.5, z: 1.5, w: 1.5, d: 1.0 },
     ];
     for (const t of wingTables) {
-      B.put('plank', t.w, 0.1, t.d, t.x, H1 + 0.78, t.z, 1.6);
+      B.put('plank', t.w, 0.1, t.d, t.x, H1 + 0.78, t.z, TEX_SCALE.plank);
       for (const sx of [-1, 1]) {
         B.put(frameKey, 0.16, 0.74, t.d - 0.2, t.x + sx * (t.w / 2 - 0.18), H1 + 0.37, t.z, 1.2);
       }
@@ -1271,7 +1272,7 @@ export function buildTavernInterior(M, glowTex) {
       colliders.boxes.push({ cx: t.x, cz: t.z, hx: t.w / 2, hz: t.d / 2, ang: 0, y0: H1, y1: H1 + 0.85 });
       // лавки
       for (const sz of [-1, 1]) {
-        B.put('plank', t.w - 0.2, 0.1, 0.36, t.x, H1 + 0.46, t.z + sz * (t.d / 2 + 0.4), 1.6);
+        B.put('plank', t.w - 0.2, 0.1, 0.36, t.x, H1 + 0.46, t.z + sz * (t.d / 2 + 0.4), TEX_SCALE.plank);
         for (const sx of [-1, 1]) {
           B.put(frameKey, 0.12, 0.44, 0.28, t.x + sx * (t.w / 2 - 0.3), H1 + 0.22, t.z + sz * (t.d / 2 + 0.4), 1.2);
         }
@@ -1312,7 +1313,7 @@ export function buildTavernInterior(M, glowTex) {
       // полка с кружками и свечой
       {
         const sz = 2.9, sy = H1 + 0.95;
-        B.put('plank', 0.32, 0.07, 1.5, wx + 0.16, sy, sz, 1.5);
+        B.put('plank', 0.32, 0.07, 1.5, wx + 0.16, sy, sz, TEX_SCALE.plank);
         for (const oz of [-0.6, 0.6]) {
           B.put(frameKey, 0.1, 0.3, 0.1, wx + 0.02, sy - 0.16, sz + oz, 1.2);
         }
@@ -1358,7 +1359,7 @@ export function buildTavernInterior(M, glowTex) {
         colliders.circles.push({ x: sx, z: sz, r: 0.24, y0: 0, y1: 0.55 });
       }
     } else {
-      B.put('plank', t.w, 0.1, t.d, t.x, 0.78, t.z, 1.6);
+      B.put('plank', t.w, 0.1, t.d, t.x, 0.78, t.z, TEX_SCALE.plank);
       for (const sx of [-1, 1]) {
         B.put(frameKey, 0.16, 0.74, t.d - 0.2, t.x + sx * (t.w / 2 - 0.2), 0.37, t.z, 1.2);
         B.put(frameKey, 0.14, 0.5, 0.14, t.x + sx * (t.w / 2 - 0.2), 0.25, t.z + t.d / 2 - 0.25, 1.2);
@@ -1367,7 +1368,7 @@ export function buildTavernInterior(M, glowTex) {
       colliders.boxes.push({ cx: t.x, cz: t.z, hx: t.w / 2, hz: t.d / 2, ang: 0, y0: 0, y1: 0.85 });
       // лавки
       for (const sz of [-1, 1]) {
-        B.put('plank', t.w - 0.3, 0.1, 0.4, t.x, 0.46, t.z + sz * (t.d / 2 + 0.45), 1.6);
+        B.put('plank', t.w - 0.3, 0.1, 0.4, t.x, 0.46, t.z + sz * (t.d / 2 + 0.45), TEX_SCALE.plank);
         for (const sx of [-1, 1]) {
           B.put(frameKey, 0.14, 0.44, 0.32, t.x + sx * (t.w / 2 - 0.35), 0.22, t.z + sz * (t.d / 2 + 0.45), 1.2);
         }
@@ -1418,7 +1419,7 @@ export function buildTavernInterior(M, glowTex) {
       // гриф с наковальней
       B.add(cyl(0.03, 0.05, 0.82, 8), 'oakDoor', mat(lx + 0.14, 2.46, lz));
       B.add(box(0.05, 0.11, 0.17), 'timber', mat(lx + 0.14, 2.9, lz));
-      B.put('timber', 0.06, 0.09, 0.32, lx + 0.14, 2.85, lz, 1.2);
+      B.put('timber', 0.06, 0.09, 0.32, lx + 0.14, 2.85, lz, TEX_SCALE.timber);
       // колышки
       for (let i = 0; i < 3; i++) {
         B.add(cyl(0.012, 0.012, 0.12, 4), 'timber',
@@ -1458,8 +1459,8 @@ export function buildTavernInterior(M, glowTex) {
     const STOVE_X = -4.6, STOVE_Z = KZ - 0.75;  // печь у северной стены
 
     // ---- печь-плита с котлом ----
-    B.put('stone', 2.2, 1.1, 1.3, STOVE_X, 0.55, STOVE_Z, 1.6);
-    B.put('stone', 2.4, 0.18, 1.5, STOVE_X, 1.18, STOVE_Z, 1.6);
+    B.put('stone', 2.2, 1.1, 1.3, STOVE_X, 0.55, STOVE_Z, TEX_SCALE.stone);
+    B.put('stone', 2.4, 0.18, 1.5, STOVE_X, 1.18, STOVE_Z, TEX_SCALE.stone);
     B.put('cobble', 1.0, 0.14, 0.9, STOVE_X, 1.32, STOVE_Z, 1.6);
     // топка с огнём
     B.put('dark', 0.9, 0.7, 0.12, STOVE_X, 0.42, STOVE_Z - 0.62, 1);
@@ -1480,13 +1481,13 @@ export function buildTavernInterior(M, glowTex) {
     // ---- рабочий стол повара ----
     {
       const tx = 0.6, tz = 7.0;
-      B.put('plank', 2.4, 0.12, 0.9, tx, 0.86, tz, 1.7);
+      B.put('plank', 2.4, 0.12, 0.9, tx, 0.86, tz, TEX_SCALE.plank);
       for (const sx of [-1, 1]) {
         for (const sz of [-1, 1]) {
-          B.put('timber', 0.16, 0.8, 0.16, tx + sx * 1.0, 0.4, tz + sz * 0.32, 1.2);
+          B.put('timber', 0.16, 0.8, 0.16, tx + sx * 1.0, 0.4, tz + sz * 0.32, TEX_SCALE.timber);
         }
       }
-      B.put('timber', 2.0, 0.1, 0.12, tx, 0.32, tz, 1.2);
+      B.put('timber', 2.0, 0.1, 0.12, tx, 0.32, tz, TEX_SCALE.timber);
       // хлеб, миска, нож
       B.add(cyl(0.16, 0.18, 0.14, 9), 'hay', mat(tx - 0.6, 0.99, tz - 0.1));
       B.add(cyl(0.17, 0.13, 0.09, 12), 'cloth', mat(tx + 0.3, 0.97, tz + 0.1));
@@ -1497,7 +1498,7 @@ export function buildTavernInterior(M, glowTex) {
     // ---- стеллаж с утварью у северной стены ----
     for (let r = 0; r < 2; r++) {
       const y = 1.25 + r * 0.62;
-      B.put('plank', 3.4, 0.07, 0.42, 1.6, y, KZ - 0.28, 1.6);
+      B.put('plank', 3.4, 0.07, 0.42, 1.6, y, KZ - 0.28, TEX_SCALE.plank);
       for (const sx of [-1, 1]) {
         B.put(frameKey, 0.12, 1.9, 0.3, 1.6 + sx * 1.6, 0.95, KZ - 0.28, 1.2);
       }
@@ -1531,24 +1532,24 @@ export function buildTavernInterior(M, glowTex) {
       B.add(cyl(0.015, 0.015, 0.22, 5), 'iron', mat(x, 2.35, 7.0));
       B.add(cyl(0.09, 0.07, 0.12, 9), 'iron', mat(x, 2.2, 7.0));
     }
-    B.put('timber', 3.0, 0.1, 0.12, 0.6, 2.47, 7.0, 1.2);
+    B.put('timber', 3.0, 0.1, 0.12, 0.6, 2.47, 7.0, TEX_SCALE.timber);
 
     // ---- общий стол трактира в середине зала ----
     {
       const tx = -0.6, tz = 4.4;
-      B.put('plank', 2.6, 0.14, 1.0, tx, 0.8, tz, 1.7);
+      B.put('plank', 2.6, 0.14, 1.0, tx, 0.8, tz, TEX_SCALE.plank);
       for (const sx of [-1, 1]) {
         for (const sz of [-1, 1]) {
-          B.put('timber', 0.18, 0.74, 0.18, tx + sx * 1.1, 0.37, tz + sz * 0.36, 1.2);
+          B.put('timber', 0.18, 0.74, 0.18, tx + sx * 1.1, 0.37, tz + sz * 0.36, TEX_SCALE.timber);
         }
       }
-      B.put('timber', 2.2, 0.12, 0.16, tx, 0.3, tz, 1.2);
+      B.put('timber', 2.2, 0.12, 0.16, tx, 0.3, tz, TEX_SCALE.timber);
       // лавки вдоль стола
       for (const sz of [-1, 1]) {
         const bz = tz + sz * 0.92;
-        B.put('plank', 2.6, 0.12, 0.42, tx, 0.46, bz, 1.7);
+        B.put('plank', 2.6, 0.12, 0.42, tx, 0.46, bz, TEX_SCALE.plank);
         for (const sx of [-1, 1]) {
-          B.put('timber', 0.14, 0.44, 0.3, tx + sx * 1.1, 0.22, bz, 1.2);
+          B.put('timber', 0.14, 0.44, 0.3, tx + sx * 1.1, 0.22, bz, TEX_SCALE.timber);
         }
         colliders.boxes.push({
           cx: tx, cz: bz, hx: 1.3, hz: 0.22, ang: 0, y0: 0, y1: 0.52,
@@ -1650,14 +1651,14 @@ export function buildTavernInterior(M, glowTex) {
       }
       // тёмная подшивка по низу полотна
       B.put('timber', axis === 'z' ? 0.06 : PW + 0.02, 0.1, axis === 'z' ? PW + 0.02 : 0.06,
-        x + fx * 0.05, y - PH / 2 + 0.03, z + fz * 0.05, 1.2);
+        x + fx * 0.05, y - PH / 2 + 0.03, z + fz * 0.05, TEX_SCALE.timber);
 
       // ---- ламбрекен: объёмная планка с оборкой, выступает вперёд ----
       B.put(green ? 'greenB' : 'curtainB',
         axis === 'z' ? 0.16 : PW + 0.12, 0.42, axis === 'z' ? PW + 0.12 : 0.16,
         x + fx * 0.12, y + PH / 2 - 0.16, z + fz * 0.12, 1.4);
       B.put('timber', axis === 'z' ? 0.19 : PW + 0.22, 0.08, axis === 'z' ? PW + 0.22 : 0.19,
-        x + fx * 0.13, y + PH / 2 + 0.08, z + fz * 0.13, 1.2);
+        x + fx * 0.13, y + PH / 2 + 0.08, z + fz * 0.13, TEX_SCALE.timber);
 
       // ---- кольца на карнизе: ровно по ширине полотна ----
       // кольца висят на карнизе: их плоскость перпендикулярна карнизу,

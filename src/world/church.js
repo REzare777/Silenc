@@ -19,6 +19,7 @@
 import * as THREE from 'three';
 import { Builder, box, cyl, sphere, cone, torus, mat, plane } from './geo.js';
 import { Motes } from './particles.js';
+import { TEX_SCALE } from './textures.js';
 
 /* ---------------- неф ---------------- */
 const W = 9;          // ширина нефа
@@ -100,17 +101,17 @@ export function buildChurchInterior(M, glowTex) {
   const SC = { x: 0, z: TZ0 + 3.7 };                 // центр винтовой лестницы
   {
     // пол звонарной — каменные плиты, кое-где растрескавшиеся
-    B.put('stone', TW, 0.16, TW, 0, -0.08, TZ, 1.6);
+    B.put('stone', TW, 0.16, TW, 0, -0.08, TZ, TEX_SCALE.stone);
     // западная и восточная стены — толстые, с пилястрами
-    B.put('stone', T, TH, TW + T * 2, TX0 - T / 2, TH / 2, TZ, 1.6);
-    B.put('stone', T, TH, TW + T * 2, TX1 + T / 2, TH / 2, TZ, 1.6);
+    B.put('stone', T, TH, TW + T * 2, TX0 - T / 2, TH / 2, TZ, TEX_SCALE.stone);
+    B.put('stone', T, TH, TW + T * 2, TX1 + T / 2, TH / 2, TZ, TEX_SCALE.stone);
     // вертикальные пилястры вдоль стен: башня читается как башня
     for (const sx of [-1, 1]) {
       for (let i = 0; i < 4; i++) {
         const pz = TZ0 + 1.2 + i * 2.2;
-        B.put('stoneDark', 0.34, TH - 0.6, 0.5, sx * (TW / 2 - 0.17), (TH - 0.6) / 2, pz, 1.2);
-        B.put('stoneDark', 0.44, 0.26, 0.6, sx * (TW / 2 - 0.17), TH - 0.75, pz, 1.2);
-        B.put('stoneDark', 0.44, 0.3, 0.6, sx * (TW / 2 - 0.17), 0.15, pz, 1.2);
+        B.put('stoneDark', 0.34, TH - 0.6, 0.5, sx * (TW / 2 - 0.17), (TH - 0.6) / 2, pz, TEX_SCALE.stone);
+        B.put('stoneDark', 0.44, 0.26, 0.6, sx * (TW / 2 - 0.17), TH - 0.75, pz, TEX_SCALE.stone);
+        B.put('stoneDark', 0.44, 0.3, 0.6, sx * (TW / 2 - 0.17), 0.15, pz, TEX_SCALE.stone);
       }
     }
     // южная стена звонарной — общая с нефом.
@@ -120,17 +121,17 @@ export function buildChurchInterior(M, glowTex) {
     // навешена дверь с башенной стороны: та же дверь, что и в неф, только
     // с другой стороны. Через неё и делается переход туда-обратно.
     {
-      B.put('stone', TW, TH, T, 0, TH / 2, TZ0 - T / 2, 1.6);
+      B.put('stone', TW, TH, T, 0, TH / 2, TZ0 - T / 2, TEX_SCALE.stone);
       colliders.boxes.push({ cx: 0, cz: TZ0 - T / 2, hx: TW / 2, hz: T / 2, ang: 0 });
       // косяки и перемычка — перед стеной, чтобы не пересекать кладку
       const JD = 0.22;
       const face = TZ0;                       // внутренняя грань стены (в башню)
       for (const sx of [-1, 1]) {
-        B.put('stoneDark', 0.4, 3.2, JD, ARK_X + sx * (ARK_W / 2 + 0.2), 1.6, face + JD / 2, 1.2);
+        B.put('stoneDark', 0.4, 3.2, JD, ARK_X + sx * (ARK_W / 2 + 0.2), 1.6, face + JD / 2, TEX_SCALE.stone);
       }
       // перемычка шириной ровно на проём + косяки: раньше она была шире
       // косяков на 0,2 м с каждой стороны и налезала на угол нефа
-      B.put('stoneDark', ARK_W + 0.8, 0.36, JD, ARK_X, 3.38, face + JD / 2, 1.2);
+      B.put('stoneDark', ARK_W + 0.8, 0.36, JD, ARK_X, 3.38, face + JD / 2, TEX_SCALE.stone);
       // дверь с башенной стороны: то же полотно, что и в неф
       const leafW = ARK_W + 0.06;
       const leafH = 3.0;
@@ -155,13 +156,13 @@ export function buildChurchInterior(M, glowTex) {
     {
       const sideW = (TW + T * 2 - NAVE_DOOR_W) / 2;
       const sideX = NAVE_DOOR_W / 2 + sideW / 2;
-      B.put('stone', sideW, TH, T, -sideX, TH / 2, TZ1 + T / 2, 1.6);
-      B.put('stone', sideW, TH, T, sideX, TH / 2, TZ1 + T / 2, 1.6);
-      B.put('stone', NAVE_DOOR_W, TH - 2.6, T, 0, 2.6 + (TH - 2.6) / 2, TZ1 + T / 2, 1.6);
+      B.put('stone', sideW, TH, T, -sideX, TH / 2, TZ1 + T / 2, TEX_SCALE.stone);
+      B.put('stone', sideW, TH, T, sideX, TH / 2, TZ1 + T / 2, TEX_SCALE.stone);
+      B.put('stone', NAVE_DOOR_W, TH - 2.6, T, 0, 2.6 + (TH - 2.6) / 2, TZ1 + T / 2, TEX_SCALE.stone);
       // каменный косяк с профилем
-      B.put('stoneDark', 0.34, 2.7, 0.5, -NAVE_DOOR_W / 2 - 0.17, 1.35, TZ1 + 0.2, 1.2);
-      B.put('stoneDark', 0.34, 2.7, 0.5, NAVE_DOOR_W / 2 + 0.17, 1.35, TZ1 + 0.2, 1.2);
-      B.put('stoneDark', NAVE_DOOR_W + 0.9, 0.3, 0.56, 0, 2.78, TZ1 + 0.2, 1.2);
+      B.put('stoneDark', 0.34, 2.7, 0.5, -NAVE_DOOR_W / 2 - 0.17, 1.35, TZ1 + 0.2, TEX_SCALE.stone);
+      B.put('stoneDark', 0.34, 2.7, 0.5, NAVE_DOOR_W / 2 + 0.17, 1.35, TZ1 + 0.2, TEX_SCALE.stone);
+      B.put('stoneDark', NAVE_DOOR_W + 0.9, 0.3, 0.56, 0, 2.78, TZ1 + 0.2, TEX_SCALE.stone);
       // дубовая створка: вертикальные доски, накладки, петли и кольцо
       {
         const nb = 7, bw = NAVE_DOOR_W / nb;
@@ -171,7 +172,7 @@ export function buildChurchInterior(M, glowTex) {
         }
         // три железные обвязки
         for (const by of [0.42, 1.24, 2.16]) {
-          B.put('timber', NAVE_DOOR_W + 0.06, 0.15, 0.05, 0, by, TZ1 + 0.17, 1.1);
+          B.put('timber', NAVE_DOOR_W + 0.06, 0.15, 0.05, 0, by, TZ1 + 0.17, TEX_SCALE.timber);
           for (let i = 0; i < 5; i++) {
             B.add(sphere(0.035, 6, 5), 'brass',
               mat(-NAVE_DOOR_W / 2 + 0.16 + i * ((NAVE_DOOR_W - 0.32) / 4), by, TZ1 + 0.2));
@@ -182,7 +183,7 @@ export function buildChurchInterior(M, glowTex) {
           B.put('iron', 0.22, 0.16, 0.06, -NAVE_DOOR_W / 2 + 0.1, by, TZ1 + 0.17, 1);
         }
       }
-      B.put('timber', NAVE_DOOR_W + 0.1, 0.16, 0.18, 0, 1.55, TZ1 + 0.05, 1.1);
+      B.put('timber', NAVE_DOOR_W + 0.1, 0.16, 0.18, 0, 1.55, TZ1 + 0.05, TEX_SCALE.timber);
       B.add(torus(0.1, 0.025, 5, 10), 'iron', mat(0.5, 1.25, TZ1 + 0.02, 0, Math.PI / 2));
       B.put('iron', 0.16, 0.26, 0.06, 0.5, 1.25, TZ1 + 0.06, 1);
       colliders.boxes.push({ cx: -sideX, cz: TZ1 + T / 2, hx: sideW / 2, hz: T / 2, ang: 0 });
@@ -191,18 +192,18 @@ export function buildChurchInterior(M, glowTex) {
       colliders.boxes.push({ cx: 0, cz: TZ1 + T / 2, hx: NAVE_DOOR_W / 2, hz: T / 2, ang: 0 });
     }
     // верх башни: дощатый настил с крестовыми балками
-    B.put('plank', TW + T * 2, 0.2, TW + T * 2, 0, TH - 0.1, TZ, 1.2);
+    B.put('plank', TW + T * 2, 0.2, TW + T * 2, 0, TH - 0.1, TZ, TEX_SCALE.plank);
     for (const s2 of [-1, 1]) {
-      B.put('timber', TW + T * 2, 0.26, 0.26, 0, TH - 0.32, TZ + s2 * (TW / 2 - 0.4), 1.2);
-      B.put('timber', 0.26, 0.26, TW + T * 2, s2 * (TW / 2 - 0.4), TH - 0.32, TZ, 1.2);
+      B.put('timber', TW + T * 2, 0.26, 0.26, 0, TH - 0.32, TZ + s2 * (TW / 2 - 0.4), TEX_SCALE.timber);
+      B.put('timber', 0.26, 0.26, TW + T * 2, s2 * (TW / 2 - 0.4), TH - 0.32, TZ, TEX_SCALE.timber);
     }
     // бойницы на восточной стене — свет из них падает прямо на колокол
     for (const bz of [TZ - 1.6, TZ + 0.4]) {
       // каменная ниша-бойница: откосы и заглублённый проём
-      B.put('stoneDark', 0.4, 1.8, 0.62, TX1 + 0.2, BELL_Y + 1.6, bz, 1.2);
+      B.put('stoneDark', 0.4, 1.8, 0.62, TX1 + 0.2, BELL_Y + 1.6, bz, TEX_SCALE.stone);
       B.put('dark', 0.1, 1.45, 0.2, TX1 + 0.36, BELL_Y + 1.6, bz, 1.2);
-      B.put('stoneDark', 0.26, 0.2, 0.3, TX1 + 0.34, BELL_Y + 0.82, bz, 1.2);
-      B.put('stoneDark', 0.26, 0.2, 0.3, TX1 + 0.34, BELL_Y + 2.38, bz, 1.2);
+      B.put('stoneDark', 0.26, 0.2, 0.3, TX1 + 0.34, BELL_Y + 0.82, bz, TEX_SCALE.stone);
+      B.put('stoneDark', 0.26, 0.2, 0.3, TX1 + 0.34, BELL_Y + 2.38, bz, TEX_SCALE.stone);
     }
     // Доски сложены стопкой в северо-восточном углу — не мусор в проходе
     for (let i = 0; i < 4; i++) {
@@ -382,24 +383,24 @@ export function buildChurchInterior(M, glowTex) {
 
   /* ================= неф ================= */
   // пол — каменные плиты, по центру ковровая дорожка
-  B.put('stone', W - T * 2, 0.14, D - T * 2, 0, -0.07, NEZ, 1.6);
+  B.put('stone', W - T * 2, 0.14, D - T * 2, 0, -0.07, NEZ, TEX_SCALE.stone);
   B.put('redCloth', AISLE, 0.04, D - T * 2 - 0.6, 0, 0.02, NEZ, 1.2);
   // западная и восточная стены
-  B.put('stone', T, H, D - T * 2, -W / 2 + T / 2, H / 2, NEZ, 2.0);
-  B.put('stone', T, H, D - T * 2, W / 2 - T / 2, H / 2, NEZ, 2.0);
+  B.put('stone', T, H, D - T * 2, -W / 2 + T / 2, H / 2, NEZ, TEX_SCALE.stone);
+  B.put('stone', T, H, D - T * 2, W / 2 - T / 2, H / 2, NEZ, TEX_SCALE.stone);
   // южная стена нефа — вход с улицы (портал)
   {
     const sideW = (W - DOOR_W) / 2, sideX = DOOR_W / 2 + sideW / 2;
-    B.put('stone', sideW, H, T, -sideX, H / 2, nz(-D / 2 + T / 2), 2.0);
-    B.put('stone', sideW, H, T, sideX, H / 2, nz(-D / 2 + T / 2), 2.0);
-    B.put('stone', DOOR_W, H - 3.8, T, 0, 3.8 + (H - 3.8) / 2, nz(-D / 2 + T / 2), 2.0);
+    B.put('stone', sideW, H, T, -sideX, H / 2, nz(-D / 2 + T / 2), TEX_SCALE.stone);
+    B.put('stone', sideW, H, T, sideX, H / 2, nz(-D / 2 + T / 2), TEX_SCALE.stone);
+    B.put('stone', DOOR_W, H - 3.8, T, 0, 3.8 + (H - 3.8) / 2, nz(-D / 2 + T / 2), TEX_SCALE.stone);
     // Портал: сверху полуциркульная арка, а по краям проёма — ровная
     // стена. Раньше там стояли отдельные тёмные «колонны»: на узкой
     // полосе текстура камня растягивалась в сетку, и проём читался двумя
     // странными полосами — фризами. Теперь створки закрыты, а косяков
     // нет вовсе.
     arch(B, 'stoneDark', 0, 3.8, nz(-D / 2 + 0.1), DOOR_W / 2 + 0.3, 0.55, 9);
-    B.put('stoneDark', DOOR_W + 1.4, 0.35, 0.7, 0, 4.25, nz(-D / 2 + 0.1), 1.2);
+    B.put('stoneDark', DOOR_W + 1.4, 0.35, 0.7, 0, 4.25, nz(-D / 2 + 0.1), TEX_SCALE.stone);
     // Створки закрыты. Раньше они стояли распахнутыми, а за проёмом
     // светил белый прямоугольник. Теперь обе створки навешены на петли
     // у самого проёма и закрыты внахлёст.
@@ -454,15 +455,15 @@ export function buildChurchInterior(M, glowTex) {
   // Теперь проёма нет вовсе: стена сплошная, а в неё навешена дверь.
   // Она и есть переход в звонарную (см. интеракт в locations.js).
   {
-    B.put('stone', W - T * 2, H, T, 0, H / 2, nz(D / 2 - T / 2), 2.0);
+    B.put('stone', W - T * 2, H, T, 0, H / 2, nz(D / 2 - T / 2), TEX_SCALE.stone);
     // каменный портал: косяки и перемычка стоят ПЕРЕД стеной, а не в её
     // толще — иначе на стыке снова мерцает текстура
     const JD = 0.22;                       // толщина косяка
     const face = nz(D / 2 - T);            // внутренняя грань стены
     for (const sx of [-1, 1]) {
-      B.put('stoneDark', 0.4, 3.2, JD, ARK_X + sx * (ARK_W / 2 + 0.2), 1.6, face - JD / 2, 1.2);
+      B.put('stoneDark', 0.4, 3.2, JD, ARK_X + sx * (ARK_W / 2 + 0.2), 1.6, face - JD / 2, TEX_SCALE.stone);
     }
-    B.put('stoneDark', ARK_W + 0.8, 0.36, JD, ARK_X, 3.38, face - JD / 2, 1.2);
+    B.put('stoneDark', ARK_W + 0.8, 0.36, JD, ARK_X, 3.38, face - JD / 2, TEX_SCALE.stone);
 
     // Свеча на стене рядом с дверью: без неё закрытая створка читалась
     // чёрной щелью, а не дверью. Отступ отсчитывается от края косяка:
@@ -516,9 +517,9 @@ export function buildChurchInterior(M, glowTex) {
       'Дверь в башню на засове. За ней — винтовая лестница наверх, к колоколу.']);
   }
   // свод и нервюры
-  B.put('stoneDark', W - T * 2, 0.34, D - T * 2, 0, H - 0.17, NEZ, 1.6);
+  B.put('stoneDark', W - T * 2, 0.34, D - T * 2, 0, H - 0.17, NEZ, TEX_SCALE.stone);
   for (let i = 0; i < 9; i++) {
-    B.put('timber', W - T * 2, 0.2, 0.24, 0, H - 0.42, nz(-D / 2 + 1.3 + i * 1.7), 1.2);
+    B.put('timber', W - T * 2, 0.2, 0.24, 0, H - 0.42, nz(-D / 2 + 1.3 + i * 1.7), TEX_SCALE.timber);
   }
   // Ряд колонн вдоль нефа убран: колонны стояли ровно перед образами на
   // стенах и закрывали их — образ не было видно ни снизу, ни сбоку.
@@ -532,13 +533,13 @@ export function buildChurchInterior(M, glowTex) {
       const kind = glassKinds[(i + (sx > 0 ? 1 : 0)) % glassKinds.length];
       const wx = sx * (W / 2 - T - 0.06);
       B.put(kind, 0.08, 2.6, 1.7, wx, 3.1, z, 1.2);
-      B.put('stoneDark', 0.2, 2.9, 0.22, wx - sx * 0.07, 3.1, z - 0.9, 1.2);
-      B.put('stoneDark', 0.2, 2.9, 0.22, wx - sx * 0.07, 3.1, z + 0.9, 1.2);
-      B.put('stoneDark', 0.24, 0.22, 2.0, wx - sx * 0.08, 4.5, z, 1.2);
-      B.put('stoneDark', 0.24, 0.22, 2.0, wx - sx * 0.08, 1.7, z, 1.2);
+      B.put('stoneDark', 0.2, 2.9, 0.22, wx - sx * 0.07, 3.1, z - 0.9, TEX_SCALE.stone);
+      B.put('stoneDark', 0.2, 2.9, 0.22, wx - sx * 0.07, 3.1, z + 0.9, TEX_SCALE.stone);
+      B.put('stoneDark', 0.24, 0.22, 2.0, wx - sx * 0.08, 4.5, z, TEX_SCALE.stone);
+      B.put('stoneDark', 0.24, 0.22, 2.0, wx - sx * 0.08, 1.7, z, TEX_SCALE.stone);
       B.put('iron', 0.12, 2.6, 0.1, wx - sx * 0.12, 3.1, z, 1.2);
       B.put('iron', 0.12, 0.1, 1.7, wx - sx * 0.12, 3.1, z, 1.2);
-      B.put('stone', 0.42, 0.14, 2.0, wx - sx * 0.2, 1.58, z, 1.2);
+      B.put('stone', 0.42, 0.14, 2.0, wx - sx * 0.2, 1.58, z, TEX_SCALE.stone);
     }
   }
 
@@ -547,10 +548,10 @@ export function buildChurchInterior(M, glowTex) {
   for (const bz of benchZ) {
     for (const sx of [-1, 1]) {
       const bx = sx * 2.55;
-      B.put('timber', 2.0, 0.14, 0.5, bx, 0.55, bz, 1.2);
-      B.put('timber', 2.0, 0.7, 0.12, bx, 0.95, bz - 0.24, 1.2);
+      B.put('timber', 2.0, 0.14, 0.5, bx, 0.55, bz, TEX_SCALE.timber);
+      B.put('timber', 2.0, 0.7, 0.12, bx, 0.95, bz - 0.24, TEX_SCALE.timber);
       for (const lx of [-0.85, 0.85]) {
-        B.put('timber', 0.16, 0.55, 0.42, bx + lx, 0.28, bz, 1.2);
+        B.put('timber', 0.16, 0.55, 0.42, bx + lx, 0.28, bz, TEX_SCALE.timber);
       }
       colliders.boxes.push({ cx: bx, cz: bz, hx: 1.0, hz: 0.3, ang: 0 });
     }
@@ -559,8 +560,8 @@ export function buildChurchInterior(M, glowTex) {
   /* ---------------- алтарь ---------------- */
   const az = nz(D / 2 - 2.4);
   {
-    B.put('stone', 2.6, 0.9, 1.3, 0, 0.45, az, 1.4);
-    B.put('stoneDark', 2.9, 0.18, 1.6, 0, 0.99, az, 1.4);
+    B.put('stone', 2.6, 0.9, 1.3, 0, 0.45, az, TEX_SCALE.stone);
+    B.put('stoneDark', 2.9, 0.18, 1.6, 0, 0.99, az, TEX_SCALE.stone);
     B.put('cloth', 2.5, 0.06, 1.3, 0, 1.1, az, 1.2);
     B.put('brass', 0.12, 1.5, 0.12, 0, 1.95, az - 0.35, 1.2);
     B.put('brass', 0.8, 0.12, 0.12, 0, 2.3, az - 0.35, 1.2);
@@ -577,7 +578,7 @@ export function buildChurchInterior(M, glowTex) {
   /* ---------------- курильница у входа ---------------- */
   {
     const cz = nz(-D / 2 + 1.5);
-    B.put('stoneDark', 0.7, 0.16, 0.7, -2.9, 0.08, cz, 1.2);
+    B.put('stoneDark', 0.7, 0.16, 0.7, -2.9, 0.08, cz, TEX_SCALE.stone);
     B.add(cyl(0.26, 0.32, 0.5, 10), 'brass', mat(-2.9, 0.4, cz));
     B.add(torus(0.3, 0.03, 5, 12), 'brass', mat(-2.9, 0.66, cz, 0, Math.PI / 2));
     colliders.boxes.push({ cx: -2.9, cz, hx: 0.35, hz: 0.35, ang: 0 });
@@ -598,7 +599,7 @@ export function buildChurchInterior(M, glowTex) {
       const ix = sx * (W / 2 - T - 0.05);
       // киот: медная рама, доска-полотно, лампадка и убрус
       B.put('brass', 0.07, 1.3, 0.92, ix, 2.2, nz(z), 1.2);
-      B.put('timber', 0.05, 1.12, 0.76, ix - sx * 0.05, 2.2, nz(z), 1.2);
+      B.put('timber', 0.05, 1.12, 0.76, ix - sx * 0.05, 2.2, nz(z), TEX_SCALE.timber);
       B.put('brass', 0.06, 0.16, 0.92, ix - sx * 0.05, 2.86, nz(z), 1.2);
       B.put('brass', 0.06, 0.14, 0.92, ix - sx * 0.05, 1.54, nz(z), 1.2);
       B.put('redCloth', 0.05, 0.42, 0.34, ix - sx * 0.08, 1.92, nz(z), 1.2);

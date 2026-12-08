@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Builder, box, cyl, sphere, cone, torus, roofShell, mat } from './geo.js';
 import { clutter, cart } from './props.js';
+import { TEX_SCALE } from './textures.js';
 
 /* ------------------------------------------------------------------
  *  Амбар — отдельная локация (интерьер)
@@ -41,16 +42,16 @@ export function buildBarnInterior(M, glowTex) {
 
   /* ---------------- каменный цоколь ---------------- */
   // сплошной по трём сторонам, а у ворот — разрыв (там порог)
-  B.put('stoneDark', W + 0.16, BASE, WALL + 0.16, 0, BASE / 2, hd - WALL / 2, 1.2);
+  B.put('stoneDark', W + 0.16, BASE, WALL + 0.16, 0, BASE / 2, hd - WALL / 2, TEX_SCALE.stone);
   for (const sx of [-1, 1]) {
-    B.put('stoneDark', WALL + 0.16, BASE, D + 0.16, sx * (hw - WALL / 2), BASE / 2, 0, 1.2);
+    B.put('stoneDark', WALL + 0.16, BASE, D + 0.16, sx * (hw - WALL / 2), BASE / 2, 0, TEX_SCALE.stone);
   }
   for (const sx of [-1, 1]) {
     const w = hw - DOOR_W / 2;
-    B.put('stoneDark', w, BASE, WALL + 0.16, sx * (DOOR_W / 2 + w / 2), BASE / 2, -hd + WALL / 2, 1.2);
+    B.put('stoneDark', w, BASE, WALL + 0.16, sx * (DOOR_W / 2 + w / 2), BASE / 2, -hd + WALL / 2, TEX_SCALE.stone);
   }
   // порог у ворот
-  B.put('stone', DOOR_W, 0.14, WALL + 0.3, 0, 0.07, -hd + WALL / 2, 1.3);
+  B.put('stone', DOOR_W, 0.14, WALL + 0.3, 0, 0.07, -hd + WALL / 2, TEX_SCALE.stone);
 
   /* ================================================================
    *  СТЕНЫ: штукатурка + фахверк (как в деревне)
@@ -234,22 +235,22 @@ export function buildBarnInterior(M, glowTex) {
     for (const px of postXs) {
       for (const pz of [-hd + inset, hd - inset]) {
         const zz = pz > 0 ? fz - 0.06 : -(fz - 0.06);
-        B.put('timber', 0.12, sH, 0.1, px, (sy0 + sy1) / 2, zz, 1.2);
+        B.put('timber', 0.12, sH, 0.1, px, (sy0 + sy1) / 2, zz, TEX_SCALE.timber);
       }
     }
     for (const pz of postZs) {
       for (const px of [-hw + inset, hw - inset]) {
         const xx = px > 0 ? fx - 0.06 : -(fx - 0.06);
-        B.put('timber', 0.1, sH, 0.12, xx, (sy0 + sy1) / 2, pz, 1.2);
+        B.put('timber', 0.1, sH, 0.12, xx, (sy0 + sy1) / 2, pz, TEX_SCALE.timber);
       }
     }
     // обвязка по верху и низу обшивки
     for (const y of [sy0 + 0.08, sy1 - 0.08]) {
       for (const zz of [-fz + 0.04, fz - 0.04]) {
-        B.put('timber', fx * 2, 0.16, 0.12, 0, y, zz, 1.2);
+        B.put('timber', fx * 2, 0.16, 0.12, 0, y, zz, TEX_SCALE.timber);
       }
       for (const xx of [-fx + 0.04, fx - 0.04]) {
-        B.put('timber', 0.12, 0.16, fz * 2, xx, y, 0, 1.2);
+        B.put('timber', 0.12, 0.16, fz * 2, xx, y, 0, TEX_SCALE.timber);
       }
     }
 
@@ -275,7 +276,7 @@ export function buildBarnInterior(M, glowTex) {
       const x = sx * (hw - WALL / 2);
       B.add(tri(x, sx > 0), 'plank');
       // стойка фронтона и раскосы
-      B.put('timber', 0.2, ridgeY - (fBase - 0.12), 0.2, x + sx * 0.12, (fBase - 0.12 + ridgeY) / 2, 0, 1.2);
+      B.put('timber', 0.2, ridgeY - (fBase - 0.12), 0.2, x + sx * 0.12, (fBase - 0.12 + ridgeY) / 2, 0, TEX_SCALE.timber);
       for (const sz of [-1, 1]) {
         const g = box(0.14, 2.3, 0.14, 1);
         const m = mat(x + sx * 0.12, fBase + 0.9, sz * 1.25);
@@ -283,7 +284,7 @@ export function buildBarnInterior(M, glowTex) {
         B.add(g, 'timber', m);
       }
       // горизонтальная перекладина под коньком
-      B.put('timber', 0.16, 0.16, hd * 2, x + sx * 0.1, fBase + 0.9, 0, 1.2);
+      B.put('timber', 0.16, 0.16, hd * 2, x + sx * 0.1, fBase + 0.9, 0, TEX_SCALE.timber);
     }
   }
 
@@ -326,7 +327,7 @@ export function buildBarnInterior(M, glowTex) {
   ];
   for (const [x0, x1, z0, z1] of segs) {
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-    B.put('plank', x1 - x0, 0.16, z1 - z0, cx, loftY - 0.08, cz, 1.7);
+    B.put('plank', x1 - x0, 0.16, z1 - z0, cx, loftY - 0.08, cz, TEX_SCALE.plank);
     platforms.push({ cx, cz, hx: (x1 - x0) / 2, hz: (z1 - z0) / 2, ang: 0, y: loftY, only: true });
   }
   // балки под настилом (в проёме под лестницу их нет)
@@ -514,17 +515,17 @@ export function buildBarnInterior(M, glowTex) {
     runZ(-hd + WALL, hd - WALL, -hw + WALL / 2, 1);
     runZ(-hd + WALL, hd - WALL, hw - WALL / 2, -1);
     // плинтус по периметру
-    B.put('timber', W - WALL, 0.14, 0.12, 0, BASE + 0.07, -hd + WALL / 2 + 0.06, 1.2);
-    B.put('timber', W - WALL, 0.14, 0.12, 0, BASE + 0.07, hd - WALL / 2 - 0.06, 1.2);
+    B.put('timber', W - WALL, 0.14, 0.12, 0, BASE + 0.07, -hd + WALL / 2 + 0.06, TEX_SCALE.timber);
+    B.put('timber', W - WALL, 0.14, 0.12, 0, BASE + 0.07, hd - WALL / 2 - 0.06, TEX_SCALE.timber);
     for (const sx of [-1, 1]) {
-      B.put('timber', 0.12, 0.14, D - WALL, sx * (hw - WALL / 2 - sx * 0.06), BASE + 0.07, 0, 1.2);
+      B.put('timber', 0.12, 0.14, D - WALL, sx * (hw - WALL / 2 - sx * 0.06), BASE + 0.07, 0, TEX_SCALE.timber);
     }
     // верхняя обвязка обшивки — тонкая доска поверх шва
     for (const [x, z, w, d] of [
       [0, -hd + WALL / 2 + 0.04, W - WALL, 0.1], [0, hd - WALL / 2 - 0.04, W - WALL, 0.1],
       [-hw + WALL / 2 + 0.04, 0, 0.1, D - WALL], [hw - WALL / 2 - 0.04, 0, 0.1, D - WALL],
     ]) {
-      B.put('timber', w, 0.09, d, x, BASE + SK + 0.04, z, 1.2);
+      B.put('timber', w, 0.09, d, x, BASE + SK + 0.04, z, TEX_SCALE.timber);
     }
   }
 
@@ -539,9 +540,9 @@ export function buildBarnInterior(M, glowTex) {
       const h = TOP - BASE;
       const y0 = BASE;
       if (axis === 'z') {
-        B.put('timber', post + 0.1, h, 0.06, px, y0 + h / 2, pz, 1.2);
+        B.put('timber', post + 0.1, h, 0.06, px, y0 + h / 2, pz, TEX_SCALE.timber);
       } else {
-        B.put('timber', 0.06, h, post + 0.1, px, y0 + h / 2, pz, 1.2);
+        B.put('timber', 0.06, h, post + 0.1, px, y0 + h / 2, pz, TEX_SCALE.timber);
       }
       // заклёпки-скобы через равные промежутки
       for (let y = y0 + 0.45; y < y0 + h - 0.2; y += 1.55) {
@@ -578,9 +579,9 @@ export function buildBarnInterior(M, glowTex) {
       for (let i = 0; i < n; i++) {
         const c = x0 + step * (i + 0.5);
         if (axis === 'x') {
-          B.put('plank', step - 0.06, PH - 0.18, 0.07, c, PH / 2, z, 1.3);
+          B.put('plank', step - 0.06, PH - 0.18, 0.07, c, PH / 2, z, TEX_SCALE.plank);
         } else {
-          B.put('plank', 0.07, PH - 0.18, step - 0.06, z, PH / 2, c, 1.3);
+          B.put('plank', 0.07, PH - 0.18, step - 0.06, z, PH / 2, c, TEX_SCALE.plank);
         }
       }
     };
@@ -602,8 +603,8 @@ export function buildBarnInterior(M, glowTex) {
     B.put(frameKey, X1 - X0 + 0.16, 0.14, 0.16, (X0 + X1) / 2, PH + 0.06, Z0, 1.2);
     B.put(frameKey, 0.16, 0.14, Z1 - Z0, X0, PH + 0.06, (Z0 + Z1) / 2, 1.2);
     B.put(frameKey, X1 - X0 + 0.16, 0.14, 0.16, (X0 + X1) / 2, PH + 0.06, Z1, 1.2);
-    B.put('timber', X1 - X0 + 0.16, 0.11, 0.13, (X0 + X1) / 2, PH * 0.52, Z0, 1.2);
-    B.put('timber', 0.13, 0.11, Z1 - Z0, X0, PH * 0.52, (Z0 + Z1) / 2, 1.2);
+    B.put('timber', X1 - X0 + 0.16, 0.11, 0.13, (X0 + X1) / 2, PH * 0.52, Z0, TEX_SCALE.timber);
+    B.put('timber', 0.13, 0.11, Z1 - Z0, X0, PH * 0.52, (Z0 + Z1) / 2, TEX_SCALE.timber);
     // солома на полу загона — видно, что это стойло для скота
     B.put('hay', X1 - X0 - 0.3, 0.07, Z1 - Z0 - 0.3, (X0 + X1) / 2, 0.06, (Z0 + Z1) / 2, 1.6);
     // проём: косяки и перекладина
@@ -622,7 +623,7 @@ export function buildBarnInterior(M, glowTex) {
     });
     // кормушка и поилка внутри загона
     B.put('oakDoor', 1.6, 0.42, 0.5, (X0 + X1) / 2 - 0.2, 0.5, Z1 - 0.42, 1.4);
-    B.put('timber', 1.7, 0.1, 0.6, (X0 + X1) / 2 - 0.2, 0.26, Z1 - 0.42, 1.2);
+    B.put('timber', 1.7, 0.1, 0.6, (X0 + X1) / 2 - 0.2, 0.26, Z1 - 0.42, TEX_SCALE.timber);
     B.add(cyl(0.34, 0.28, 0.3, 12), 'oakDoor', mat(X1 - 0.55, 0.15, Z0 + 0.65));
     B.add(cyl(0.3, 0.3, 0.05, 12), 'hay', mat(X1 - 0.55, 0.3, Z0 + 0.65));
     colliders.boxes.push({

@@ -223,24 +223,30 @@ function plasterCanvas(size = 256, base = 0xd9c9ac, seed = 3) {
     }
     g.stroke();
   }
-  // потёки у низа
-  const grd = g.createLinearGradient(0, size * 0.72, 0, size);
-  grd.addColorStop(0, 'rgba(110,88,60,0)');
-  grd.addColorStop(1, 'rgba(96,78,54,0.26)');
-  g.fillStyle = grd; g.fillRect(0, size * 0.72, size, size * 0.28);
+  // Потёки у низа убраны: тёмная полоса внизу плитки повторялась на стене
+  // каждые полтора метра, и штукатурка читалась как горизонтальные полосы.
   return c;
 }
 
-/* ---------- дерево (брёвна) ---------- */
-function woodCanvas(size = 256, base = 0x5a3d26, seed = 5) {
+/* ---------- дерево (брус, бревно, створка двери) ---------- */
+/*
+ * Волокна идут ВДОЛЬ полотна: у вертикальной текстуры — по V (вниз),
+ * у горизонтальной — по U (вбок). Раньше полосы шли поперёк, и дерево
+ * читалось полосатым: стойка шириной 12 см превращалась в набор
+ * горизонтальных полос, а створка двери — в «обои в полоску».
+ */
+function woodCanvas(size = 256, base = 0x5a3d26, seed = 5, vertical = true) {
   const c = makeCanvas(size), g = c.getContext('2d');
   const img = g.createImageData(size, size);
   const d = img.data;
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      const ring = fbm(x / 40, y / 3.4, seed, 4);
-      const grain = Math.sin((y / size) * 90 + ring * 12) * 0.5 + 0.5;
-      const k = 0.72 + ring * 0.34 + grain * 0.16;
+      const u = vertical ? x : y;    // поперёк волокон
+      const v = vertical ? y : x;    // вдоль волокон
+      const wob = fbm(u / 24, v / 120, seed, 3) * 15;
+      const fibre = fbm((u + wob) / 2.4, v / 70, seed + 17, 3);
+      const broad = fbm((u + wob) / 9, v / 150, seed + 29, 2);
+      const k = 0.80 + (fibre - 0.5) * 0.20 + (broad - 0.5) * 0.14;
       const i = (y * size + x) * 4;
       d[i] = clamp01((((base >> 16) & 255) / 255) * k) * 255;
       d[i + 1] = clamp01((((base >> 8) & 255) / 255) * k) * 255;
@@ -249,6 +255,24 @@ function woodCanvas(size = 256, base = 0x5a3d26, seed = 5) {
     }
   }
   g.putImageData(img, 0, 0);
+  // сучки — редкие, вытянутые вдоль волокон: дерево выглядит настоящим
+  for (let n = 0; n < 4; n++) {
+    const kx = hash2(n, 13, seed) * size;
+    const ky = hash2(n, 29, seed) * size;
+    const r = 3 + hash2(n, 37, seed) * 3.5;
+    g.save();
+    g.globalAlpha = 0.5;
+    g.fillStyle = '#2b1b0e';
+    g.beginPath();
+    g.ellipse(kx, ky, vertical ? r * 0.62 : r * 1.5, vertical ? r * 1.5 : r * 0.62, 0, 0, 7);
+    g.fill();
+    g.globalAlpha = 0.26;
+    g.strokeStyle = '#1c1007'; g.lineWidth = 1.3;
+    g.beginPath();
+    g.ellipse(kx, ky, vertical ? r * 1.2 : r * 2.4, vertical ? r * 2.4 : r * 1.2, 0, 0, 7);
+    g.stroke();
+    g.restore();
+  }
   return c;
 }
 
@@ -934,6 +958,32 @@ function stainedGlassCanvas(base, accent, seed = 3, w = 96, h = 160) {
   return c;
 }
 
+/**
+ * Единый масштаб текстур: сколько метров покрывает одна плитка.
+ *
+ * Раньше каждая постройка задавала свой масштаб числом прямо в коде
+ * (2,2 у дома, 2,4 у трактира, 1,2 у храма), и одна и та же штукатурка
+ * читалась в деревне по-разному. Теперь масштаб один на материал —
+ * и его видно в одном месте.
+ */
+export const TEX_SCALE = {
+  plaster: 1.6,      // штукатурка стены
+  plasterWarm: 1.6,  // тёплая штукатурка
+  plasterGrey: 1.6,  // серая штукатурка
+  tavernWall: 1.6,   // стена трактира
+  timber: 0.8,       // брус и стойка: волокна вдоль полотна
+  timberLight: 0.8,  // светлый брус
+  timberH: 0.8,      // то же, но волокна поперёк (горизонтальные балки)
+  plank: 1.2,        // доска: шесть досок на плитку — 0,2 м каждая
+  thatch: 1.6,       // солома
+  tile: 1.6,         // черепица
+  tileSlate: 1.6,    // сланцевая кровля
+  stone: 1.2,        // камень кладки
+  stoneDark: 1.2,    // тёмный камень (карнизы, пилястры)
+  cloth: 1.0,        // ткань
+  stoneBig: 1.6,     // крупный камень (цоколи, ступени)
+};
+
 export function buildTextures() {
   const grassCanvasImage = grassCanvas(512);
   // Газон по сезонам. Зимний — серо-белый: снег лёг на траву, но зелёное
@@ -971,6 +1021,8 @@ export function buildTextures() {
     plasterGrey: tex(plasterCanvas(256, 0xc2bdb0, 15), 1),
     wood: tex(woodCanvas(256, 0x53381f, 5), 1),
     woodLight: tex(woodCanvas(256, 0x8a6238, 17), 1),
+    // горизонтальное дерево: волокна поперёк полотна — для балок и связей
+    woodH: tex(woodCanvas(256, 0x53381f, 5, false), 1),
     plank: tex(plankCanvas(256), 1),
     thatch: tex(thatchCanvas(512), 1),
     tile: tex(tileCanvas(512, 0x8e4632), 1),

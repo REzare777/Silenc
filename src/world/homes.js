@@ -16,6 +16,7 @@
 
 import * as THREE from 'three';
 import { Builder, box, cyl, sphere, cone, torus, mat, plane } from './geo.js';
+import { TEX_SCALE } from './textures.js';
 
 const W = 6.2;          // ширина комнаты
 const D = 5.2;          // глубина
@@ -110,7 +111,7 @@ export function buildHomeInterior(M, glowTex, variant) {
   B.put(floorMat, W - T * 2, 0.12, D - T * 2, 0, -0.06, 0, 1.1);
   // потолок: раньше его не было, и над потолочными балками зияла дыра в
   // ночное небо — дом выглядел недостроенным. Теперь сверху дощатый настил.
-  B.put('plank', W - T * 2, 0.12, D - T * 2, 0, H - 0.06, 0, 1.1);
+  B.put('plank', W - T * 2, 0.12, D - T * 2, 0, H - 0.06, 0, TEX_SCALE.plank);
   // стены
   B.put(wallMat, W, H, T, 0, H / 2, D / 2 - T / 2, 2.2);
   B.put(wallMat, T, H, D - T * 2, -W / 2 + T / 2, H / 2, 0, 2.2);
@@ -127,20 +128,45 @@ export function buildHomeInterior(M, glowTex, variant) {
     B.put(wallMat, rightW, H, T, W / 2 - rightW / 2, H / 2, -D / 2 + T / 2, 2.2);
     B.put(wallMat, dw, H - 2.2, T, dx, 2.2 + (H - 2.2) / 2, -D / 2 + T / 2, 2.2);
   }
+  // Плинтус и карниз под потолком — как в храме. Раньше стены в комнате
+  // просто обрывались: ни плинтуса, ни пояса под потолком, и комната
+  // читалась коробкой.
+  {
+    const ring = (y, h, p, mat) => {
+      const th = p * 1.5, off = p * 0.25;
+      B.put(mat, W + p * 2, h, th, 0, y, -D / 2 - off, TEX_SCALE.timber);
+      B.put(mat, W + p * 2, h, th, 0, y, D / 2 + off, TEX_SCALE.timber);
+      B.put(mat, th, h, D + p * 2, -W / 2 - off, y, 0, TEX_SCALE.timber);
+      B.put(mat, th, h, D + p * 2, W / 2 + off, y, 0, TEX_SCALE.timber);
+    };
+    ring(0.09, 0.18, 0.05, 'timber');            // плинтус
+    ring(H - 0.22, 0.12, 0.06, 'timber');        // карниз под потолком
+    // дентилы под карнизом
+    for (let x = -W / 2 + 0.4; x <= W / 2 - 0.4; x += 0.42) {
+      for (const sz of [-1, 1]) {
+        B.put('timber', 0.09, 0.11, 0.08, x, H - 0.34, sz * (D / 2 + 0.02), TEX_SCALE.timber);
+      }
+    }
+    for (let z = -D / 2 + 0.4; z <= D / 2 - 0.4; z += 0.42) {
+      for (const sx of [-1, 1]) {
+        B.put('timber', 0.08, 0.11, 0.09, sx * (W / 2 + 0.02), H - 0.34, z, TEX_SCALE.timber);
+      }
+    }
+  }
   // потолочные балки
   for (let i = 0; i < 5; i++) {
-    B.put('timber', W - T * 2, 0.16, 0.16, 0, H - 0.08, -D / 2 + 0.8 + i * 0.9, 1.2);
+    B.put('timber', W - T * 2, 0.16, 0.16, 0, H - 0.08, -D / 2 + 0.8 + i * 0.9, TEX_SCALE.timber);
   }
   // окно с деревянной рамой и подоконником (свет из него — свой, «дневной»)
   {
     const wx = -1.4, wy = 1.55, wz = D / 2 - T / 2;
-    B.put('timber', 1.5, 0.12, 0.16, wx, wy + 0.62, wz, 1.2);
-    B.put('timber', 1.5, 0.12, 0.16, wx, wy - 0.62, wz, 1.2);
-    B.put('timber', 0.12, 1.36, 0.16, wx - 0.69, wy, wz, 1.2);
-    B.put('timber', 0.12, 1.36, 0.16, wx + 0.69, wy, wz, 1.2);
-    B.put('timber', 0.1, 1.24, 0.12, wx, wy, wz, 1.2);
+    B.put('timber', 1.5, 0.12, 0.16, wx, wy + 0.62, wz, TEX_SCALE.timber);
+    B.put('timber', 1.5, 0.12, 0.16, wx, wy - 0.62, wz, TEX_SCALE.timber);
+    B.put('timber', 0.12, 1.36, 0.16, wx - 0.69, wy, wz, TEX_SCALE.timber);
+    B.put('timber', 0.12, 1.36, 0.16, wx + 0.69, wy, wz, TEX_SCALE.timber);
+    B.put('timber', 0.1, 1.24, 0.12, wx, wy, wz, TEX_SCALE.timber);
     B.put('windowLit', 1.3, 1.2, 0.06, wx, wy, wz - 0.02, 1.2);
-    B.put('plank', 1.7, 0.1, 0.34, wx, wy - 0.72, wz - 0.12, 1.2);
+    B.put('plank', 1.7, 0.1, 0.34, wx, wy - 0.72, wz - 0.12, TEX_SCALE.plank);
     // занавеска
     B.put(v % 2 ? 'redCloth' : 'greenCloth', 0.5, 1.5, 0.08, wx - 0.72, wy + 0.1, wz - 0.12, 1.2);
   }
@@ -148,9 +174,9 @@ export function buildHomeInterior(M, glowTex, variant) {
   // зазором — плоскости не соприкасаются, поэтому дверь не «фризит»
   {
     const dx = 1.7;
-    B.put('timber', 0.16, 2.2, 0.26, dx - 0.68, 1.1, -D / 2 + T / 2, 1.2);
-    B.put('timber', 0.16, 2.2, 0.26, dx + 0.68, 1.1, -D / 2 + T / 2, 1.2);
-    B.put('timber', 1.52, 0.18, 0.26, dx, 2.2, -D / 2 + T / 2, 1.2);
+    B.put('timber', 0.16, 2.2, 0.26, dx - 0.68, 1.1, -D / 2 + T / 2, TEX_SCALE.timber);
+    B.put('timber', 0.16, 2.2, 0.26, dx + 0.68, 1.1, -D / 2 + T / 2, TEX_SCALE.timber);
+    B.put('timber', 1.52, 0.18, 0.26, dx, 2.2, -D / 2 + T / 2, TEX_SCALE.timber);
     // тьма за проёмом — глубже створки, иначе перекрывала её
     // подложка шире проёма: узкая щель между створкой и косяком
     // не просвечивает светлой полосой
@@ -180,46 +206,46 @@ export function buildHomeInterior(M, glowTex, variant) {
 
   if (v === 0) {
     // кухня: печь, стол, посуда
-    B.put('stone', 1.5, 1.9, 1.1, -W / 2 + 0.85, 0.95, D / 2 - 0.85, 1.2);
-    B.put('stoneDark', 1.65, 0.16, 1.25, -W / 2 + 0.85, 1.95, D / 2 - 0.85, 1.2);
+    B.put('stone', 1.5, 1.9, 1.1, -W / 2 + 0.85, 0.95, D / 2 - 0.85, TEX_SCALE.stone);
+    B.put('stoneDark', 1.65, 0.16, 1.25, -W / 2 + 0.85, 1.95, D / 2 - 0.85, TEX_SCALE.stone);
     B.put('iron', 0.7, 0.1, 0.6, -W / 2 + 0.85, 1.12, D / 2 - 1.05, 1.2);
     B.put('ember', 0.5, 0.08, 0.4, -W / 2 + 0.85, 1.02, D / 2 - 1.05, 1.2);
     B.put('iron', 0.5, 0.22, 0.5, -W / 2 + 0.85, 2.2, D / 2 - 0.85, 1.2);
-    B.put('timber', 1.4, 0.1, 0.9, 0.9, 0.82, -0.4, 1.1);
-    for (const sx of [-1, 1]) B.put('timber', 0.12, 0.78, 0.12, 0.9 + sx * 0.58, 0.39, -0.4, 1.1);
+    B.put('timber', 1.4, 0.1, 0.9, 0.9, 0.82, -0.4, TEX_SCALE.timber);
+    for (const sx of [-1, 1]) B.put('timber', 0.12, 0.78, 0.12, 0.9 + sx * 0.58, 0.39, -0.4, TEX_SCALE.timber);
     B.put('cloth', 0.3, 0.14, 0.3, 0.6, 0.94, -0.4, 1.1);
-    B.put('stone', 0.26, 0.1, 0.26, 1.2, 0.92, -0.3, 1.1);
-    B.put('plank', 1.6, 0.08, 0.4, 0.4, 1.7, D / 2 - 0.4, 1.1);
+    B.put('stone', 0.26, 0.1, 0.26, 1.2, 0.92, -0.3, TEX_SCALE.stone);
+    B.put('plank', 1.6, 0.08, 0.4, 0.4, 1.7, D / 2 - 0.4, TEX_SCALE.plank);
     for (const dz of [-0.5, 0, 0.5]) B.put('redCloth', 0.22, 0.26, 0.22, 0.4, 1.87, D / 2 - 0.4 + dz, 1.1);
     spots.push([P(-W / 2 + 0.85, 1.2, D / 2 - 1.1), 'Осмотреть печь']);
     spots.push([P(0.9, 1.0, -0.4), 'Осмотреть стол']);
   } else if (v === 1) {
     // спальня: кровать, сундук, ночной столик
-    B.put('timber', 1.6, 0.4, 2.1, -W / 2 + 1.0, 0.2, -0.2, 1.1);
+    B.put('timber', 1.6, 0.4, 2.1, -W / 2 + 1.0, 0.2, -0.2, TEX_SCALE.timber);
     B.put('cloth', 1.5, 0.18, 2.0, -W / 2 + 1.0, 0.49, -0.2, 1.1);
     B.put('redCloth', 1.55, 0.12, 1.3, -W / 2 + 1.0, 0.62, 0.35, 1.1);
     B.put('cloth', 0.9, 0.16, 0.5, -W / 2 + 1.0, 0.66, -1.0, 1.1);
-    B.put('timber', 0.5, 0.6, 0.45, -W / 2 + 2.3, 0.3, -1.6, 1.1);
+    B.put('timber', 0.5, 0.6, 0.45, -W / 2 + 2.3, 0.3, -1.6, TEX_SCALE.timber);
     B.put('iron', 0.08, 0.14, 0.08, -W / 2 + 2.3, 0.72, -1.75, 1.1);
     B.put('ember', 0.06, 0.09, 0.06, -W / 2 + 2.3, 0.84, -1.75, 1.1);
-    B.put('timber', 0.5, 0.6, 0.45, W / 2 - 0.5, 0.3, 1.4, 1.1);
+    B.put('timber', 0.5, 0.6, 0.45, W / 2 - 0.5, 0.3, 1.4, TEX_SCALE.timber);
     spots.push([P(-W / 2 + 1.0, 0.9, -0.2), 'Осмотреть кровать']);
     spots.push([P(W / 2 - 0.5, 0.7, 1.4), 'Открыть сундук']);
   } else if (v === 2) {
     // мастерская: верстак, тиски, инструменты
-    B.put('timber', 2.3, 0.14, 0.8, 0.2, 0.9, D / 2 - 0.8, 1.1);
+    B.put('timber', 2.3, 0.14, 0.8, 0.2, 0.9, D / 2 - 0.8, TEX_SCALE.timber);
     for (const sx of [-1, 1]) {
-      B.put('timber', 0.16, 0.86, 0.16, 0.2 + sx * 0.95, 0.43, D / 2 - 0.8, 1.1);
-      B.put('timber', 0.16, 0.86, 0.16, 0.2 + sx * 0.95, 0.43, D / 2 - 1.15, 1.1);
+      B.put('timber', 0.16, 0.86, 0.16, 0.2 + sx * 0.95, 0.43, D / 2 - 0.8, TEX_SCALE.timber);
+      B.put('timber', 0.16, 0.86, 0.16, 0.2 + sx * 0.95, 0.43, D / 2 - 1.15, TEX_SCALE.timber);
     }
     B.put('iron', 0.3, 0.28, 0.44, -0.7, 1.1, D / 2 - 1.0, 1.1);
     B.put('iron', 0.3, 0.1, 0.5, -0.7, 1.3, D / 2 - 1.0, 1.1);
     for (let i = 0; i < 5; i++) {
       B.add(box(0.08, 0.5, 0.08, 1), 'iron', mat(0.9 + i * 0.22, 1.2, D / 2 - 0.4, 0.2));
     }
-    B.put('plank', 1.8, 0.1, 0.34, 1.2, 1.85, D / 2 - 0.25, 1.1);
+    B.put('plank', 1.8, 0.1, 0.34, 1.2, 1.85, D / 2 - 0.25, TEX_SCALE.plank);
     for (const dx of [-0.5, 0.4]) B.put('iron', 0.07, 0.42, 0.07, 1.2 + dx, 2.1, D / 2 - 0.25, 1.1);
-    B.put('timber', 0.7, 0.5, 0.6, -W / 2 + 0.6, 0.25, 0.6, 1.1);
+    B.put('timber', 0.7, 0.5, 0.6, -W / 2 + 0.6, 0.25, 0.6, TEX_SCALE.timber);
     spots.push([P(0.2, 1.1, D / 2 - 0.8), 'Осмотреть верстак']);
     spots.push([P(-W / 2 + 0.6, 0.6, 0.6), 'Осмотреть ящик с инструментами']);
   } else if (v === 3) {
@@ -231,7 +257,7 @@ export function buildHomeInterior(M, glowTex, variant) {
     B.add(cyl(0.45, 0.42, 0.85, 12), 'timber', mat(2.0, 0.43, -0.6));
     B.add(cyl(0.47, 0.47, 0.08, 12), 'iron', mat(2.0, 0.62, -0.6));
     for (const y of [1.3, 1.85]) {
-      B.put('plank', 2.4, 0.08, 0.36, -0.6, y, D / 2 - 0.3, 1.1);
+      B.put('plank', 2.4, 0.08, 0.36, -0.6, y, D / 2 - 0.3, TEX_SCALE.plank);
       for (let i = 0; i < 5; i++) {
         B.add(cyl(0.09, 0.09, 0.24, 8), i % 2 ? 'redCloth' : 'cloth',
           mat(-1.6 + i * 0.5, y + 0.16, D / 2 - 0.3));
@@ -242,14 +268,14 @@ export function buildHomeInterior(M, glowTex, variant) {
   } else if (v === 4) {
     // детская: колыбель, кукла, полка с игрушками
     for (const sx of [-1, 1]) {
-      B.put('timber', 0.1, 0.9, 0.1, -1.6 + sx * 0.4, 0.45, -1.2, 1.1);
-      B.put('timber', 0.1, 0.9, 0.1, -1.6 + sx * 0.4, 0.45, -0.3, 1.1);
+      B.put('timber', 0.1, 0.9, 0.1, -1.6 + sx * 0.4, 0.45, -1.2, TEX_SCALE.timber);
+      B.put('timber', 0.1, 0.9, 0.1, -1.6 + sx * 0.4, 0.45, -0.3, TEX_SCALE.timber);
     }
-    B.put('plank', 0.9, 0.12, 1.0, -1.6, 0.9, -0.75, 1.1);
+    B.put('plank', 0.9, 0.12, 1.0, -1.6, 0.9, -0.75, TEX_SCALE.plank);
     B.put('cloth', 0.85, 0.14, 0.95, -1.6, 1.0, -0.75, 1.1);
     B.add(sphere(0.16, 9, 7), 'cloth', mat(-1.6, 1.12, -0.75));
     B.add(cyl(0.09, 0.11, 0.16, 7), 'cloth', mat(-1.6, 1.26, -0.75));
-    B.put('timber', 1.6, 0.08, 0.32, 1.0, 1.5, D / 2 - 0.3, 1.1);
+    B.put('timber', 1.6, 0.08, 0.32, 1.0, 1.5, D / 2 - 0.3, TEX_SCALE.timber);
     B.put('redCloth', 0.2, 0.2, 0.2, 0.5, 1.64, D / 2 - 0.3, 1.1);
     B.add(sphere(0.14, 9, 7), 'cloth', mat(1.4, 1.66, D / 2 - 0.3));
     B.add(cyl(0.13, 0.16, 0.3, 8), 'timber', mat(0.95, 1.69, D / 2 - 0.3));
@@ -257,15 +283,15 @@ export function buildHomeInterior(M, glowTex, variant) {
     spots.push([P(1.0, 1.5, D / 2 - 0.3), 'Осмотреть игрушки']);
   } else if (v === 5) {
     // общая зала: большой стол, скамьи, ковёр
-    B.put('timber', 2.2, 0.14, 1.1, 0, 0.82, 0.1, 1.1);
+    B.put('timber', 2.2, 0.14, 1.1, 0, 0.82, 0.1, TEX_SCALE.timber);
     for (const sx of [-1, 1]) {
-      B.put('timber', 0.16, 0.78, 0.16, sx * 0.85, 0.39, 0.1, 1.1);
-      B.put('timber', 0.16, 0.78, 0.16, sx * 0.85, 0.39, 0.75, 1.1);
-      B.put('plank', 1.9, 0.1, 0.34, 0, 0.45, 1.0, 1.1);
-      B.put('plank', 1.9, 0.1, 0.34, 0, 0.45, -0.8, 1.1);
+      B.put('timber', 0.16, 0.78, 0.16, sx * 0.85, 0.39, 0.1, TEX_SCALE.timber);
+      B.put('timber', 0.16, 0.78, 0.16, sx * 0.85, 0.39, 0.75, TEX_SCALE.timber);
+      B.put('plank', 1.9, 0.1, 0.34, 0, 0.45, 1.0, TEX_SCALE.plank);
+      B.put('plank', 1.9, 0.1, 0.34, 0, 0.45, -0.8, TEX_SCALE.plank);
     }
     B.put('cloth', 0.4, 0.16, 0.4, -0.4, 0.96, 0.1, 1.1);
-    B.put('stone', 0.3, 0.12, 0.3, 0.35, 0.95, 0.0, 1.1);
+    B.put('stone', 0.3, 0.12, 0.3, 0.35, 0.95, 0.0, TEX_SCALE.stone);
     B.put('cloth', 0.26, 0.36, 0.26, 0.75, 1.05, 0.3, 1.1);
     B.put('redCloth', 2.8, 0.03, 2.0, 0, 0.02, 0.1, 1.1);
     B.put('iron', 0.06, 0.7, 0.06, 2.2, 1.4, D / 2 - 0.3, 1.1);
@@ -276,42 +302,42 @@ export function buildHomeInterior(M, glowTex, variant) {
     // прачечная: бочка, доска, бельё на жерди
     B.add(cyl(0.62, 0.58, 1.05, 14), 'timber', mat(-W / 2 + 0.85, 0.53, 0.6));
     for (const y of [0.3, 0.78]) B.add(cyl(0.65, 0.65, 0.07, 14), 'iron', mat(-W / 2 + 0.85, y, 0.6));
-    B.put('plank', 0.5, 0.1, 1.4, -W / 2 + 1.85, 0.85, 0.6, 1.1);
-    B.put('plank', 0.5, 0.1, 1.4, -W / 2 + 1.85, 0.85, 0.6, 1.1);
-    B.put('timber', 0.1, 0.9, 0.1, -W / 2 + 2.1, 0.45, 0.0, 1.1);
-    B.put('timber', 0.1, 0.9, 0.1, -W / 2 + 2.1, 0.45, 1.2, 1.1);
-    B.put('timber', 2.6, 0.08, 0.08, 0.4, 2.1, D / 2 - 0.35, 1.1);
+    B.put('plank', 0.5, 0.1, 1.4, -W / 2 + 1.85, 0.85, 0.6, TEX_SCALE.plank);
+    B.put('plank', 0.5, 0.1, 1.4, -W / 2 + 1.85, 0.85, 0.6, TEX_SCALE.plank);
+    B.put('timber', 0.1, 0.9, 0.1, -W / 2 + 2.1, 0.45, 0.0, TEX_SCALE.timber);
+    B.put('timber', 0.1, 0.9, 0.1, -W / 2 + 2.1, 0.45, 1.2, TEX_SCALE.timber);
+    B.put('timber', 2.6, 0.08, 0.08, 0.4, 2.1, D / 2 - 0.35, TEX_SCALE.timber);
     for (let i = 0; i < 4; i++) {
       B.put(i % 2 ? 'cloth' : 'redCloth', 0.4, 0.9, 0.05,
         -0.7 + i * 0.6, 1.62, D / 2 - 0.35, 1.1);
     }
-    B.put('stone', 0.44, 0.2, 0.44, 1.6, 0.1, 1.3, 1.1);
+    B.put('stone', 0.44, 0.2, 0.44, 1.6, 0.1, 1.3, TEX_SCALE.stone);
     spots.push([P(-W / 2 + 0.85, 0.7, 0.6), 'Заглянуть в бочку']);
     spots.push([P(0.4, 1.8, D / 2 - 0.35), 'Осмотреть выстиранное бельё']);
   } else if (v === 7) {
     // оружейная: стойка с копьями, стол, сундук
-    B.put('timber', 0.14, 1.7, 1.5, W / 2 - 0.35, 0.85, -0.9, 1.1);
+    B.put('timber', 0.14, 1.7, 1.5, W / 2 - 0.35, 0.85, -0.9, TEX_SCALE.timber);
     for (let i = 0; i < 4; i++) {
       B.add(cyl(0.045, 0.045, 2.2, 7), 'timber', mat(W / 2 - 0.5, 1.1, -1.4 + i * 0.32, 0.06));
       B.add(cone(0.09, 0.26, 6), 'iron', mat(W / 2 - 0.52, 2.28, -1.4 + i * 0.32, 0.06));
     }
-    B.put('timber', 1.5, 0.12, 0.7, 0.6, 0.85, D / 2 - 0.7, 1.1);
-    for (const sx of [-1, 1]) B.put('timber', 0.12, 0.82, 0.12, 0.6 + sx * 0.6, 0.41, D / 2 - 0.7, 1.1);
+    B.put('timber', 1.5, 0.12, 0.7, 0.6, 0.85, D / 2 - 0.7, TEX_SCALE.timber);
+    for (const sx of [-1, 1]) B.put('timber', 0.12, 0.82, 0.12, 0.6 + sx * 0.6, 0.41, D / 2 - 0.7, TEX_SCALE.timber);
     B.put('iron', 0.5, 0.1, 0.16, 0.2, 0.96, D / 2 - 0.7, 1.1);
     B.put('iron', 0.22, 0.04, 0.1, 0.7, 0.93, D / 2 - 0.6, 1.1);
-    B.put('timber', 1.1, 0.7, 0.6, -W / 2 + 0.6, 0.35, D / 2 - 0.7, 1.1);
+    B.put('timber', 1.1, 0.7, 0.6, -W / 2 + 0.6, 0.35, D / 2 - 0.7, TEX_SCALE.timber);
     spots.push([P(W / 2 - 0.5, 1.4, -1.1), 'Осмотреть стойку с копьями']);
     spots.push([P(0.6, 1.0, D / 2 - 0.7), 'Осмотреть стол']);
   } else if (v === 8) {
     // кабинет: письменный стол, шкаф с книгами, карта
-    B.put('timber', 1.6, 0.12, 0.8, -0.4, 0.85, D / 2 - 0.7, 1.1);
-    for (const sx of [-1, 1]) B.put('timber', 0.12, 0.82, 0.12, -0.4 + sx * 0.65, 0.41, D / 2 - 0.7, 1.1);
+    B.put('timber', 1.6, 0.12, 0.8, -0.4, 0.85, D / 2 - 0.7, TEX_SCALE.timber);
+    for (const sx of [-1, 1]) B.put('timber', 0.12, 0.82, 0.12, -0.4 + sx * 0.65, 0.41, D / 2 - 0.7, TEX_SCALE.timber);
     B.put('cloth', 0.3, 0.06, 0.4, -0.6, 0.94, D / 2 - 0.7, 1.1);
     B.put('iron', 0.12, 0.14, 0.12, 0.1, 0.98, D / 2 - 0.85, 1.1);
     B.put('bone', 0.03, 0.28, 0.03, 0.05, 1.06, D / 2 - 0.95, 1.1);
-    B.put('timber', 1.5, 2.0, 0.4, W / 2 - 0.35, 1.0, 0.8, 1.1);
+    B.put('timber', 1.5, 2.0, 0.4, W / 2 - 0.35, 1.0, 0.8, TEX_SCALE.timber);
     for (let i = 0; i < 3; i++) {
-      B.put('plank', 1.4, 0.07, 0.38, W / 2 - 0.35, 0.35 + i * 0.62, 0.8, 1.1);
+      B.put('plank', 1.4, 0.07, 0.38, W / 2 - 0.35, 0.35 + i * 0.62, 0.8, TEX_SCALE.plank);
       for (let k = 0; k < 6; k++) {
         B.put(k % 3 ? 'redCloth' : 'cloth', 0.12, 0.34, 0.26,
           W / 2 - 0.85 + k * 0.2, 0.56 + i * 0.62, 0.8, 1.1);
@@ -322,11 +348,11 @@ export function buildHomeInterior(M, glowTex, variant) {
     spots.push([P(W / 2 - 0.35, 1.2, 0.8), 'Осмотреть книги']);
   } else if (v === 9) {
     // молитвенная: скамья, икона, свечи
-    B.put('timber', 2.4, 0.12, 0.44, 0, 0.46, -0.6, 1.1);
-    B.put('timber', 0.14, 0.46, 0.14, -1.0, 0.23, -0.6, 1.1);
-    B.put('timber', 0.14, 0.46, 0.14, 1.0, 0.23, -0.6, 1.1);
+    B.put('timber', 2.4, 0.12, 0.44, 0, 0.46, -0.6, TEX_SCALE.timber);
+    B.put('timber', 0.14, 0.46, 0.14, -1.0, 0.23, -0.6, TEX_SCALE.timber);
+    B.put('timber', 0.14, 0.46, 0.14, 1.0, 0.23, -0.6, TEX_SCALE.timber);
     B.put('redCloth', 2.3, 0.04, 0.4, 0, 0.54, -0.6, 1.1);
-    B.put('timber', 0.9, 1.2, 0.1, 0, 1.6, D / 2 - 0.3, 1.1);
+    B.put('timber', 0.9, 1.2, 0.1, 0, 1.6, D / 2 - 0.3, TEX_SCALE.timber);
     B.put('redCloth', 0.6, 0.8, 0.04, 0, 1.6, D / 2 - 0.37, 1.1);
     B.put('brass', 0.1, 0.1, 0.05, 0, 1.6, D / 2 - 0.4, 1.1);
     for (const sx of [-1, 1]) {
@@ -352,12 +378,12 @@ export function buildHomeInterior(M, glowTex, variant) {
   } else {
     // старый чердак: сундуки, бочка, паутина
     for (const [sx, sz] of [[-1.7, 1.1], [-0.9, 1.5], [0.2, 1.4]]) {
-      B.put('timber', 1.0, 0.7, 0.6, sx, 0.35, sz, 1.1);
+      B.put('timber', 1.0, 0.7, 0.6, sx, 0.35, sz, TEX_SCALE.timber);
       B.put('iron', 1.05, 0.08, 0.65, sx, 0.5, sz, 1.1);
     }
     B.add(cyl(0.5, 0.46, 0.9, 12), 'timber', mat(1.7, 0.45, 0.6));
     B.add(cyl(0.53, 0.53, 0.07, 12), 'iron', mat(1.7, 0.65, 0.6));
-    B.put('plank', 1.2, 0.08, 0.4, -1.2, 1.7, D / 2 - 0.4, 1.1);
+    B.put('plank', 1.2, 0.08, 0.4, -1.2, 1.7, D / 2 - 0.4, TEX_SCALE.plank);
     B.put('cloth', 0.9, 0.3, 0.5, -1.2, 1.9, D / 2 - 0.4, 1.1);
     for (let i = 0; i < 5; i++) {
       const a = i * 1.25;

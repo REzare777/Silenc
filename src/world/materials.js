@@ -28,6 +28,8 @@ export function buildMaterials(T) {
     tavernWall: two(T.plasterWarm, { color: 0xe6c79b }),
     timber: two(T.wood),
     timberLight: two(T.woodLight),
+    // горизонтальный брус: волокна вдоль длины, а не поперёк
+    timberH: two(T.woodH),
     oakDoor: std(T.wood, { color: 0xd0a670, roughness: 0.72, metalness: 0.05 }),
     plank: two(T.plank),
     thatch: two(T.thatch, { roughness: 1.0 }),

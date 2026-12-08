@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { Builder, box, cyl, sphere, cone, torus, gableEnds, hipRoof, roofShell, mat, plane } from './geo.js';
 import { signMesh } from './props.js';
+import { TEX_SCALE } from './textures.js';
+import { HOUSE_BASE, houseBase } from './housebase.js';
 import { TAVERN_WINDOWS, TAVERN_FLOOR_Y } from './tavernPlan.js';
 
 /* ------------------------------------------------------------------ *
@@ -9,7 +11,8 @@ import { TAVERN_WINDOWS, TAVERN_FLOOR_Y } from './tavernPlan.js';
 
 /** Повёрнутый прямоугольник (OBB) — точная форма стены под любым углом. */
 /** Уровень пола в жилых домах: перепад с землёй ≤ 0.46, чтобы в дом можно было войти без прыжка. */
-const FLOOR_Y = 0.56;   // уровень пола в доме: цоколь выше — дом не «проседает»
+const FLOOR_Y = HOUSE_BASE.floorY;   // уровень пола в доме: цоколь выше — дом не «проседает»
+const BASE = houseBase();                // производные размеры основания
 
 export function rotatedAABB(cx, cz, hw, hd, ry) {
   return { cx, cz, hx: hw, hz: hd, ang: ry };
@@ -30,28 +33,36 @@ export function localOriented(px, pz, ry, lx, lz, w, d, ang, y = 0) {
   return { cx: wx, cz: wz, hx: w / 2, hz: d / 2, ang: ry + ang, y };
 }
 
-/** Каркас из бруса на фасаде (-z). Раскосы — только в свободных местах. */
-function timberFrame(B, w, h, d, matKey = 'timber', braceXs = null, center = true, doorHalf = 0) {
+/**
+ * Каркас из бруса на фасаде (-z). Раскосы — только в свободных местах.
+ *
+ * `y0` — низ стены (уровень пола). Раньше каркас всегда ставился от
+ * земли (y = 0), а стены поднимались на цоколь (0,56 у дома, 0,62 у
+ * трактира). Из-за этого весь фахверк уезжал вниз: нижняя обвязка
+ * тонула в каменном цоколе, а верхняя не доходила до карниза — дом
+ * читался «просевшим». Теперь каркас считается от пола.
+ */
+function timberFrame(B, w, h, d, matKey = 'timber', braceXs = null, center = true, doorHalf = 0, y0 = 0) {
   const t = 0.19, z = -d / 2 - 0.05;
-  for (const sx of [-1, 1]) B.put(matKey, t, h, t, sx * (w / 2 - t / 2 - 0.02), h / 2, z);
+  for (const sx of [-1, 1]) B.put(matKey, t, h, t, sx * (w / 2 - t / 2 - 0.02), y0 + h / 2, z);
   // центральная стойка делит фасад пополам и выглядит как балка посередине
   // дома — для жилых домов она не нужна: проём двери обрамляют косяки
-  if (w > 5 && center) B.put(matKey, t, h, t, 0, h / 2, z);
-  B.put(matKey, w, t, t, 0, h - t / 2 - 0.02, z);
+  if (w > 5 && center) B.put(matKey, t, h, t, 0, y0 + h / 2, z);
+  B.put(matKey, w, t, t, 0, y0 + h - t / 2 - 0.02, z);
   // Нижняя обвязка прерывается у дверного проёма: раньше брус шёл
   // поперёк двери и дом выглядел «поломанным».
   if (doorHalf > 0) {
     const seg = (w - doorHalf * 2) / 2;
     for (const sx of [-1, 1]) {
-      B.put(matKey, seg, t, t, sx * (doorHalf + seg / 2), 0.18, z);
+      B.put(matKey, seg, t, t, sx * (doorHalf + seg / 2), y0 + 0.18, z);
     }
   } else {
-    B.put(matKey, w, t, t, 0, 0.18, z);
+    B.put(matKey, w, t, t, 0, y0 + 0.18, z);
   }
   // небольшие угловые раскосы под коньком — не пересекают окна
   for (const sx of [-1, 1]) {
     const g = box(t * 0.8, 0.95, t, 1);
-    const m = mat(sx * (w / 2 - 0.42), h - 0.52, z);
+    const m = mat(sx * (w / 2 - 0.42), y0 + h - 0.52, z);
     m.multiply(new THREE.Matrix4().makeRotationZ(sx * 0.78));
     B.add(g, matKey, m);
   }
@@ -59,9 +70,63 @@ function timberFrame(B, w, h, d, matKey = 'timber', braceXs = null, center = tru
   if (braceXs) {
     for (const bx of braceXs) {
       const g = box(t * 0.85, 2.0, t, 1);
-      const m = mat(bx, h * 0.4, z);
+      const m = mat(bx, y0 + h * 0.4, z);
       m.multiply(new THREE.Matrix4().makeRotationZ(bx > 0 ? -0.7 : 0.7));
       B.add(g, matKey, m);
+    }
+  }
+}
+
+/**
+ * Архитектурный порядок стены — как в храме: цокольная доска,
+ * тяга, фриз с дентилами и карнизная доска.
+ *
+ * Раньше у домов, амбара, кузницы и прочих построек стена подходила
+ * к кровле в лоб: только брус по фасаду. Храм с фризами, пилястрами и
+ * карнизами читался как здание, а дома — как коробки.
+ *
+ * Пояс кладётся кольцом вокруг здания и слегка уходит в стену, чтобы
+ * его задняя грань не совпадала с плоскостью стены (иначе — «фризит»).
+ *
+ * @param {Builder} B билдер геометрии
+ * @param {object} o параметры
+ * @param {number} o.w ширина здания
+ * @param {number} o.d глубина здания
+ * @param {number} [o.baseY] высота цокольной доски
+ * @param {number} [o.bandY] высота тяги
+ * @param {number} [o.friezeY] высота фриза
+ * @param {string} [o.mat] материал поясов
+ * @param {number} [o.proud] насколько пояс выступает наружу
+ */
+function addWallOrder(B, o) {
+  const { w, d } = o;
+  const m = o.mat || 'timber';
+  const sc = o.scale ?? TEX_SCALE.timber;
+  const proud = o.proud ?? 0.12;
+  /** Пояс кольцом вокруг здания. */
+  const ring = (y, h, p = proud) => {
+    const th = p * 1.5;            // наружу — на p, внутрь стены — на p/2
+    const off = p * 0.25;
+    if (!o.openFront) B.put(m, w + p * 2, h, th, 0, y, -d / 2 - off, sc);
+    B.put(m, w + p * 2, h, th, 0, y, d / 2 + off, sc);
+    B.put(m, th, h, d + p * 2, -w / 2 - off, y, 0, sc);
+    B.put(m, th, h, d + p * 2, w / 2 + off, y, 0, sc);
+  };
+  if (o.baseY != null) ring(o.baseY, 0.17, proud * 0.9);          // цокольная доска
+  if (o.bandY != null) ring(o.bandY, 0.1, proud * 0.55);          // тяга
+  if (o.friezeY != null) {
+    ring(o.friezeY + 0.16, 0.12, proud * 1.1);                    // карнизная доска
+    ring(o.friezeY, 0.12, proud * 0.85);                           // фриз
+    // дентилы — зубцы под фризом
+    const step = 0.3, dw = 0.11, dh = 0.13;
+    const dt = proud * 1.3, doff = proud * 0.15;
+    for (let x = -w / 2 + 0.3; x <= w / 2 - 0.3; x += step) {
+      if (!o.openFront) B.put(m, dw, dh, dt, x, o.friezeY - 0.125, -d / 2 - doff, sc);
+      B.put(m, dw, dh, dt, x, o.friezeY - 0.125, d / 2 + doff, sc);
+    }
+    for (let z = -d / 2 + 0.3; z <= d / 2 - 0.3; z += step) {
+      B.put(m, dt, dh, dw, -w / 2 - doff, o.friezeY - 0.125, z, sc);
+      B.put(m, dt, dh, dw, w / 2 + doff, o.friezeY - 0.125, z, sc);
     }
   }
 }
@@ -136,7 +201,7 @@ function addRoof(B, w, d, roofH, roofMat, wallMat, overhang = 0.4, ridge = true,
 /** Печная труба. */
 function addChimney(B, x, z, topY, baseY = 0) {
   const h = Math.max(0.8, topY - baseY);
-  B.put('stone', 0.6, h, 0.6, x, baseY + h / 2, z, 0.9);
+  B.put('stone', 0.6, h, 0.6, x, baseY + h / 2, z, TEX_SCALE.stone);
   B.put('stoneDark', 0.84, 0.2, 0.84, x, topY + 0.1, z);
 }
 
@@ -150,11 +215,11 @@ function archWindow(B, x, y, z, side, ww = 1.0, wh = 2.3) {
   // стекло (чуть выступает из стены, иначе его не видно)
   B.add(new THREE.PlaneGeometry(ww, wh), 'windowLit', mat(side * (wx + 0.05), y, z, ry));
   // вертикальный и горизонтальный переплёт
-  B.put('stoneDark', 0.12, wh, 0.09, side * (wx + 0.10), y, z, 1);
-  B.put('stoneDark', 0.12, 0.09, ww, side * (wx + 0.10), y - wh * 0.18, z, 1);
+  B.put('stoneDark', 0.12, wh, 0.09, side * (wx + 0.10), y, z, TEX_SCALE.stone);
+  B.put('stoneDark', 0.12, 0.09, ww, side * (wx + 0.10), y - wh * 0.18, z, TEX_SCALE.stone);
   // косяки
   for (const sz of [-1, 1]) {
-    B.put('stoneDark', 0.34, wh + 0.2, 0.18, side * (wx + 0.08), y, z + sz * (ww / 2 + 0.09), 1);
+    B.put('stoneDark', 0.34, wh + 0.2, 0.18, side * (wx + 0.08), y, z + sz * (ww / 2 + 0.09), TEX_SCALE.stone);
   }
   // арка: свод и стеклянный сегмент
   B.add(cyl(ww / 2 + 0.17, ww / 2 + 0.17, 0.36, 12, true), 'stoneDark',
@@ -162,9 +227,9 @@ function archWindow(B, x, y, z, side, ww = 1.0, wh = 2.3) {
   B.add(new THREE.CircleGeometry(ww / 2, 12, 0, Math.PI), 'windowLit',
     mat(side * (wx + 0.05), y + wh / 2, z, ry));
   // замковый камень
-  B.put('stoneDark', 0.36, 0.3, 0.3, side * (wx + 0.10), y + wh / 2 + ww / 2 + 0.12, z, 1);
+  B.put('stoneDark', 0.36, 0.3, 0.3, side * (wx + 0.10), y + wh / 2 + ww / 2 + 0.12, z, TEX_SCALE.stone);
   // подоконник
-  B.put('stone', 0.5, 0.16, ww + 0.52, side * (wx + 0.14), y - wh / 2 - 0.1, z, 1);
+  B.put('stone', 0.5, 0.16, ww + 0.52, side * (wx + 0.14), y - wh / 2 - 0.1, z, TEX_SCALE.stone);
 }
 
 /**
@@ -183,7 +248,7 @@ function roseWindow(B, x, y, z) {
     B.add(box(0.3, 0.42, 0.06, 1), petals[i % petals.length],
       mat(px, py, z - 0.1, 0, 0, a - Math.PI / 2));
     // каменный переплёт между лепестками
-    B.put('stoneDark', 0.07, 0.46, 0.08, x + Math.cos(a + Math.PI / 8) * 0.5, y + Math.sin(a + Math.PI / 8) * 0.5, z - 0.11, 1, [0, 0, a + Math.PI / 8]);
+    B.put('stoneDark', 0.07, 0.46, 0.08, x + Math.cos(a + Math.PI / 8) * 0.5, y + Math.sin(a + Math.PI / 8) * 0.5, z - 0.11, TEX_SCALE.stone, [0, 0, a + Math.PI / 8]);
   }
   // центральная медальон-окно
   B.add(new THREE.CircleGeometry(0.2, 12), 'stainedGold', mat(x, y, z - 0.1, Math.PI));
@@ -210,36 +275,36 @@ function houseInterior(B, o) {
   const iw = w - T * 2, id = d - T * 2;
 
   // дощатый пол
-  B.put('plank', iw, 0.08, id, 0, fy - 0.04, 0, 1.1);
+  B.put('plank', iw, 0.08, id, 0, fy - 0.04, 0, TEX_SCALE.plank);
 
   // очаг у задней стены: каменный блок с топкой и тлеющи углями
   {
     const hx = -iw / 2 + 0.72, hz = id / 2 - 0.42;
-    B.put('stone', 1.3, 1.45, 0.8, hx, fy + 0.72, hz, 1.2);
-    B.put('stoneDark', 1.42, 0.18, 0.9, hx, fy + 1.5, hz, 1.2);
-    B.put('stoneDark', 0.55, 0.62, 0.12, hx, fy + 0.62, hz - 0.42, 1.2);
+    B.put('stone', 1.3, 1.45, 0.8, hx, fy + 0.72, hz, TEX_SCALE.stone);
+    B.put('stoneDark', 1.42, 0.18, 0.9, hx, fy + 1.5, hz, TEX_SCALE.stone);
+    B.put('stoneDark', 0.55, 0.62, 0.12, hx, fy + 0.62, hz - 0.42, TEX_SCALE.stone);
     B.put('ember', 0.42, 0.1, 0.3, hx, fy + 0.36, hz - 0.3, 1.2);
     // дымоходная труба вверх
-    B.put('stoneDark', 0.42, wallPipeH(o), 0.42, hx, fy + 1.6 + wallPipeH(o) / 2, hz, 1.2);
+    B.put('stoneDark', 0.42, wallPipeH(o), 0.42, hx, fy + 1.6 + wallPipeH(o) / 2, hz, TEX_SCALE.stone);
     // поленья и котелок
-    B.put('timber', 0.5, 0.16, 0.22, hx + 0.1, fy + 0.26, hz - 0.5, 1.2);
+    B.put('timber', 0.5, 0.16, 0.22, hx + 0.1, fy + 0.26, hz - 0.5, TEX_SCALE.timber);
     B.put('iron', 0.34, 0.26, 0.34, hx + 0.1, fy + 0.47, hz - 0.5, 1.2);
   }
 
   // стол и две лавки — у правой стены, чтобы проход к двери оставался свободным
   const tx = iw / 2 - 1.15, tz = 0.15;
   {
-    B.put('timber', 1.15, 0.1, 0.85, tx, fy + 0.78, tz, 1.1);
+    B.put('timber', 1.15, 0.1, 0.85, tx, fy + 0.78, tz, TEX_SCALE.timber);
     for (const sx of [-1, 1]) {
-      B.put('timber', 0.11, 0.78, 0.11, tx + sx * 0.48, fy + 0.39, tz + 0.32, 1.1);
-      B.put('timber', 0.11, 0.78, 0.11, tx + sx * 0.48, fy + 0.39, tz - 0.32, 1.1);
+      B.put('timber', 0.11, 0.78, 0.11, tx + sx * 0.48, fy + 0.39, tz + 0.32, TEX_SCALE.timber);
+      B.put('timber', 0.11, 0.78, 0.11, tx + sx * 0.48, fy + 0.39, tz - 0.32, TEX_SCALE.timber);
     }
-    B.put('plank', 1.05, 0.09, 0.3, tx, fy + 0.44, tz + 0.72, 1.1);
+    B.put('plank', 1.05, 0.09, 0.3, tx, fy + 0.44, tz + 0.72, TEX_SCALE.plank);
     for (const sx of [-1, 1]) {
-      B.put('timber', 0.09, 0.44, 0.09, tx + sx * 0.42, fy + 0.22, tz + 0.72, 1.1);
+      B.put('timber', 0.09, 0.44, 0.09, tx + sx * 0.42, fy + 0.22, tz + 0.72, TEX_SCALE.timber);
     }
     // миска и свеча на столе
-    B.put('stone', 0.3, 0.12, 0.3, tx - 0.22, fy + 0.89, tz, 1.1);
+    B.put('stone', 0.3, 0.12, 0.3, tx - 0.22, fy + 0.89, tz, TEX_SCALE.stone);
     B.put('bone', 0.07, 0.2, 0.07, tx + 0.26, fy + 0.93, tz + 0.1, 1.1);
     B.put('ember', 0.045, 0.08, 0.045, tx + 0.26, fy + 1.06, tz + 0.1, 1.1);
   }
@@ -247,7 +312,7 @@ function houseInterior(B, o) {
   // сундук у боковой стены
   {
     const cx = -iw / 2 + 0.42, cz = id / 2 - 1.6;
-    B.put('timber', 0.8, 0.62, 0.5, cx, fy + 0.31, cz, 1.1);
+    B.put('timber', 0.8, 0.62, 0.5, cx, fy + 0.31, cz, TEX_SCALE.timber);
     B.put('iron', 0.84, 0.08, 0.54, cx, fy + 0.46, cz, 1.1);
     B.put('iron', 0.12, 0.16, 0.08, cx, fy + 0.4, cz - 0.27, 1.1);
   }
@@ -255,10 +320,10 @@ function houseInterior(B, o) {
   // полка с горшками и связками трав — над сундуком
   {
     const sx = -iw / 2 + 0.35, sz = id / 2 - 1.6;
-    B.put('plank', 0.45, 0.08, 1.5, sx + 0.12, fy + 1.55, sz, 1.1);
+    B.put('plank', 0.45, 0.08, 1.5, sx + 0.12, fy + 1.55, sz, TEX_SCALE.plank);
     for (const dz of [-0.45, 0, 0.45]) {
       B.put(variant % 2 ? 'redCloth' : 'cloth', 0.22, 0.26, 0.22, sx + 0.16, fy + 1.72, sz + dz, 1.1);
-      B.put('timber', 0.05, 0.42, 0.05, sx + 0.16, fy + 2.05, sz + dz, 1.1);
+      B.put('timber', 0.05, 0.42, 0.05, sx + 0.16, fy + 2.05, sz + dz, TEX_SCALE.timber);
     }
   }
 
@@ -278,14 +343,14 @@ function houseInterior(B, o) {
     const z0 = -id / 2 + 0.85;                  // низ лестницы (передний угол)
     const z1 = z0 + (id / 2 - 0.85) * 0.8;     // верх лестницы
     // перекрытие: основная часть и две полосы у левой стены (до и после люка)
-    B.put('plank', iw - holeW, 0.16, id, (hx1 + iw / 2) / 2, mezzY - 0.08, 0, 1.1);
-    B.put('plank', holeW, 0.16, z0 + id / 2, (hx0 + hx1) / 2, mezzY - 0.08, (-id / 2 + z0) / 2, 1.1);
-    B.put('plank', holeW, 0.16, id / 2 - z1, (hx0 + hx1) / 2, mezzY - 0.08, (z1 + id / 2) / 2, 1.1);
+    B.put('plank', iw - holeW, 0.16, id, (hx1 + iw / 2) / 2, mezzY - 0.08, 0, TEX_SCALE.plank);
+    B.put('plank', holeW, 0.16, z0 + id / 2, (hx0 + hx1) / 2, mezzY - 0.08, (-id / 2 + z0) / 2, TEX_SCALE.plank);
+    B.put('plank', holeW, 0.16, id / 2 - z1, (hx0 + hx1) / 2, mezzY - 0.08, (z1 + id / 2) / 2, TEX_SCALE.plank);
     // балка по краю люка и опора перекрытия
-    B.put('timber', 0.16, 0.16, id / 2 - z1, hx1 + 0.08, mezzY - 0.16, (z1 + id / 2) / 2, 1.1);
-    B.put('timber', holeW, 0.16, 0.16, (hx0 + hx1) / 2, mezzY - 0.16, z1, 1.1);
+    B.put('timber', 0.16, 0.16, id / 2 - z1, hx1 + 0.08, mezzY - 0.16, (z1 + id / 2) / 2, TEX_SCALE.timber);
+    B.put('timber', holeW, 0.16, 0.16, (hx0 + hx1) / 2, mezzY - 0.16, z1, TEX_SCALE.timber);
     for (const sz of [-1, 1]) {
-      B.put('timber', 0.18, mezzY - fy, 0.18, hx1 + 0.1, (mezzY + fy) / 2, sz * (id / 2 - 0.35), 1.1);
+      B.put('timber', 0.18, mezzY - fy, 0.18, hx1 + 0.1, (mezzY + fy) / 2, sz * (id / 2 - 0.35), TEX_SCALE.timber);
     }
     // лестница: рампа вдоль левой стены, из переднего угла на антресоль
     const lx = (hx0 + hx1) / 2;
@@ -294,17 +359,17 @@ function houseInterior(B, o) {
       const t0 = i / N, t1 = (i + 1) / N;
       const zc = z0 + (z1 - z0) * (t0 + t1) / 2;
       const y = fy + (mezzY - fy) * (t0 + t1) / 2;
-      B.put('plank', 1.0, 0.1, Math.abs(z1 - z0) / N + 0.02, lx, y - 0.05, zc, 1.1);
+      B.put('plank', 1.0, 0.1, Math.abs(z1 - z0) / N + 0.02, lx, y - 0.05, zc, TEX_SCALE.plank);
     }
     // перила лестницы и ограждение люка
-    B.put('timber', 0.1, 0.9, Math.abs(z1 - z0), lx - 0.5, fy + (mezzY - fy) / 2 + 0.5, (z0 + z1) / 2, 1.1);
-    B.put('timber', 0.1, 0.85, Math.abs(z1 - z0), hx1 - 0.05, mezzY + 0.42, (z0 + z1) / 2, 1.1);
+    B.put('timber', 0.1, 0.9, Math.abs(z1 - z0), lx - 0.5, fy + (mezzY - fy) / 2 + 0.5, (z0 + z1) / 2, TEX_SCALE.timber);
+    B.put('timber', 0.1, 0.85, Math.abs(z1 - z0), hx1 - 0.05, mezzY + 0.42, (z0 + z1) / 2, TEX_SCALE.timber);
     // на антресоли — мешки и связки трав
     for (const dz of [-1.7, 1.7]) {
       B.put('cloth', 0.42, 0.5, 0.34, iw / 2 - 0.45, mezzY + 0.28, dz, 1.1);
       B.put('rope', 0.46, 0.07, 0.38, iw / 2 - 0.45, mezzY + 0.3, dz, 1.1);
     }
-    B.put('timber', 0.08, 0.8, 0.08, iw / 2 - 0.22, mezzY + 0.45, 0, 1.1);
+    B.put('timber', 0.08, 0.8, 0.08, iw / 2 - 0.22, mezzY + 0.45, 0, TEX_SCALE.timber);
     for (let i = 0; i < 4; i++) {
       B.put('wheat', 0.07, 0.72, 0.05, iw / 2 - 0.3 + (i - 1.5) * 0.07, mezzY + 0.4, 0, 1.1);
     }
@@ -342,35 +407,50 @@ export function cottage(M, opts = {}) {
 
   // каменный цоколь — кольцом по периметру: сплошной плитой он закрывал
   // собой дощатый пол внутри дома
-  B.put('stone', w + 0.24, FLOOR_Y, 0.24, 0, FLOOR_Y / 2, -d / 2 - 0.12, 1.1);
-  B.put('stone', w + 0.24, FLOOR_Y, 0.24, 0, FLOOR_Y / 2, d / 2 + 0.12, 1.1);
-  B.put('stone', 0.24, FLOOR_Y, d + 0.24, -w / 2 - 0.12, FLOOR_Y / 2, 0, 1.1);
-  B.put('stone', 0.24, FLOOR_Y, d + 0.24, w / 2 + 0.12, FLOOR_Y / 2, 0, 1.1);
+  B.put('stone', w + 0.24, FLOOR_Y, 0.24, 0, FLOOR_Y / 2, -d / 2 - 0.12, TEX_SCALE.stone);
+  B.put('stone', w + 0.24, FLOOR_Y, 0.24, 0, FLOOR_Y / 2, d / 2 + 0.12, TEX_SCALE.stone);
+  B.put('stone', 0.24, FLOOR_Y, d + 0.24, -w / 2 - 0.12, FLOOR_Y / 2, 0, TEX_SCALE.stone);
+  B.put('stone', 0.24, FLOOR_Y, d + 0.24, w / 2 + 0.12, FLOOR_Y / 2, 0, TEX_SCALE.stone);
   const wallH = floors > 1 ? h * 1.74 : h;
   // Стены по периметру, а не сплошной объём: в фасаде (-z) оставлен
   // настоящий дверной проём, в который можно войти.
   const T = 0.3;
   const cy = FLOOR_Y + wallH / 2;
-  B.put(wall, w, wallH, T, 0, cy, d / 2 - T / 2, 2.2);                       // задняя
-  B.put(wall, T, wallH, d - T * 2, -w / 2 + T / 2, cy, 0, 2.2);            // левая
-  B.put(wall, T, wallH, d - T * 2, w / 2 - T / 2, cy, 0, 2.2);             // правая
+  B.put(wall, w, wallH, T, 0, cy, d / 2 - T / 2, TEX_SCALE.plaster);              // задняя
+  B.put(wall, T, wallH, d - T * 2, -w / 2 + T / 2, cy, 0, TEX_SCALE.plaster);      // левая
+  B.put(wall, T, wallH, d - T * 2, w / 2 - T / 2, cy, 0, TEX_SCALE.plaster);       // правая
   const sideW = (w - doorW) / 2, sideX = doorW / 2 + sideW / 2;
-  B.put(wall, sideW, wallH, T, -sideX, cy, -d / 2 + T / 2, 2.2);           // фасад слева
-  B.put(wall, sideW, wallH, T, sideX, cy, -d / 2 + T / 2, 2.2);            // фасад справа
+  B.put(wall, sideW, wallH, T, -sideX, cy, -d / 2 + T / 2, TEX_SCALE.plaster);     // фасад слева
+  B.put(wall, sideW, wallH, T, sideX, cy, -d / 2 + T / 2, TEX_SCALE.plaster);      // фасад справа
   // стена над дверным проёмом. Раньше её не было вовсе: над дверью зияла
   // вертикальная щель во всю высоту дома — «пустое пространство посередине».
   const doorTop = FLOOR_Y + 2.1;
   const aboveH = Math.max(0.12, FLOOR_Y + wallH - doorTop);
-  B.put(wall, doorW, aboveH, T, 0, doorTop + aboveH / 2, -d / 2 + T / 2, 2.2);
-  B.put(wall, doorW, 0.5, T, 0, FLOOR_Y + wallH - 0.25, -d / 2 + T / 2, 2.2);  // перемычка
+  B.put(wall, doorW, aboveH, T, 0, doorTop + aboveH / 2, -d / 2 + T / 2, TEX_SCALE.plaster);
+  B.put(wall, doorW, 0.5, T, 0, FLOOR_Y + wallH - 0.25, -d / 2 + T / 2, TEX_SCALE.plaster);  // перемычка
   // интерьер: пол, очаг, стол, сундук, полка
   const interior = houseInterior(B, { w, d, wallH, floors, variant: opts.variant || 0 });
 
-  timberFrame(B, w, wallH, d, 'timber', null, false, doorW / 2 + 0.28);
+  // Пол в проёме двери. Раньше половицы начинались только за стеной, и в
+  // проёме зияла дыра в 25 см — в неё было видно землю.
+  // Дверь стоит по центру фасада (dx = 0).
+  B.put('plank', doorW + 0.02, 0.12, HOUSE_BASE.doorGap, 0,
+    FLOOR_Y - 0.061, -d / 2 - 0.12 + HOUSE_BASE.doorGap / 2, TEX_SCALE.plank);
+
+  timberFrame(B, w, wallH, d, 'timber', null, false, doorW / 2 + 0.28, FLOOR_Y);
   for (const sx of [-1, 1]) {
-    B.put('timber', 0.16, wallH, 0.19, sx * (w / 2 + 0.02), 0.5 + wallH / 2, -d / 2 + 0.3);
-    B.put('timber', 0.16, wallH, 0.19, sx * (w / 2 + 0.02), 0.5 + wallH / 2, d / 2 - 0.3);
+    B.put('timber', 0.16, wallH, 0.19, sx * (w / 2 + 0.02), FLOOR_Y + wallH / 2, -d / 2 + 0.3);
+    B.put('timber', 0.16, wallH, 0.19, sx * (w / 2 + 0.02), FLOOR_Y + wallH / 2, d / 2 - 0.3);
   }
+  // архитектурный порядок: цокольная доска, тяга и фриз с дентилами —
+  // как в храме. Без них стена подходила к кровле в лоб.
+  addWallOrder(B, {
+    w, d,
+    baseY: FLOOR_Y + 0.085,
+    bandY: floors > 1 ? FLOOR_Y + wallH * 0.52 : null,
+    friezeY: FLOOR_Y + wallH - 0.36,
+    mat: 'timber',
+  });
 
   // дверь: косяки, перемычка, распахнутая внутрь створка (проём свободен)
   const dx = 0;
@@ -427,7 +507,6 @@ export function cottage(M, opts = {}) {
         mat(dx + leafW / 2 - 0.3, FLOOR_Y + 0.92, leafZ + 0.03, 0, Math.PI / 2));
     }
   }
-  B.put('stone', doorW + 0.5, 0.14, 0.7, dx, FLOOR_Y + 0.05, -d / 2 - 0.3);
 
   // окна — строго симметрично относительно центра фасада и целиком внутри стены
   const winX = w * 0.33;
@@ -453,13 +532,22 @@ export function cottage(M, opts = {}) {
   if (chimney) addChimney(B, w * 0.28, d * 0.16, roofBase + roofH + 1.1, roofBase);
 
   if (porch) {
-    // Каменный цоколь: без него настил и ступень «висели» в воздухе.
-    B.put('stone', doorW + 1.4, 0.42, 1.0, dx, 0.21, -d / 2 - 0.62);
-    B.put('stone', doorW + 0.5, 0.14, 0.44, dx, 0.07, -d / 2 - 1.28);
-    B.put('plank', doorW + 1.4, 0.12, 1.0, dx, FLOOR_Y, -d / 2 - 0.62);
-    B.put('plank', doorW + 0.5, 0.14, 0.44, dx, 0.24, -d / 2 - 1.28);
-    B.put('timber', 0.12, 2.28, 0.12, dx - (doorW + 1.0) / 2, FLOOR_Y + 1.2, -d / 2 - 0.98);
-    B.put('timber', 0.12, 2.28, 0.12, dx + (doorW + 1.0) / 2, FLOOR_Y + 1.2, -d / 2 - 0.98);
+    // Крыльцо: каменный цоколь, дощатый настил вровень с полом и ступень.
+    // Раньше настил висел над цоколем в воздухе (щель 8 см), а его верх
+    // стоял на 6 см выше пола в доме — крыльцо читалось «просевшим».
+    B.put('stone', doorW + 1.4, HOUSE_BASE.plinthH, 1.0, dx,
+      HOUSE_BASE.plinthH / 2, -d / 2 - 0.62, TEX_SCALE.stone);
+    B.put('stone', doorW + 0.5, HOUSE_BASE.stepH, 0.44, dx,
+      HOUSE_BASE.stepH / 2, -d / 2 - 1.32, TEX_SCALE.stone);
+    B.put('plank', doorW + 1.4, HOUSE_BASE.deckT, 1.0, dx,
+      BASE.deckTop - HOUSE_BASE.deckT / 2, -d / 2 - 0.62, TEX_SCALE.plank);
+    B.put('plank', doorW + 0.5, HOUSE_BASE.stepT, 0.44, dx,
+      BASE.stepTop - HOUSE_BASE.stepT / 2, -d / 2 - 1.32, TEX_SCALE.plank);
+    // столбы — от настила до самой кровли крыльца
+    for (const sx of [-1, 1]) {
+      B.put('timber', 0.12, 2.32, 0.12, dx + sx * (doorW + 1.0) / 2,
+        FLOOR_Y + 1.16, -d / 2 - 0.98, TEX_SCALE.timber);
+    }
     const ps = roofShell(doorW + 1.4, 1.5, 0.45, { overhang: 0.12, thickness: 0.14, scale: 1 });
     for (const g of ps.outer) B.add(g, roofMat, mat(dx, FLOOR_Y + 2.32, -d / 2 - 0.55));
     for (const g of ps.inner) B.add(g, 'plank', mat(dx, FLOOR_Y + 2.32, -d / 2 - 0.55));
@@ -478,6 +566,17 @@ export function cottage(M, opts = {}) {
   }
 
   const group = B.build(M, null, { name: 'cottage' });
+  // сведения для проверок: уровни основания и декора
+  group.userData.decor = {
+    kind: 'cottage',
+    w, d,
+    floorY: FLOOR_Y,
+    deckTop: BASE.deckTop,
+    frameY0: FLOOR_Y,
+    wallTop: FLOOR_Y + wallH,
+    friezeY: FLOOR_Y + wallH - 0.36,
+    baseY: FLOOR_Y + 0.085,
+  };
   // Света у дома намеренно нет: двадцать четыре точечных источника в сцене
   // деревни стоили дороже всего остального. Фонарь у двери и окна подсвечивает
   // общий пул источников (см. main.js) — он берёт ближайшие лампы.
@@ -560,12 +659,20 @@ export function tavern(M, opts = {}) {
   const BASE = TAVERN_FLOOR_Y;
   const STEP = BASE / 2;      // ступень у крыльца
 
-  B.put('stone', w + 0.3, BASE, d + 0.3, 0, BASE / 2, 0, 1.1);
-  B.put('tavernWall', w, wallH, d, 0, BASE + wallH / 2, 0, 2.4);
-  timberFrame(B, w, wallH, d, 'timber', [-w / 2 + 0.95, w / 2 - 0.95]);
+  B.put('stone', w + 0.3, BASE, d + 0.3, 0, BASE / 2, 0, TEX_SCALE.stone);
+  B.put('tavernWall', w, wallH, d, 0, BASE + wallH / 2, 0, TEX_SCALE.plaster);
+  timberFrame(B, w, wallH, d, 'timber', [-w / 2 + 0.95, w / 2 - 0.95], true, 0, BASE);
+  // порядок стены: цокольная доска, тяга между рядами окон и фриз
+  addWallOrder(B, {
+    w, d,
+    baseY: BASE + 0.085,
+    bandY: BASE + 3.8,
+    friezeY: BASE + wallH - 0.36,
+    mat: 'timber',
+  });
 
   // второй этаж — overhang
-  B.put('tavernWall', w + 0.3, 0.26, d + 0.3, 0, BASE + wallH - 0.13, 0, 2.4);
+  B.put('tavernWall', w + 0.3, 0.26, d + 0.3, 0, BASE + wallH - 0.13, 0, TEX_SCALE.plaster);
   B.put('timber', w + 0.36, 0.2, d + 0.36, 0, BASE + wallH - 0.32, 0);
   B.put('timber', w + 0.36, 0.2, d + 0.36, 0, BASE + wallH + 0.05, 0);
 
@@ -604,10 +711,10 @@ export function tavern(M, opts = {}) {
   }
 
   // труба очага (западная стена) и кухонной печи (северная) — как в интерьере
-  B.put('stoneDark', 1.5, 2.2, 1.1, -w / 2 + 0.42, BASE + wallH - 1.1, 0, 1.3);
-  B.put('stoneDark', 1.7, 0.24, 1.3, -w / 2 + 0.42, BASE + wallH + 0.12, 0, 1.3);
-  B.put('stoneDark', 1.1, 1.8, 1.0, -4.6, BASE + wallH - 0.9, d / 2 - 0.42, 1.3);
-  B.put('stoneDark', 1.3, 0.24, 1.2, -4.6, BASE + wallH + 0.12, d / 2 - 0.42, 1.3);
+  B.put('stoneDark', 1.5, 2.2, 1.1, -w / 2 + 0.42, BASE + wallH - 1.1, 0, TEX_SCALE.stone);
+  B.put('stoneDark', 1.7, 0.24, 1.3, -w / 2 + 0.42, BASE + wallH + 0.12, 0, TEX_SCALE.stone);
+  B.put('stoneDark', 1.1, 1.8, 1.0, -4.6, BASE + wallH - 0.9, d / 2 - 0.42, TEX_SCALE.stone);
+  B.put('stoneDark', 1.3, 0.24, 1.2, -4.6, BASE + wallH + 0.12, d / 2 - 0.42, TEX_SCALE.stone);
 
   const roofBase = BASE + wallH;
   addRoof(B, w, d, roofH, 'tile', 'tavernWall', 0.5, true, roofBase);
@@ -669,23 +776,23 @@ export function tavern(M, opts = {}) {
     const bz = -6.7, bx = w / 2;
     // косяки и перемычка
     for (const s2 of [-1, 1]) {
-      B.put('timber', 0.26, 2.3, 0.2, bx + 0.04, BASE + 1.15, bz + s2 * 0.78, 1.2);
+      B.put('timber', 0.26, 2.3, 0.2, bx + 0.04, BASE + 1.15, bz + s2 * 0.78, TEX_SCALE.timber);
     }
-    B.put('timber', 0.26, 0.22, 1.76, bx + 0.04, BASE + 2.3, bz, 1.2);
+    B.put('timber', 0.26, 0.22, 1.76, bx + 0.04, BASE + 2.3, bz, TEX_SCALE.timber);
     // створка с досками и кольцом
-    B.put('plank', 0.12, 2.15, 1.38, bx + 0.12, BASE + 1.15, bz, 1.3);
+    B.put('plank', 0.12, 2.15, 1.38, bx + 0.12, BASE + 1.15, bz, TEX_SCALE.plank);
     for (const by of [BASE + 0.35, BASE + 1.9]) {
-      B.put('timber', 0.16, 0.14, 1.36, bx + 0.17, by, bz, 1.2);
+      B.put('timber', 0.16, 0.14, 1.36, bx + 0.17, by, bz, TEX_SCALE.timber);
     }
     B.add(torus(0.11, 0.028, 5, 12), 'iron', mat(bx + 0.2, BASE + 1.15, bz - 0.5, 0, Math.PI / 2));
     B.put('iron', 0.2, 0.3, 0.07, bx + 0.16, BASE + 1.15, bz - 0.5, 1);
     // козырёк над дверью на кронштейнах (поднят — чтобы под ним висела табличка)
-    B.put('tile', 1.15, 0.16, 1.95, bx + 0.52, BASE + 2.86, bz, 1.2);
+    B.put('tile', 1.15, 0.16, 1.95, bx + 0.52, BASE + 2.86, bz, TEX_SCALE.tile);
     for (const s2 of [-1, 1]) {
       B.add(box(0.12, 0.55, 0.12, 1), 'timber', mat(bx + 0.42, BASE + 2.56, bz + s2 * 0.8));
     }
     // ступень и бочки у входа
-    B.put('stone', 0.9, 0.2, 1.9, bx + 0.55, 0.1, bz, 1.2);
+    B.put('stone', 0.9, 0.2, 1.9, bx + 0.55, 0.1, bz, TEX_SCALE.stone);
     B.add(cyl(0.3, 0.27, 0.78, 12), 'oakDoor', mat(bx + 0.75, 0.39, bz + 1.35));
     for (const yy of [0.18, 0.6]) {
       B.add(cyl(0.315, 0.315, 0.06, 12), 'iron', mat(bx + 0.75, yy, bz + 1.35));
@@ -698,6 +805,16 @@ export function tavern(M, opts = {}) {
   }
 
   const group = B.build(M, null, { name: 'tavern' });
+  // сведения для проверок: уровни основания и декора
+  group.userData.decor = {
+    kind: 'tavern',
+    w, d,
+    floorY: BASE,
+    frameY0: BASE,
+    wallTop: BASE + wallH,
+    friezeY: BASE + wallH - 0.36,
+    baseY: BASE + 0.085,
+  };
   {
     // табличка над задней дверью: «для персонала»
     const sign = signMesh('ДЛЯ ПЕРСОНАЛА', 1.3, 0.28);
@@ -743,8 +860,8 @@ export function church(M, opts = {}) {
 
   // неф — сплошной каменный объём; вход в храм сделан в башне-колокольне
   // (там, где он и должен быть), внутри храма — отдельная локация с нефом.
-  B.put('stone', w + 0.5, 0.7, d + 0.5, 0, 0.35, 0, 1.2);
-  B.put('stone', w, h, d, 0, 0.6 + h / 2, 0, 1.6);
+  B.put('stone', w + 0.5, 0.7, d + 0.5, 0, 0.35, 0, TEX_SCALE.stone);
+  B.put('stone', w, h, d, 0, 0.6 + h / 2, 0, TEX_SCALE.stone);
   // крыша нефа: скаты + фронтоны + конёк и обшивка
   const RW = w + 1.0, RD = d + 1.0, RH = 3.2;
   const chs = roofShell(w + 0.06, d, RH, { overhang: (RW - w - 0.06) / 2, thickness: 0.22, scale: 1.6 });
@@ -768,7 +885,7 @@ export function church(M, opts = {}) {
     for (const sx of [-1, 1]) {
       archWindow(B, sx * (w / 2), 3.1, z, sx > 0 ? 1 : -1, 1.0, 2.3);
       // контрфорс
-      B.put('stone', 0.7, 3.4, 0.7, sx * (w / 2 + 0.35), 2.3, z, 1.2);
+      B.put('stone', 0.7, 3.4, 0.7, sx * (w / 2 + 0.35), 2.3, z, TEX_SCALE.stone);
     }
   }
   // портал: обрамление проёма — две колонны, полуциркульная арка и карниз
@@ -796,18 +913,18 @@ export function church(M, opts = {}) {
   const BT = 0.7;                     // толщина стен крыльца
   const TPD_W = 2.0, TPD_H = 2.9;    // дверной проём
   const PORCH_H = 7.4;                // высота стен крыльца
-  B.put('stone', 5.2, 0.9, 5.2, 0, 0.45, tz, 1.2);
+  B.put('stone', 5.2, 0.9, 5.2, 0, 0.45, tz, TEX_SCALE.stone);
   // четыре стены крыльца: северная сплошная, южная — с проёмом
-  B.put('stone', 4.6, PORCH_H, BT, 0, 0.9 + PORCH_H / 2, tz + 2.3 - BT / 2, 1.6);
-  B.put('stone', BT, PORCH_H, 4.6 - BT * 2, -2.3 + BT / 2, 0.9 + PORCH_H / 2, tz, 1.6);
-  B.put('stone', BT, PORCH_H, 4.6 - BT * 2, 2.3 - BT / 2, 0.9 + PORCH_H / 2, tz, 1.6);
+  B.put('stone', 4.6, PORCH_H, BT, 0, 0.9 + PORCH_H / 2, tz + 2.3 - BT / 2, TEX_SCALE.stone);
+  B.put('stone', BT, PORCH_H, 4.6 - BT * 2, -2.3 + BT / 2, 0.9 + PORCH_H / 2, tz, TEX_SCALE.stone);
+  B.put('stone', BT, PORCH_H, 4.6 - BT * 2, 2.3 - BT / 2, 0.9 + PORCH_H / 2, tz, TEX_SCALE.stone);
   {
     const sideW = (4.6 - TPD_W) / 2, sideX = TPD_W / 2 + sideW / 2;
     const fz = tz - 2.3 + BT / 2;
     const FLOOR = 0.9;                      // пол крыльца — дверь стоит на нём
-    B.put('stone', sideW, PORCH_H, BT, -sideX, 0.9 + PORCH_H / 2, fz, 1.6);
-    B.put('stone', sideW, PORCH_H, BT, sideX, 0.9 + PORCH_H / 2, fz, 1.6);
-    B.put('stone', TPD_W, PORCH_H - TPD_H, BT, 0, 0.9 + TPD_H + (PORCH_H - TPD_H) / 2, fz, 1.6);
+    B.put('stone', sideW, PORCH_H, BT, -sideX, 0.9 + PORCH_H / 2, fz, TEX_SCALE.stone);
+    B.put('stone', sideW, PORCH_H, BT, sideX, 0.9 + PORCH_H / 2, fz, TEX_SCALE.stone);
+    B.put('stone', TPD_W, PORCH_H - TPD_H, BT, 0, 0.9 + TPD_H + (PORCH_H - TPD_H) / 2, fz, TEX_SCALE.stone);
     // тьма за проёмом — видно, что это вход, а не кладка.
     // Раньше тёмная вставка начиналась от нуля, а пол крыльца — на 0,9 м
     // выше: низ вставки уходил в камень, и проём читался щелью.
@@ -845,18 +962,18 @@ export function church(M, opts = {}) {
     const JD = 0.5;                         // глубина косяка
     for (const sx of [-1, 1]) {
       B.put('stoneDark', 0.4, TPD_H + 0.5, JD, sx * (TPD_W / 2 + 0.2),
-        (TPD_H + 0.5) / 2 - 0.25, tz - 2.3 - JD / 2, 1.2);
+        (TPD_H + 0.5) / 2 - 0.25, tz - 2.3 - JD / 2, TEX_SCALE.stone);
     }
-    B.put('stoneDark', TPD_W + 1.2, 0.36, 0.6, 0, TPD_H + 0.45, tz - 2.3 - 0.3, 1.2);
+    B.put('stoneDark', TPD_W + 1.2, 0.36, 0.6, 0, TPD_H + 0.45, tz - 2.3 - 0.3, TEX_SCALE.stone);
     // ступени перед крыльцом: три уступа — 0,3 / 0,6 / 0,9 (пол крыльца).
     // Раньше ступени были 0,22 и 0,45, и до пола крыльца (0,9) было
     // не дойти: дверь висела над последней ступенью.
-    B.put('stone', 3.4, 0.6, 0.9, 0, 0.3, tz - 3.05, 1.2);
-    B.put('stone', 3.0, 0.3, 0.9, 0, 0.15, tz - 3.95, 1.2);
+    B.put('stone', 3.4, 0.6, 0.9, 0, 0.3, tz - 3.05, TEX_SCALE.stone);
+    B.put('stone', 3.0, 0.3, 0.9, 0, 0.15, tz - 3.95, TEX_SCALE.stone);
   }
   // угловые пилястры
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    B.put('stoneDark', 0.7, PORCH_H, 0.7, sx * 2.3, 0.9 + PORCH_H / 2, tz + sz * 2.3, 1.2);
+    B.put('stoneDark', 0.7, PORCH_H, 0.7, sx * 2.3, 0.9 + PORCH_H / 2, tz + sz * 2.3, TEX_SCALE.stone);
   }
   // двускатная крыша крыльца — вместо шпиля: это вход, а не колокольня
   {
@@ -866,7 +983,7 @@ export function church(M, opts = {}) {
     for (const g of chs.inner) B.add(g, 'tileSlate', mat(0, 0.9 + PORCH_H - 0.03, tz));
     for (const g of chs.edges) B.add(g, 'tileSlate', mat(0, 0.9 + PORCH_H - 0.03, tz));
     B.add(gableEnds(4.86, 4.8, RH, 1.6, chs.D), 'tileSlate', mat(0, 0.9 + PORCH_H - 0.03, tz));
-    B.put('stoneDark', 5.1, 0.2, 0.26, 0, 0.9 + PORCH_H + RH - 0.06, tz, 1.2);
+    B.put('stoneDark', 5.1, 0.2, 0.26, 0, 0.9 + PORCH_H + RH - 0.06, tz, TEX_SCALE.stone);
   }
   // роза-окно на южном фасаде крыльца
   roseWindow(B, 0, 5.4, tz - 2.32);
@@ -882,24 +999,24 @@ export function church(M, opts = {}) {
   const BTWALL = 0.45;
   {
     // цоколь
-    B.put('stone', BTW + 0.5, 0.6, BTD + 0.5, 0, 0.3, BTZ, 1.2);
+    B.put('stone', BTW + 0.5, 0.6, BTD + 0.5, 0, 0.3, BTZ, TEX_SCALE.stone);
     // стены: западная, восточная и северная
-    B.put('stone', BTWALL, BTH, BTD, -BTW / 2 + BTWALL / 2, BTH / 2, BTZ, 1.6);
-    B.put('stone', BTWALL, BTH, BTD, BTW / 2 - BTWALL / 2, BTH / 2, BTZ, 1.6);
-    B.put('stone', BTW, BTH, BTWALL, 0, BTH / 2, BTZ + BTD / 2 - BTWALL / 2, 1.6);
+    B.put('stone', BTWALL, BTH, BTD, -BTW / 2 + BTWALL / 2, BTH / 2, BTZ, TEX_SCALE.stone);
+    B.put('stone', BTWALL, BTH, BTD, BTW / 2 - BTWALL / 2, BTH / 2, BTZ, TEX_SCALE.stone);
+    B.put('stone', BTW, BTH, BTWALL, 0, BTH / 2, BTZ + BTD / 2 - BTWALL / 2, TEX_SCALE.stone);
     // угловые пилястры — башня читается как башня
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
       B.put('stoneDark', 0.75, BTH - 0.4, 0.75,
-        sx * (BTW / 2 - 0.3), (BTH - 0.4) / 2, BTZ + sz * (BTD / 2 - 0.3), 1.2);
+        sx * (BTW / 2 - 0.3), (BTH - 0.4) / 2, BTZ + sz * (BTD / 2 - 0.3), TEX_SCALE.stone);
     }
     // окна башни: узкие щели-бойницы
     for (let i = 0; i < 3; i++) {
       const wy = 4.4 + i * 3.2;
       for (const sx of [-1, 1]) {
         B.put('dark', 0.16, 1.5, 0.5, sx * (BTW / 2 - 0.05), wy, BTZ - 2.4 + i * 2.4, 1.2);
-        B.put('stoneDark', 0.3, 1.8, 0.2, sx * (BTW / 2 + 0.02), wy, BTZ - 2.4 + i * 2.4, 1.2);
-        B.put('stoneDark', 0.3, 0.22, 0.8, sx * (BTW / 2 + 0.02), wy + 0.9, BTZ - 2.4 + i * 2.4, 1.2);
-        B.put('stoneDark', 0.3, 0.22, 0.8, sx * (BTW / 2 + 0.02), wy - 0.9, BTZ - 2.4 + i * 2.4, 1.2);
+        B.put('stoneDark', 0.3, 1.8, 0.2, sx * (BTW / 2 + 0.02), wy, BTZ - 2.4 + i * 2.4, TEX_SCALE.stone);
+        B.put('stoneDark', 0.3, 0.22, 0.8, sx * (BTW / 2 + 0.02), wy + 0.9, BTZ - 2.4 + i * 2.4, TEX_SCALE.stone);
+        B.put('stoneDark', 0.3, 0.22, 0.8, sx * (BTW / 2 + 0.02), wy - 0.9, BTZ - 2.4 + i * 2.4, TEX_SCALE.stone);
       }
     }
     // большие проёмы звонницы под карнизом — внутри виден колокол
@@ -908,13 +1025,13 @@ export function church(M, opts = {}) {
       const nx = Math.sin(a) * (BTW / 2 - 0.05), nz2 = Math.cos(a) * (BTD / 2 - 0.05);
       const ox = nx * 0.0, oz = nz2 * 0.0;
       B.put('dark', 2.0, 2.6, 0.3, ox + nx, BTH - 1.6, BTZ + oz + nz2, 1.2);
-      B.put('stoneDark', 0.3, 2.9, 0.36, ox + nx * 1.06, BTH - 1.6, BTZ + oz + nz2 * 1.06, 1.2);
+      B.put('stoneDark', 0.3, 2.9, 0.36, ox + nx * 1.06, BTH - 1.6, BTZ + oz + nz2 * 1.06, TEX_SCALE.stone);
       // колокол в проёме
       B.add(cyl(0.26, 0.5, 0.8, 10), 'brass', mat(ox + nx * 0.55, BTH - 2.1, BTZ + oz + nz2 * 0.55));
     }
     // карниз и шпиль
-    B.put('stoneDark', BTW + 0.7, 0.4, BTD + 0.7, 0, BTH + 0.2, BTZ, 1.2);
-    B.put('stoneDark', BTW + 1.1, 0.2, BTD + 1.1, 0, BTH + 0.48, BTZ, 1.2);
+    B.put('stoneDark', BTW + 0.7, 0.4, BTD + 0.7, 0, BTH + 0.2, BTZ, TEX_SCALE.stone);
+    B.put('stoneDark', BTW + 1.1, 0.2, BTD + 1.1, 0, BTH + 0.48, BTZ, TEX_SCALE.stone);
     B.add(cone(BTW * 0.72, 6.4, 4), 'tileSlate', mat(0, BTH + 0.6 + 3.2, BTZ, Math.PI / 4));
     // крест на шпиле
     B.put('brass', 0.12, 1.8, 0.12, 0, BTH + 8.0, BTZ);
@@ -927,22 +1044,22 @@ export function church(M, opts = {}) {
     const dw = TOWER_DOOR_W, dh = 2.6;
     const dz = BTZ + BTD / 2 + 0.02;
     B.put('dark', dw, dh, 0.24, 0, dh / 2, dz + 0.14, 1.2);
-    B.put('stoneDark', 0.34, dh + 0.4, 0.44, -dw / 2 - 0.17, (dh + 0.4) / 2, dz + 0.1, 1.2);
-    B.put('stoneDark', 0.34, dh + 0.4, 0.44, dw / 2 + 0.17, (dh + 0.4) / 2, dz + 0.1, 1.2);
-    B.put('stoneDark', dw + 0.9, 0.3, 0.5, 0, dh + 0.35, dz + 0.1, 1.2);
+    B.put('stoneDark', 0.34, dh + 0.4, 0.44, -dw / 2 - 0.17, (dh + 0.4) / 2, dz + 0.1, TEX_SCALE.stone);
+    B.put('stoneDark', 0.34, dh + 0.4, 0.44, dw / 2 + 0.17, (dh + 0.4) / 2, dz + 0.1, TEX_SCALE.stone);
+    B.put('stoneDark', dw + 0.9, 0.3, 0.5, 0, dh + 0.35, dz + 0.1, TEX_SCALE.stone);
     // створка: доски, обвязки, петли
     for (let i = 0; i < 7; i++) {
       const px = -dw / 2 + (i + 0.5) * (dw / 7);
       B.add(box(dw / 7 - 0.025, dh - 0.16, 0.09, 1), 'oakDoor', mat(px, (dh - 0.16) / 2, dz + 0.24));
     }
     for (const by of [0.42, 1.2, 2.1]) {
-      B.put('timber', dw + 0.06, 0.14, 0.05, 0, by, dz + 0.3, 1.1);
+      B.put('timber', dw + 0.06, 0.14, 0.05, 0, by, dz + 0.3, TEX_SCALE.timber);
     }
     B.put('iron', 0.2, 0.15, 0.06, -dw / 2 + 0.1, 1.2, dz + 0.3, 1);
     B.add(torus(0.1, 0.025, 5, 10), 'iron', mat(dw / 2 - 0.14, 1.25, dz + 0.31, 0, Math.PI / 2));
     // ступени и фонарь у двери
-    B.put('stone', dw + 1.2, 0.22, 0.9, 0, 0.11, dz + 0.75, 1.2);
-    B.put('stone', dw + 0.9, 0.22, 0.6, 0, 0.32, dz + 0.42, 1.2);
+    B.put('stone', dw + 1.2, 0.22, 0.9, 0, 0.11, dz + 0.75, TEX_SCALE.stone);
+    B.put('stone', dw + 0.9, 0.22, 0.6, 0, 0.32, dz + 0.42, TEX_SCALE.stone);
     B.put('iron', 0.09, 0.09, 0.44, dw / 2 + 0.35, dh + 0.55, dz + 0.2, 1);
     B.add(cyl(0.14, 0.18, 0.2, 8), 'iron', mat(dw / 2 + 0.55, dh + 0.42, dz + 0.2));
     B.add(cyl(0.1, 0.07, 0.13, 8), 'lampGlass', mat(dw / 2 + 0.55, dh + 0.28, dz + 0.2));
@@ -991,7 +1108,7 @@ export function church(M, opts = {}) {
 export function barn(M, opts = {}) {
   const { w = 12, d = 8, h = 5 } = opts;
   const B = new Builder();
-  B.put('stone', w + 0.3, 0.5, d + 0.3, 0, 0.25, 0, 1.1);
+  B.put('stone', w + 0.3, 0.5, d + 0.3, 0, 0.25, 0, TEX_SCALE.stone);
   B.put('redCloth', w, h, d, 0, 0.5 + h / 2, 0, 2.2);
   for (let i = 0; i < 7; i++) {
     const x = -w / 2 + 0.6 + i * (w - 1.2) / 6;
@@ -999,6 +1116,8 @@ export function barn(M, opts = {}) {
   }
   B.put('timber', w, 0.28, 0.26, 0, 0.5 + h - 0.16, -d / 2 - 0.02);
   B.put('timber', w, 0.24, 0.26, 0, 0.5 + 0.12, -d / 2 - 0.02);
+  // порядок стены: цокольная доска и фриз с дентилами под кровлей
+  addWallOrder(B, { w, d, baseY: 0.585, friezeY: 0.5 + h - 0.36, mat: 'timber' });
   // раскосы
   for (const sx of [-1, 1]) {
     const g = box(0.2, 3.4, 0.2, 1);
@@ -1015,6 +1134,10 @@ export function barn(M, opts = {}) {
   addWindow(B, w * 0.36, 3.6, -d / 2 - 0.02, 0.7, 0.7, 'z', false);
   addRoof(B, w, d, 3.4, 'thatch', 'redCloth', 0.55, true, 0.5 + h);
   const group = B.build(M, null, { name: 'barn' });
+  group.userData.decor = {
+    kind: 'barn', floorY: 0.5, wallTop: 0.5 + h,
+    friezeY: 0.5 + h - 0.36, baseY: 0.585,
+  };
   const out = { group, colliders: [] };
   out.place = (px, pz, ry = 0) => {
     group.position.set(px, 0, pz); group.rotation.y = ry;
@@ -1039,19 +1162,25 @@ export function barn(M, opts = {}) {
 export function woodcuttersHut(M, opts = {}) {
   const { w = 5, d = 4.2, h = 2.5 } = opts;
   const B = new Builder();
-  B.put('stone', w + 0.24, 0.34, d + 0.24, 0, 0.17, 0, 1.1);
-  B.put('plank', w, h, d, 0, 0.34 + h / 2, 0, 1.6);
+  B.put('stone', w + 0.24, 0.34, d + 0.24, 0, 0.17, 0, TEX_SCALE.stone);
+  B.put('plank', w, h, d, 0, 0.34 + h / 2, 0, TEX_SCALE.plank);
   // венцы брёвен — стена выглядит срубом, а не ящиком
   for (let i = 0; i < 4; i++) {
-    B.put('timber', w + 0.07, 0.16, d + 0.07, 0, 0.62 + i * (h / 4.3), 0, 1.2);
+    B.put('timber', w + 0.07, 0.16, d + 0.07, 0, 0.62 + i * (h / 4.3), 0, TEX_SCALE.timber);
   }
   // дверь
   B.put('oakDoor', 1.0, 1.85, 0.12, 0, 0.34 + 0.93, -d / 2 - 0.04, 1);
-  B.put('timber', 1.18, 0.13, 0.07, 0, 0.34 + 1.76, -d / 2 - 0.11, 1);
+  B.put('timber', 1.18, 0.13, 0.07, 0, 0.34 + 1.76, -d / 2 - 0.11, TEX_SCALE.timber);
   B.add(torus(0.08, 0.02, 5, 10), 'iron', mat(0.33, 1.25, -d / 2 - 0.12, 0, Math.PI / 2));
   addWindow(B, -w * 0.28, 0.34 + 1.5, -d / 2 - 0.02, 0.62, 0.62, 'z', true);
   addRoof(B, w, d, 1.9, 'thatch', 'plank', 0.55, true, 0.34 + h);
+  // порядок стены: цокольная доска и фриз с дентилами под кровлей
+  addWallOrder(B, { w, d, baseY: 0.425, friezeY: 0.34 + h - 0.34, mat: 'timber' });
   const group = B.build(M, null, { name: 'woodcuttersHut' });
+  group.userData.decor = {
+    kind: 'woodcuttersHut', floorY: 0.34, wallTop: 0.34 + h,
+    friezeY: 0.34 + h - 0.34, baseY: 0.425,
+  };
   const out = { group, colliders: [] };
   out.place = (px, pz, ry = 0) => {
     group.position.set(px, 0, pz); group.rotation.y = ry;
@@ -1143,8 +1272,8 @@ export function windmill(M, opts = {}) {
   // небольшой навес над дверью на двух кронштейнах
   {
     const cy = 2.95, cd = 1.15;
-    B.put('tile', jx * 2 + 1.3, 0.12, cd, 0, cy, jz - cd / 2 + 0.28, 1.35);
-    B.put('timber', jx * 2 + 1.2, 0.14, 0.16, 0, cy - 0.1, jz - cd + 0.3, 1.35);
+    B.put('tile', jx * 2 + 1.3, 0.12, cd, 0, cy, jz - cd / 2 + 0.28, TEX_SCALE.tile);
+    B.put('timber', jx * 2 + 1.2, 0.14, 0.16, 0, cy - 0.1, jz - cd + 0.3, TEX_SCALE.timber);
     for (const sx of [-1, 1]) {
       const g = box(0.12, 0.9, 0.12, 1);
       const m = mat(sx * (jx + 0.42), cy - 0.42, jz - 0.42);
@@ -1539,9 +1668,9 @@ export function blacksmith(M, opts = {}) {
   const { w = 6, d = 5 } = opts;
   const B = new Builder();
   // каменные стены с открытым фасадом
-  B.put('stone', 0.6, 3.0, d, -w / 2 + 0.3, 1.5, 0, 1.2);
-  B.put('stone', w, 3.0, 0.6, 0, 1.5, d / 2 - 0.3, 1.2);
-  B.put('stone', 0.6, 3.0, d, w / 2 - 0.3, 1.5, 0, 1.2);
+  B.put('stone', 0.6, 3.0, d, -w / 2 + 0.3, 1.5, 0, TEX_SCALE.stone);
+  B.put('stone', w, 3.0, 0.6, 0, 1.5, d / 2 - 0.3, TEX_SCALE.stone);
+  B.put('stone', 0.6, 3.0, d, w / 2 - 0.3, 1.5, 0, TEX_SCALE.stone);
   // столбы
   for (const sx of [-1, 1]) {
     B.put('timber', 0.32, 3.2, 0.32, sx * (w / 2 - 0.35), 1.6, -d / 2 + 0.35);
@@ -1555,13 +1684,18 @@ export function blacksmith(M, opts = {}) {
   B.add(gableEnds(w + 0.12, d, 1.7, 1.6, bs2.D), 'tile', mat(0, 3.0 - 0.03, 0));
   B.put('timber', w + 1.1, 0.2, 0.2, 0, 3.05, -(d + 0.8) / 2 + 0.1);
   B.put('timber', w + 1.1, 0.2, 0.2, 0, 3.05, (d + 0.8) / 2 - 0.1);
+  // порядок каменных стен: цоколь, карниз и дентилы — как в храме
+  addWallOrder(B, {
+    w, d, baseY: 0.085, friezeY: 2.62, mat: 'stoneDark',
+    proud: 0.14, openFront: true, scale: TEX_SCALE.stone,
+  });
 
   // горн
-  B.put('stone', 2.0, 1.1, 1.8, -w / 2 + 1.2, 0.55, d / 2 - 1.4, 1.1);
+  B.put('stone', 2.0, 1.1, 1.8, -w / 2 + 1.2, 0.55, d / 2 - 1.4, TEX_SCALE.stone);
   B.put('stoneDark', 1.6, 0.3, 1.4, -w / 2 + 1.2, 1.2, d / 2 - 1.4);
   B.put('ember', 1.2, 0.12, 1.0, -w / 2 + 1.2, 1.3, d / 2 - 1.4);
   // дымоход
-  B.put('stone', 0.8, 3.4, 0.8, -w / 2 + 1.2, 3.2, d / 2 - 1.4, 1);
+  B.put('stone', 0.8, 3.4, 0.8, -w / 2 + 1.2, 3.2, d / 2 - 1.4, TEX_SCALE.stone);
   B.put('stoneDark', 1.05, 0.22, 1.05, -w / 2 + 1.2, 4.95, d / 2 - 1.4);
   // наковальня
   B.put('timber', 0.55, 0.6, 0.55, 0.4, 0.3, -0.4);
@@ -1572,6 +1706,10 @@ export function blacksmith(M, opts = {}) {
   B.put('iron', 0.08, 1.1, 0.08, w / 2 - 1.6, 0.55, 1.6, 1, [0.2, 0, 0.1]);
 
   const group = B.build(M, null, { name: 'blacksmith' });
+  group.userData.decor = {
+    kind: 'blacksmith', floorY: 0, wallTop: 3.0,
+    friezeY: 2.62, baseY: 0.085,
+  };
   const out = { group, colliders: [], forge: new THREE.Vector3() };
   out.place = (px, pz, ry = 0) => {
     group.position.set(px, 0, pz); group.rotation.y = ry;
@@ -1594,6 +1732,9 @@ export function well(M, opts = {}) {
   const B = new Builder();
   B.add(cyl(1.35, 1.5, 1.0, 14), 'stone', mat(0, 0.5, 0));
   B.add(cyl(1.15, 1.15, 0.14, 14), 'dark', mat(0, 0.98, 0));
+  // каменный венец колодца и деревянный карниз под крышей — как у храма
+  B.add(torus(1.3, 0.11, 6, 18), 'stoneDark', mat(0, 1.04, 0));
+  B.add(torus(1.46, 0.08, 6, 18), 'timber', mat(0, 2.46, 0));
   for (const sx of [-1, 1]) {
     B.put('timber', 0.22, 2.5, 0.22, sx * 1.15, 1.25, 0);
   }
@@ -1614,6 +1755,7 @@ export function well(M, opts = {}) {
   B.put('timber', 0.16, 0.55, 0.4, 2.6, 0.28, 0);
 
   const group = B.build(M, null, { name: 'well' });
+  group.userData.decor = { kind: 'well', floorY: 0, wallTop: 2.6, friezeY: 2.46, baseY: 1.04 };
   const out = { group, colliders: [] };
   out.place = (px, pz) => {
     group.position.set(px, 0, pz);
@@ -1643,6 +1785,8 @@ export function marketStall(M, opts = {}) {
   B.add(gableEnds(w + 0.76, d + 0.76, 0.8, 1, ss.D), cloth, mat(0, 2.42, 0));
   B.put('timber', w + 0.95, 0.1, 0.12, 0, 2.38, -(d + 0.9) / 2);
   B.put('timber', w + 0.95, 0.1, 0.12, 0, 2.38, (d + 0.9) / 2);
+  // карниз с дентилами под навесом — как у домов
+  addWallOrder(B, { w, d, friezeY: 2.24, mat: 'timber', proud: 0.1 });
   // подзор
   B.add(box(w + 0.9, 0.16, 0.06, 1), cloth, mat(0, 2.36, -(d + 0.9) / 2));
   // товары
