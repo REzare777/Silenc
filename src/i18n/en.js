@@ -21,6 +21,7 @@ import { EN_UI } from './en-ui.js';
 import { EN_ITEMS } from './en-items.js';
 import { EN_BESTIARY } from './en-bestiary.js';
 import { EN_STORY } from './en-story.js';
+import { EN_VILLAGERS } from './en-villagers.js';
 
 /** Сводный словарь. */
 export const EN = {
@@ -28,6 +29,7 @@ export const EN = {
   ...EN_ITEMS,
   ...EN_BESTIARY,
   ...EN_STORY,
+  ...EN_VILLAGERS,
 };
 
 /** Языки, для которых есть словарь. */

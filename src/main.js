@@ -86,6 +86,7 @@ import { createMonsters } from './game/monsters.js';
 import { buildBestiary, buildTiers, createBestiary } from './game/bestiary.js';
 import { createProgression } from './game/progression.js';
 import { createQuests } from './game/quests.js';
+import { createOrders } from './game/orders.js';
 import { createDeath } from './game/death.js';
 import { createDialog } from './game/dialog.js';
 import { createTrade } from './game/trade.js';
@@ -371,6 +372,7 @@ village.buildFarm();          // пастбище для овец и курят�
 village.buildWoodcuttersYard();   // лесная делянка на опушке: избушка и поленница
 village.buildBarnClearing();      // вырубка у амбара: пеньки и срубленные стволы
 village.buildNoticeBoard();   // доска у дороги к скале
+village.buildVillagers();    // жители на улице и доска заказов
 firePos.set(ctx.campfirePos.x, 0, ctx.campfirePos.z);   // костёр «за город»
 village.buildDungeonGate();      // вход в подземелье — примерно в 100 м от села
 
@@ -521,6 +523,15 @@ ctx.snow = snow;
 ctx.calendar = createCalendar(ctx);
 // календарь должен знать о снеге раньше, чем первый applyLook
 ctx.calendar.applyLook();
+// заказы жителей: подборка заказов зависит от дня, поэтому система
+// заводится вместе с календарём и следит за его сменой
+ctx.systems.orders = createOrders(ctx);
+if (ctx.systems.quests) {
+  ctx.systems.quests.addJournalProvider(() => ctx.systems.orders.journal());
+}
+ctx.calendar.onNewDay(() => {
+  if (ctx.systems.orders) ctx.systems.orders.rotate();
+});
 // смена сезона меняет и музыку: зимой она реже и выше, осенью — ниже
 ctx.calendar.onNewSeason(() => {
   if (music.ctx) {
@@ -747,6 +758,8 @@ function newGame() {
   ctx.flags = {};
   // дела — тоже с нуля: новый игрок начинает без журнала
   if (ctx.systems && ctx.systems.quests) ctx.systems.quests.reset();
+  // и заказы: на новой игре доска снова полна сегодняшних записок
+  if (ctx.systems && ctx.systems.orders) ctx.systems.orders.reset();
   if (ctx.ui) {
     ctx.ui.setDate(ctx.calendar ? ctx.calendar.label() : '');
     ctx.ui.renderInventory(ctx.systems.bag ? ctx.systems.bag.inventory : null);

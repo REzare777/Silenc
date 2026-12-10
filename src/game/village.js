@@ -41,7 +41,10 @@ import {
 } from './layout.js';
 import { distToTrails, TRAIL_W } from './roads.js';
 import { blacksmith as blacksmithNpcModel } from '../world/blacksmith.js';
+import { villager, VILLAGER_SPECS } from '../world/villagers.js';
+import { ordersBoard } from '../world/ordersboard.js';
 import { createNpc } from './npc.js';
+import { makeStack } from '../inventory.js';
 
 
 
@@ -829,6 +832,165 @@ export function createVillage(ctx) {
     );
   }
 
+  /**
+   * Жители на улице, доска заказов и потерянный барашек.
+   *
+   * Марта стоит у колодца, Олег — у доски заказов, Аня играет на площади.
+   * У каждого свой маршрут, свой разговор и своё дело; заказы на доске
+   * оставляют все трое.
+   */
+  function buildVillagers() {
+    /**
+     * Поставить жителя на улицу.
+     *
+     * @param {string} id id персонажа
+     * @param {object} spec описание внешности
+     * @param {object} cfg маршрут, поворот и подсказка
+     * @returns {object} NPC
+     */
+    function placeVillager(id, spec, cfg) {
+      const model = villager(spec);
+      ctx.scene.add(model.group);
+      const npc = createNpc(ctx, {
+        id,
+        name: spec.name,
+        model,
+        route: cfg.route,
+        face: cfg.face,
+        speed: cfg.speed ?? 0.8,
+        wait: cfg.wait ?? 3,
+        watch: 5.5,
+      });
+      ctx.npcs = ctx.npcs || {};
+      ctx.npcs[id] = npc;
+      const talk = {
+        pos: new THREE.Vector3(npc.x, 1.2, npc.z),
+        radius: 2.7,
+        label: cfg.talk,
+        act: () => {
+          if (ctx.systems.dialog) ctx.systems.dialog.open(id);
+        },
+      };
+      ctx.interactables.push(talk);
+      ctx.animated.push((tt, dt) => {
+        npc.update(dt, tt, ctx.player.pos);
+        // подсказка идёт за персонажем, а не остаётся на старте маршрута
+        talk.pos.set(npc.x, 1.2, npc.z);
+      });
+      return npc;
+    }
+
+    /* --- Марта у колодца --- */
+    placeVillager('marta', VILLAGER_SPECS.marta, {
+      route: [
+        { x: -2.6, z: 2.4 },
+        { x: -3.0, z: 0.2 },
+        { x: -1.8, z: -2.6 },
+      ],
+      face: 2.3,
+      speed: 0.7,
+      wait: 4,
+      talk: 'Поговорить с Мартой',
+    });
+
+    /* --- Олег у доски заказов --- */
+    placeVillager('oleg', VILLAGER_SPECS.oleg, {
+      route: [
+        { x: 6.5, z: 14.3 },
+        { x: 6.9, z: 12.9 },
+        { x: 6.2, z: 14.9 },
+      ],
+      face: 2.7,
+      speed: 0.75,
+      wait: 3.5,
+      talk: 'Поговорить с Олегом',
+    });
+
+    /* --- Аня на площади --- */
+    placeVillager('anya', VILLAGER_SPECS.anya, {
+      route: [
+        { x: 1.6, z: 6.6 },
+        { x: 3.0, z: 8.6 },
+        { x: 0.4, z: 9.6 },
+      ],
+      face: 3.0,
+      speed: 1.1,
+      wait: 1.6,
+      talk: 'Поговорить с Аней',
+    });
+
+    /* --- тёплый свет над колодцем: Марта и Аня стоят здесь до темноты --- */
+    const wellLight = new THREE.PointLight(0xffc98a, 9, 12, 2);
+    wellLight.position.set(0, 2.7, 0);
+    ctx.scene.add(wellLight);
+    ctx.animated.push((tt) => {
+      wellLight.intensity = 8.6 + Math.sin(tt * 5.1) * 0.5 + Math.sin(tt * 13.3) * 0.25;
+    });
+
+    /* --- доска заказов --- */
+    const BOARD = { x: 5.2, z: 13.4 };
+    const board = ordersBoard(ctx.M, { w: 2.7, h: 1.35, postH: 1.5, max: 6 });
+    board.group.position.set(BOARD.x, 0, BOARD.z);
+    // щит смотрит на площадь, а не в поле
+    board.group.rotation.y = Math.atan2(0 - BOARD.x, 0 - BOARD.z);
+    ctx.scene.add(board.group);
+    ctx.colliders.circles.push({ x: BOARD.x, z: BOARD.z, r: 0.45 });
+    ctx.propSpots.push({ name: 'доска заказов', x: BOARD.x, z: BOARD.z, r: 0.9 });
+    ctx.ordersBoard = board;
+    addInteract(
+      new THREE.Vector3(BOARD.x, 1.5, BOARD.z), 2.6, 'Прочитать записки на доске',
+      () => {
+        if (ctx.systems.orders) ctx.systems.orders.openBoard();
+      },
+    );
+
+    /* --- барашек Ани: валялся у прилавка с дичью --- */
+    const TOY = { x: -9.4, z: -1.8 };
+    const toy = new THREE.Group();
+    const TB = new Builder();
+    TB.add(box(0.17, 0.1, 0.08, 1), 'timber', mat(0, 0.11, 0));
+    TB.add(box(0.08, 0.07, 0.06, 1), 'timber', mat(0.1, 0.17, 0, 0, 0, -0.4, 1));
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        TB.add(cyl(0.012, 0.01, 0.11, 6), 'timber', mat(sx * 0.05, 0.055, sz * 0.025, 0, 0, 0, 1));
+      }
+    }
+    for (const sz of [-1, 1]) {
+      TB.add(cyl(0.008, 0.004, 0.07, 5), 'timber', mat(0.08, 0.22, sz * 0.02, 0, 0, 0.5, 1));
+    }
+    toy.add(TB.build(ctx.M, null, { name: 'toyGoat' }));
+    toy.position.set(TOY.x, 0, TOY.z);
+    toy.rotation.y = 0.7;
+    ctx.scene.add(toy);
+    // слабый тёплый свет: барашека должно быть видно в траве
+    const toyGlow = makeGlow(ctx.glowTex, 0.55, 0xffd9a0, 0.3);
+    toyGlow.position.set(0, 0.2, 0);
+    toy.add(toyGlow);
+    ctx.animated.push((tt) => {
+      toyGlow.material.opacity = 0.22 + Math.sin(tt * 2.3) * 0.08;
+    });
+    const toyPick = {
+      pos: new THREE.Vector3(TOY.x, 0.3, TOY.z),
+      radius: 1.9,
+      label: 'Подобрать барашка',
+      act: () => {
+        const spec = ctx.itemById ? ctx.itemById('toy_goat') : null;
+        if (!spec || !ctx.inventory) return;
+        const res = ctx.inventory.add(makeStack(spec));
+        if (!res || !res.ok) {
+          ctx.ui.toast('Сумка полна — барашек придётся положить.');
+          return;
+        }
+        toy.visible = false;
+        const i = ctx.interactables.indexOf(toyPick);
+        if (i >= 0) ctx.interactables.splice(i, 1);
+        ctx.ui.toast('Деревянный барашек из сучка. Тот самый, что ищет Аня.', 4200);
+        ctx.ui.renderInventory(ctx.inventory);
+      },
+    };
+    ctx.interactables.push(toyPick);
+  }
+
   function buildNoticeBoard() {
     // Доска стоит у дома игрока — сбоку от крыльца, лицом к дороге.
     // Раньше она была у дороги к скале, но посреди леса: её никто не
@@ -1504,6 +1666,6 @@ export function createVillage(ctx) {
 
   return {
     build, buildBuildings, buildProps, buildFarm, buildWoodcuttersYard,
-    buildBarnClearing, buildNoticeBoard, buildDungeonGate,
+    buildBarnClearing, buildNoticeBoard, buildDungeonGate, buildVillagers,
   };
 }

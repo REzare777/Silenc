@@ -886,8 +886,7 @@ export class UI {
     if (!rows.length) {
       const p = document.createElement('p');
       p.className = 'qLogEmpty';
-      p.textContent = 'Пока никаких дел. Загляните к Хорту в трактир '
-        + 'или к Торну в кузню — там всегда найдётся работа.';
+      p.textContent = 'Пока никаких дел. Загляните к Хорту в трактир или к Торну в кузню — там всегда найдётся работа, а на доске у указателя висят записки жителей.';
       this.el.questList.appendChild(p);
       return;
     }

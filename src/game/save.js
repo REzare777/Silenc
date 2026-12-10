@@ -52,7 +52,7 @@ export const SAVE_VERSION = 1;
  * Записывается в каждый сейв. По нему видно, какой версией сохранение
  * сделано, и — главное — куда его можно перенести, если формат поменяется.
  */
-export const GAME_VERSION = '1.80';
+export const GAME_VERSION = '1.81';
 
 /** Полный бак факела — столько топлива он вмещает (см. `COMBAT.fuelMax`). */
 const COMBAT_MAX_FUEL = 100;
@@ -355,6 +355,8 @@ export function snapshot(ctx) {
     flags: ctx.flags ? { ...ctx.flags } : {},
     // дела: что взято, что сделано, что сдано
     quests: ctx.systems && ctx.systems.quests ? ctx.systems.quests.snapshot() : null,
+    // заказы жителей: какие записки взяты и какие сданы
+    orders: ctx.systems && ctx.systems.orders ? ctx.systems.orders.snapshot() : null,
     // зверинец: какие породы изучены (убил или купил запись)
     bestiary: ctx.systems && ctx.systems.bestiary ? ctx.systems.bestiary.snapshot() : null,
     // факел: сколько топлива осталось, горит ли он и взят ли в руку
@@ -433,6 +435,11 @@ export function applySnapshot(ctx, data) {
   // дела: восстанавливаем состояние заданий
   if (data.quests && ctx.systems && ctx.systems.quests) {
     ctx.systems.quests.restore(data.quests);
+  }
+
+  // заказы жителей: восстанавливаем взятые и сданные записки
+  if (data.orders && ctx.systems && ctx.systems.orders) {
+    ctx.systems.orders.restore(data.orders);
   }
 
   // зверинец: изученные породы

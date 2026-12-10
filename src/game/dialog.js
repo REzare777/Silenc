@@ -15,6 +15,7 @@
 
 import { barkeepIcon } from '../world/npc.js';
 import { blacksmithIcon } from '../world/blacksmith.js';
+import { villagerIcon, VILLAGER_SPECS } from '../world/villagers.js';
 
 /**
  * Сценарии диалогов.
@@ -109,6 +110,82 @@ const SCRIPTS = {
       },
     ],
   },
+
+  marta: {
+    name: 'Марта',
+    title: 'вдова и травница',
+    greet: 'Здравствуй. Кто бы ты ни был — стой покрепче, колодец сегодня мёрзлый. И слушай: у меня к тебе дело, и оно не из лёгких.',
+    topics: [
+      {
+        label: 'Кто ты такая?',
+        text: 'Марта. Муж мой ходил под холм и не вернулся — теперь я и вдова, и травница, и всё остальное. Лечу, чем могу: мох, грибы, да слово.',
+      },
+      {
+        label: 'Что за колодец?',
+        text: 'Старый, ещё до деревни. Воду берут все, а вот внизу, говорят, пустота. Муж мой туда и полез — выяснять, что там стучит.',
+      },
+      {
+        label: 'Что ты лечишь?',
+        text: 'Мох — на раны, споры — от кашля, светящиеся грибы — тем, кто дрожит в темноте. А от страха лекарства нет: от страха помогает только компания.',
+      },
+      {
+        label: 'Где взять работу?',
+        text: 'На доске у дороги. Там Марта, Олег и Аня пишут, кому что нужно. Записку можно взять, а сдавать придётся мне лично.',
+      },
+    ],
+  },
+
+  oleg: {
+    name: 'Олег',
+    title: 'писарь долины',
+    greet: 'Тише, пожалуйста: я пишу. Ладно, допишу потом. Ты, я гляжу, не к столу шёл, а к доске — так вот, записки мои и Марты как раз там.',
+    topics: [
+      {
+        label: 'Кто ты такой?',
+        text: 'Олег. Пишу летопись долины: кому сколько лет, кто где живёт, что во что вбили. Бумаги кончились — нынче пишу углём на заборе.',
+      },
+      {
+        label: 'Что в летописи?',
+        text: 'Всё, что помнят. Пока записано: двенадцать домов, один трактир, одна кузня и три надёжных человека. С тобой будет четыре.',
+      },
+      {
+        label: 'Что за Врата?',
+        text: 'За холмом, внизу. Никто не описал, что там, — а значит, никто не доходил и не возвращался. Я хочу, чтобы запись всё-таки появилась.',
+      },
+      {
+        label: 'Что нужно для чернил?',
+        text: 'Споровая пыль: в пещере её роняют те, кто не дышит. Разотри в воде — выйдет краска, что застывает и не выцветает.',
+      },
+      {
+        label: 'Где взять работу?',
+        text: 'На доске у дороги. Записки висят там каждое утро, а сдавать их надо лично: я по бумаге отчитываюсь перед послами, и мне важно, кто принёс.',
+      },
+    ],
+  },
+
+  anya: {
+    name: 'Аня',
+    title: 'девочка с площади',
+    greet: 'Ты не спешишь? У меня тут важное дело. Только не смейся, ладно?',
+    topics: [
+      {
+        label: 'Ты кто?',
+        text: 'Аня. Я тут живу, у колодца. У меня есть кот, он серый, и он меня не любит.',
+      },
+      {
+        label: 'Что за кот?',
+        text: 'Серый и толстый. Спит на крыше, а по ночам охотится. Я приношу ему рыбу, а он всё равно кусается.',
+      },
+      {
+        label: 'Что ты делаешь?',
+        text: 'Играю. И жду, пока барашек найдётся. Я его у лавки оставила, а он пропал — и никто не видел.',
+      },
+      {
+        label: 'А ты поймаешь рыбу?',
+        text: 'Поймать можно! Только я маленькая, удочка тяжелее меня. Вот барашка найду — тогда и попробую.',
+      },
+    ],
+  },
 };
 
 /**
@@ -119,9 +196,25 @@ const SCRIPTS = {
  */
 export function createDialog(ctx) {
   let openId = null;
+  /**
+   * Источник тем текущего окна.
+   *
+   * У персонажа темы собираются из сценария и дел, у доски заказов —
+   * приходят извне и меняются прямо во время разговора. Поэтому темы
+   * всегда берутся из функции, а не из готового списка.
+   *
+   * @type {Function|null}
+   */
+  let topicSource = null;
 
   /** Портрет персонажа (рисуется один раз и переиспользуется). */
-  const portraits = { barkeep: barkeepIcon(112), blacksmith: blacksmithIcon(112) };
+  const portraits = {
+    barkeep: barkeepIcon(112),
+    blacksmith: blacksmithIcon(112),
+    marta: villagerIcon(VILLAGER_SPECS.marta, 112),
+    oleg: villagerIcon(VILLAGER_SPECS.oleg, 112),
+    anya: villagerIcon(VILLAGER_SPECS.anya, 112),
+  };
 
   /**
    * Собрать список тем разговора: обычные темы плюс темы дел.
@@ -134,6 +227,11 @@ export function createDialog(ctx) {
     const topics = s.topics.map((t) => ({ label: t.label, text: t.text, trade: !!t.trade }));
     const questTopics = ctx.systems.quests ? ctx.systems.quests.topicsFor(id) : [];
     for (const t of questTopics) {
+      topics.push({ label: t.label, text: t.text, act: t.act });
+    }
+    // заказы жителей: их темы добавляются тем же способом
+    const orderTopics = ctx.systems.orders ? ctx.systems.orders.topicsFor(id) : [];
+    for (const t of orderTopics) {
       topics.push({ label: t.label, text: t.text, act: t.act });
     }
     return topics;
@@ -158,6 +256,7 @@ export function createDialog(ctx) {
 
     const npc = ctx.npcs?.[id] || ctx.systems.locations?.npcs?.[id];
     if (npc) npc.talk(true);
+    topicSource = () => buildTopics(id);
 
     ctx.ui.openDialog({
       name: s.name,
@@ -171,12 +270,46 @@ export function createDialog(ctx) {
     return true;
   }
 
+  /**
+   * Открыть разговор без персонажа — например, с доской заказов.
+   *
+   * Обычный разговор привязан к записи сценария, а доска — не человек:
+   * ей нужны свои темы, которые меняются каждый день. Поэтому окно
+   * собирается на месте.
+   *
+   * @param {{name?: string, title?: string, text?: string,
+   *   portrait?: HTMLCanvasElement|null, topics?: Array<object>}} d описание
+   * @returns {boolean} удалось ли открыть
+   */
+  function openCustom(d) {
+    if (!d) return false;
+    openId = d.id || 'custom';
+    ctx.mode = 'dialog';
+    ctx.player.acceptInput = false;
+    ctx.player.keys.clear();
+    if (document.pointerLockElement) document.exitPointerLock();
+    // темы могут быть функцией: список тогда обновляется сам
+    topicSource = typeof d.topics === 'function'
+      ? d.topics
+      : () => (d.topics || []);
+    ctx.ui.openDialog({
+      name: d.name || '',
+      title: d.title || '',
+      text: d.text || '',
+      portrait: d.portrait || null,
+      topics: topicSource(),
+      canTrade: false,
+    });
+    return true;
+  }
+
   /** Закрыть диалог и вернуть управление. */
   function close() {
     if (!openId) return;
     const npc = ctx.npcs?.[openId] || ctx.systems.locations?.npcs?.[openId];
     if (npc) npc.talk(false);
     openId = null;
+    topicSource = null;
     ctx.ui.closeDialog();
     ctx.mode = 'play';
     ctx.player.acceptInput = true;
@@ -223,17 +356,18 @@ export function createDialog(ctx) {
       topic.act();
       // состояние изменилось — темы перерисовываем на месте:
       // взятое дело сразу становится «по делу», а следующее — «есть работа»
-      ctx.ui.setDialogTopics(buildTopics(openId));
+      ctx.ui.setDialogTopics(topicSource ? topicSource() : []);
     }
   };
   ctx.ui.onDialogClose = () => close();
 
   return {
     open,
+    openCustom,
     close,
     /** Открыт ли сейчас диалог. */
     get isOpen() { return !!openId; },
     /** Имя текущего собеседника. */
-    get who() { return openId ? SCRIPTS[openId].name : ''; },
+    get who() { return openId && SCRIPTS[openId] ? SCRIPTS[openId].name : ''; },
   };
 }

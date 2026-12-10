@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-08T00:20:32.689Z",
-  "total": 962,
+  "generated": "2026-12-10T02:48:53.058Z",
+  "total": 1055,
   "entries": [
     {
       "ru": "Русский",
@@ -1128,7 +1128,7 @@
     },
     {
       "ru": "Жетон стража",
-      "en": "Guard token"
+      "en": "A guard token"
     },
     {
       "ru": "Кто-нибудь в деревне его узнает",
@@ -3849,6 +3849,378 @@
     {
       "ru": "Осмотреть полку",
       "en": "Look at the shelf"
+    },
+    {
+      "ru": "Марта",
+      "en": "Marta"
+    },
+    {
+      "ru": "вдова и травница",
+      "en": "widow and herbalist"
+    },
+    {
+      "ru": "Здравствуй. Кто бы ты ни был — стой покрепче, колодец сегодня мёрзлый. И слушай: у меня к тебе дело, и оно не из лёгких.",
+      "en": "Hello there. Whoever you are — stand firm, the well is frozen over today. And listen: I have a task for you, and it is not an easy one."
+    },
+    {
+      "ru": "Кто ты такая?",
+      "en": "Who are you?"
+    },
+    {
+      "ru": "Марта. Муж мой ходил под холм и не вернулся — теперь я и вдова, и травница, и всё остальное. Лечу, чем могу: мох, грибы, да слово.",
+      "en": "Marta. My husband walked under the hill and never came back — now I am the widow, the herbalist, and everything else. I heal with what I have: moss, mushrooms, and a word."
+    },
+    {
+      "ru": "Что за колодец?",
+      "en": "What about this well?"
+    },
+    {
+      "ru": "Старый, ещё до деревни. Воду берут все, а вот внизу, говорят, пустота. Муж мой туда и полез — выяснять, что там стучит.",
+      "en": "Old, older than the village itself. Everyone draws water here, but they say there is a void below. My husband went down to find out what knocks down there."
+    },
+    {
+      "ru": "Что ты лечишь?",
+      "en": "What do you heal?"
+    },
+    {
+      "ru": "Мох — на раны, споры — от кашля, светящиеся грибы — тем, кто дрожит в темноте. А от страха лекарства нет: от страха помогает только компания.",
+      "en": "Moss for wounds, spores for coughs, glowing mushrooms for those who shiver in the dark. Fear has no cure — only company helps against fear."
+    },
+    {
+      "ru": "Где взять работу?",
+      "en": "Where can I find work?"
+    },
+    {
+      "ru": "На доске у дороги. Там Марта, Олег и Аня пишут, кому что нужно. Записку можно взять, а сдавать придётся мне лично.",
+      "en": "On the board by the road. Marta, Oleg and Anya write there what each of them needs. You may take a note, but it must be handed in to me in person."
+    },
+    {
+      "ru": "Олег",
+      "en": "Oleg"
+    },
+    {
+      "ru": "писарь долины",
+      "en": "scribe of the valley"
+    },
+    {
+      "ru": "писарь",
+      "en": "scribe"
+    },
+    {
+      "ru": "Тише, пожалуйста: я пишу. Ладно, допишу потом. Ты, я гляжу, не к столу шёл, а к доске — так вот, записки мои и Марты как раз там.",
+      "en": "Quiet, please: I am writing. Alright, I will finish it later. You, I see, were heading not for the table but for the board — my notes and Marta’s are right there."
+    },
+    {
+      "ru": "Олег. Пишу летопись долины: кому сколько лет, кто где живёт, что во что вбили. Бумаги кончились — нынче пишу углём на заборе.",
+      "en": "Oleg. I write the chronicle of the valley: who is how old, who lives where, what was built into what. The paper ran out — now I write in charcoal on the fence."
+    },
+    {
+      "ru": "Что в летописи?",
+      "en": "What is in the chronicle?"
+    },
+    {
+      "ru": "Всё, что помнят. Пока записано: двенадцать домов, один трактир, одна кузня и три надёжных человека. С тобой будет четыре.",
+      "en": "Everything people remember. So far it says: twelve houses, one tavern, one forge and three reliable people. With you there will be four."
+    },
+    {
+      "ru": "Что за Врата?",
+      "en": "What are the Gates?"
+    },
+    {
+      "ru": "За холмом, внизу. Никто не описал, что там, — а значит, никто не доходил и не возвращался. Я хочу, чтобы запись всё-таки появилась.",
+      "en": "Under the hill, down below. Nobody has described what is there — which means nobody got there and came back. I want that entry to exist at last."
+    },
+    {
+      "ru": "Что нужно для чернил?",
+      "en": "What do you need for ink?"
+    },
+    {
+      "ru": "Споровая пыль: в пещере её роняют те, кто не дышит. Разотри в воде — выйдет краска, что застывает и не выцветает.",
+      "en": "Spore dust: in the cave it is dropped by those who do not breathe. Rub it in water — and you get paint that sets and never fades."
+    },
+    {
+      "ru": "На доске у дороги. Записки висят там каждое утро, а сдавать их надо лично: я по бумаге отчитываюсь перед послами, и мне важно, кто принёс.",
+      "en": "On the board by the road. The notes hang there every morning, and they must be handed in in person: I report on paper to the envoys, and it matters to me who brought it."
+    },
+    {
+      "ru": "Аня",
+      "en": "Anya"
+    },
+    {
+      "ru": "девочка с площади",
+      "en": "girl from the square"
+    },
+    {
+      "ru": "Ты не спешишь? У меня тут важное дело. Только не смейся, ладно?",
+      "en": "You are not in a hurry, are you? I have something important here. Just don’t laugh, all right?"
+    },
+    {
+      "ru": "Ты кто?",
+      "en": "Who are you?"
+    },
+    {
+      "ru": "Аня. Я тут живу, у колодца. У меня есть кот, он серый, и он меня не любит.",
+      "en": "Anya. I live here, by the well. I have a cat. He is grey, and he does not like me."
+    },
+    {
+      "ru": "Что за кот?",
+      "en": "What kind of cat?"
+    },
+    {
+      "ru": "Серый и толстый. Спит на крыше, а по ночам охотится. Я приношу ему рыбу, а он всё равно кусается.",
+      "en": "Grey and fat. He sleeps on the roof and hunts at night. I bring him fish, and he still bites."
+    },
+    {
+      "ru": "Что ты делаешь?",
+      "en": "What are you doing?"
+    },
+    {
+      "ru": "Играю. И жду, пока барашек найдётся. Я его у лавки оставила, а он пропал — и никто не видел.",
+      "en": "Playing. And waiting for the goat to turn up. I left it by the stall, and it vanished — and nobody saw a thing."
+    },
+    {
+      "ru": "А ты поймаешь рыбу?",
+      "en": "Will you catch a fish?"
+    },
+    {
+      "ru": "Поймать можно! Только я маленькая, удочка тяжелее меня. Вот барашка найду — тогда и попробую.",
+      "en": "Catching is possible! Only I am small, and the rod is heavier than I am. Once I find the goat — then I will try."
+    },
+    {
+      "ru": "Свет на могиле",
+      "en": "Light on the Grave"
+    },
+    {
+      "ru": "Муж Марты ушёл под холм и не вернулся. Она верит, что он зовёт её светом, и просит принести светящиеся грибы и дойти до самоцвета в самой глубине.",
+      "en": "Marta’s husband walked under the hill and never came back. She believes he calls her with the light, and asks for glowing mushrooms and for someone to reach the crystal in the deepest part of the cave."
+    },
+    {
+      "ru": "Прости, что в чужое горе лезу. Муж мой ушёл под холм — и не вернулся. Я всё жду, что позовёт. Могила без света — как остывший очаг: вроде стоит, а холода нет. Принеси мне два светящихся гриба и дойди до самоцвета внизу — там, где он, наверное, и ждёт. Свечи я соберу, а грибы нужны твои.",
+      "en": "Sorry for meddling in another’s grief. My husband went under the hill and did not come back. I still wait for him to call. A grave without light is like a cold hearth: it stands, but there is no warmth in it. Bring me two glowing mushrooms and reach the crystal down below — that is where he is probably waiting. I will gather the candles, but the mushrooms have to come from you."
+    },
+    {
+      "ru": "Принести светящиеся шляпки",
+      "en": "Bring glowing caps"
+    },
+    {
+      "ru": "Дойти до кристального зала",
+      "en": "Reach the crystal hall"
+    },
+    {
+      "ru": "Марта зажигает свечи одну за другой и ставит их на камень у колодца. Потом долго смотрит в темноту и говорит: «Значит, он там».",
+      "en": "Marta lights the candles one by one and sets them on the stone by the well. Then she looks into the dark for a long while and says: “So he is there.”"
+    },
+    {
+      "ru": "Летопись Врат",
+      "en": "The Chronicle of the Gates"
+    },
+    {
+      "ru": "Олег пишет летопись долины и хочет дописать главу про то, что находится за Вратами внизу. Пока он не знает, что там было.",
+      "en": "Oleg writes the chronicle of the valley and wants to finish the chapter about what lies behind the Gates below. So far he does not know what was there."
+    },
+    {
+      "ru": "Я пишу летопись долины — от первого колодца до последнего пня. Но запись о Вратах у меня пустая: никто не доходил и не вернулся, чтобы описать. Сходи вниз, дойди до зала Врат и принеси мне жетон стражи — чтобы я знал, что там была и караульная стража, а не только ветер.",
+      "en": "I write the chronicle of the valley — from the first well to the last stump. But my entry about the Gates is empty: nobody got there and came back to describe it. Go down, reach the hall of the Gates and bring me a guard token — so that I know a guard detail stood there, and not only the wind."
+    },
+    {
+      "ru": "Принести жетон стража",
+      "en": "Bring a guard token"
+    },
+    {
+      "ru": "Олег принимает жетон, кладёт его на пергамент и обводит знаком прямо поверх — так в летописи появляется первая запись о Вратах.",
+      "en": "Oleg takes the token, lays it on the parchment and traces a sign right over it — and so the first entry about the Gates appears in the chronicle."
+    },
+    {
+      "ru": "Потерянный барашек",
+      "en": "The Lost Goat"
+    },
+    {
+      "ru": "Аня потеряла деревянного барашка у прилавка, где продают дичь. Она ищет его с утра и очень расстроилась.",
+      "en": "Anya lost her wooden goat by the stall where game is sold. She has been looking for it since morning and is very upset."
+    },
+    {
+      "ru": "Ты не видел барашка? Он деревянный, из сучка, с рогами! Я его у лавки оставила, а он — пропал. Только не смейся: он мой, я его сама вырезала. Найди, пожалуйста!",
+      "en": "Have you seen a goat? It is wooden, carved from a branch, with horns! I left it by the stall and it vanished. Don’t laugh: it is mine, I carved it myself. Please find it!"
+    },
+    {
+      "ru": "Найти деревянного барашка",
+      "en": "Find the wooden goat"
+    },
+    {
+      "ru": "Аня прижимает барашка к груди и тут же делит с тобой мёдом: «На, бери. Ты же барашка нашёл».",
+      "en": "Anya hugs the goat to her chest and instantly shares her honey with you: “Here, take it. You are the one who found the goat.”"
+    },
+    {
+      "ru": "Рыба на суп",
+      "en": "Fish for the soup"
+    },
+    {
+      "ru": "3 плотвы",
+      "en": "3 roach"
+    },
+    {
+      "ru": "Грибы в котёл",
+      "en": "Mushrooms for the pot"
+    },
+    {
+      "ru": "3 шляпки грибов",
+      "en": "3 mushroom caps"
+    },
+    {
+      "ru": "Мох на грядки",
+      "en": "Moss for the beds"
+    },
+    {
+      "ru": "3 мха с камня",
+      "en": "3 lumps of moss"
+    },
+    {
+      "ru": "Споры для чернил",
+      "en": "Spores for ink"
+    },
+    {
+      "ru": "2 споровой пыли",
+      "en": "2 spore dust"
+    },
+    {
+      "ru": "Светящийся гриб",
+      "en": "A glowing mushroom"
+    },
+    {
+      "ru": "2 светящиеся шляпки",
+      "en": "2 glowing caps"
+    },
+    {
+      "ru": "1 жетон стража",
+      "en": "1 guard token"
+    },
+    {
+      "ru": "Рыбка для кошки",
+      "en": "A fish for the cat"
+    },
+    {
+      "ru": "2 уклейки",
+      "en": "2 bleak"
+    },
+    {
+      "ru": "Гриб для фонарика",
+      "en": "A mushroom for the lantern"
+    },
+    {
+      "ru": "1 светящаяся шляпка",
+      "en": "1 glowing cap"
+    },
+    {
+      "ru": "Заказ взят: «${o.title}».",
+      "en": "Order taken: “${o.title}”."
+    },
+    {
+      "ru": "Заказ сдан: «${o.title}».",
+      "en": "Order handed in: “${o.title}”."
+    },
+    {
+      "ru": "${ORDER_GIVERS[o.giver].name} отсчитывает ${o.reward} зол.",
+      "en": "${ORDER_GIVERS[o.giver].name} counts out ${o.reward} gold."
+    },
+    {
+      "ru": "Сдать заказ: «${o.title}»",
+      "en": "Hand in the order: “${o.title}”"
+    },
+    {
+      "ru": "Всё на месте. Держи ${o.reward} зол.",
+      "en": "All of it is here. Here are ${o.reward} gold."
+    },
+    {
+      "ru": "По заказу: «${o.title}»",
+      "en": "About the order: “${o.title}”"
+    },
+    {
+      "ru": "Не хватает: ${o.count - n} шт.",
+      "en": "Still missing: ${o.count - n}."
+    },
+    {
+      "ru": "${o.need}. Заплатит ${o.reward} зол.",
+      "en": "${o.need}. Will pay ${o.reward} gold."
+    },
+    {
+      "ru": "Заказов нет",
+      "en": "No orders today"
+    },
+    {
+      "ru": "Сегодня все записки сняли. Загляни завтра.",
+      "en": "All the notes are taken today. Come back tomorrow."
+    },
+    {
+      "ru": "${n} из ${o.count}",
+      "en": "${n} of ${o.count}"
+    },
+    {
+      "ru": "${o.reward} зол.",
+      "en": "${o.reward} gold"
+    },
+    {
+      "ru": "Доска заказов",
+      "en": "Order Board"
+    },
+    {
+      "ru": "записки жителей",
+      "en": "notes from the villagers"
+    },
+    {
+      "ru": "На щите висят записки: кому что нужно и сколько за это платят. Записку можно взять — сдавать придётся лично тому, кто её написал.",
+      "en": "Notes hang on the board: what each of them needs and what they will pay for it. You may take a note — but it must be handed in to the one who wrote it."
+    },
+    {
+      "ru": "Прочитать записки на доске",
+      "en": "Read the notes on the board"
+    },
+    {
+      "ru": "доска заказов",
+      "en": "order board"
+    },
+    {
+      "ru": "Поговорить с Мартой",
+      "en": "Talk to Marta"
+    },
+    {
+      "ru": "Поговорить с Олегом",
+      "en": "Talk to Oleg"
+    },
+    {
+      "ru": "Поговорить с Аней",
+      "en": "Talk to Anya"
+    },
+    {
+      "ru": "Подобрать барашка",
+      "en": "Pick up the goat"
+    },
+    {
+      "ru": "Сумка полна — барашек придётся положить.",
+      "en": "Your bag is full — the goat will have to wait."
+    },
+    {
+      "ru": "Деревянный барашек из сучка. Тот самый, что ищет Аня.",
+      "en": "A wooden goat made from a branch. The very one Anya is looking for."
+    },
+    {
+      "ru": "Пергамент",
+      "en": "Parchment"
+    },
+    {
+      "ru": "Снятая с козы кожа, выправленная и нарезанная на листы. Писать на нём — одно удовольствие.",
+      "en": "Goatskin, scraped clean and cut into sheets. Writing on it is a pleasure."
+    },
+    {
+      "ru": "Деревянный барашек",
+      "en": "Wooden goat"
+    },
+    {
+      "ru": "Игрушка — её ищет Аня",
+      "en": "A toy — Anya is looking for it"
+    },
+    {
+      "ru": "Вырезан из кривого сучка: четыре ноги, два рога и вытертая морда. Кто-то совсем маленький очень любил его.",
+      "en": "Carved from a knotted branch: four legs, two horns and a rubbed-smooth muzzle. Someone very small loved it dearly."
     }
   ]
 }

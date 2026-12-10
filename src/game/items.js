@@ -97,6 +97,17 @@ export const GOODS = [
     desc: 'Тёмный, с горчинкой, пахнет дымом. В деревне его берут охотнее соли.',
   },
   {
+    id: 'parchment',
+    name: 'Пергамент',
+    kind: 'goods',
+    value: 8,
+    buy: 10,
+    sell: 4,
+    weight: 0.05,
+    stackable: true,
+    desc: 'Снятая с козы кожа, выправленная и нарезанная на листы. Писать на нём — одно удовольствие.',
+  },
+  {
     id: 'salt',
     name: 'Соль',
     kind: 'goods',
@@ -442,6 +453,18 @@ export const LOOT = [
     stackable: true,
     craft: { tags: ['alchemy', 'poison'], hint: 'Развеять в воздухе — и кто-то уснёт' },
     desc: 'Рыжий порошок в мешочке из паучьей нити. В доме не открывать.',
+  },
+  {
+    id: 'toy_goat',
+    name: 'Деревянный барашек',
+    kind: 'loot',
+    rarity: 'common',
+    value: 4,
+    sell: 1,
+    weight: 0.15,
+    stackable: false,
+    craft: { tags: ['toy'], hint: 'Игрушка — её ищет Аня' },
+    desc: 'Вырезан из кривого сучка: четыре ноги, два рога и вытертая морда. Кто-то совсем маленький очень любил его.',
   },
   {
     id: 'obsidian_shard',
@@ -1024,6 +1047,37 @@ function drawLootIcon(ctx, spec, px) {
       }
       break;
     }
+    case 'toy_goat': {
+      // деревянный барашек: тёмное тело, рога и белые глаза
+      ctx.fillStyle = '#7a5a34';
+      ctx.beginPath();
+      ctx.ellipse(c, c + px * 0.04, px * 0.2, px * 0.13, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(c + px * 0.16, c - px * 0.1, px * 0.09, px * 0.08, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#5d4326';
+      ctx.lineWidth = px * 0.035;
+      ctx.beginPath();
+      ctx.moveTo(c + px * 0.14, c - px * 0.17);
+      ctx.lineTo(c + px * 0.1, c - px * 0.26);
+      ctx.moveTo(c + px * 0.2, c - px * 0.16);
+      ctx.lineTo(c + px * 0.24, c - px * 0.24);
+      ctx.stroke();
+      ctx.fillStyle = '#efe6d2';
+      ctx.beginPath();
+      ctx.arc(c + px * 0.19, c - px * 0.12, px * 0.022, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#4a3620';
+      ctx.lineWidth = px * 0.03;
+      for (const dx of [-0.12, -0.04, 0.04, 0.12]) {
+        ctx.beginPath();
+        ctx.moveTo(c + px * dx, c + px * 0.12);
+        ctx.lineTo(c + px * dx, c + px * 0.25);
+        ctx.stroke();
+      }
+      break;
+    }
     case 'obsidian_shard': {
       ctx.fillStyle = '#2a2438';
       ctx.beginPath();
@@ -1225,6 +1279,30 @@ function drawGoodsIcon(ctx, spec, px) {
       ctx.fillStyle = '#f2efe4';
       ctx.beginPath();
       ctx.arc(c, c - px * 0.14, px * 0.07, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'parchment': {
+      // лист пергамента со свитком и сургучной печатью
+      ctx.fillStyle = '#e0d3ae';
+      ctx.beginPath();
+      ctx.moveTo(c - px * 0.18, c - px * 0.24);
+      ctx.lineTo(c + px * 0.18, c - px * 0.24);
+      ctx.lineTo(c + px * 0.18, c + px * 0.24);
+      ctx.lineTo(c - px * 0.18, c + px * 0.24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#b3a179';
+      ctx.lineWidth = px * 0.02;
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(c - px * 0.13, c - px * 0.12 + i * px * 0.1);
+        ctx.lineTo(c + px * 0.1, c - px * 0.12 + i * px * 0.1);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#8c2f26';
+      ctx.beginPath();
+      ctx.arc(c + px * 0.11, c + px * 0.15, px * 0.055, 0, Math.PI * 2);
       ctx.fill();
       break;
     }
